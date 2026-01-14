@@ -1,34 +1,100 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { placeholderImages } from '@/lib/placeholder-images';
 import type { Product } from '@/lib/types';
 import { Minus, Plus, ShoppingCart, ArrowLeft } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent } from '@/components/ui/card';
-
-const allProducts: Product[] = [
-  { id: '1', name: 'Táo Gala', price: 50000, description: 'Táo Gala tươi ngon từ New Zealand, giòn ngọt và nhiều nước. Thích hợp để ăn trực tiếp hoặc làm salad, nước ép.', category: 'Trái cây nhập khẩu', imageUrl: placeholderImages.find(p => p.id === 'product1')!.imageUrl },
-  { id: '2', name: 'Xoài Cát Hòa Lộc', price: 70000, description: 'Xoài cát Hoà Lộc ngọt lịm, đặc sản Việt Nam.', category: 'Trái cây địa phương', imageUrl: placeholderImages.find(p => p.id === 'product2')!.imageUrl },
-];
-
+import { doc, getDoc, collection, getDocs, query, where, limit } from 'firebase/firestore';
+import { firestore } from '@/lib/firebase/config';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function ProductDetailPage({ params }: { params: { id: string } }) {
   const { toast } = useToast();
   const [quantity, setQuantity] = useState(1);
-  
-  const product = allProducts.find(p => p.id === params.id) || allProducts[0];
-  const relatedProducts = allProducts.filter(p => p.category === product.category && p.id !== product.id);
+  const [product, setProduct] = useState<Product | null>(null);
+  const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!params.id) return;
+
+    const fetchProduct = async () => {
+      setLoading(true);
+      const productRef = doc(firestore, 'products', params.id);
+      const productSnap = await getDoc(productRef);
+
+      if (productSnap.exists()) {
+        const productData = { id: productSnap.id, ...productSnap.data() } as Product;
+        setProduct(productData);
+
+        // Fetch related products
+        const relatedQuery = query(
+          collection(firestore, 'products'),
+          where('category', '==', productData.category),
+          where('id', '!=', productData.id),
+          limit(4)
+        );
+        const relatedSnap = await getDocs(relatedQuery);
+        const related = relatedSnap.docs.map(doc => ({ id: doc.id, ...doc.data() } as Product));
+        setRelatedProducts(related);
+
+      } else {
+        // Handle product not found
+        console.error("No such document!");
+      }
+      setLoading(false);
+    };
+
+    fetchProduct();
+  }, [params.id]);
+
 
   const handleAddToCart = () => {
+    if (!product) return;
     toast({
       title: 'Đã thêm vào giỏ hàng',
       description: `${quantity}kg ${product.name} đã được thêm vào giỏ hàng của bạn.`,
     });
   };
+
+  if (loading) {
+    return (
+       <div className="bg-background py-16">
+        <div className="container mx-auto px-4">
+          <Skeleton className="h-8 w-48 mb-8" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <Skeleton className="w-full aspect-square rounded-lg" />
+            <div>
+              <Skeleton className="h-6 w-32 mb-2" />
+              <Skeleton className="h-12 w-3/4 mb-4" />
+              <Skeleton className="h-10 w-1/2 mb-6" />
+              <Skeleton className="h-20 w-full mb-8" />
+              <div className="flex items-center gap-4">
+                <Skeleton className="h-12 w-32" />
+                <Skeleton className="h-12 flex-grow" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  if (!product) {
+    return (
+      <div className="container mx-auto text-center py-20">
+        <p>Không tìm thấy sản phẩm.</p>
+         <Button asChild variant="link" className="mt-4">
+            <Link href="/products">Quay lại trang sản phẩm</Link>
+        </Button>
+      </div>
+    );
+  }
+
 
   return (
     <div className="bg-background py-16">
