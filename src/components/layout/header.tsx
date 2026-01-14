@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -8,7 +7,7 @@ import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { SachMartLogo } from '@/components/icons';
-import { useAuth } from '@/components/auth/use-auth';
+import { useUser } from '@/firebase';
 import { cn } from '@/lib/utils';
 import { Input } from '../ui/input';
 
@@ -24,7 +23,7 @@ const navLinks = [
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
-  const { user } = useAuth();
+  const { user } = useUser();
 
   const NavContent = () => (
     <>

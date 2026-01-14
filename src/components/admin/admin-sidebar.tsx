@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { signOut } from 'firebase/auth';
-import { auth } from '@/lib/firebase/config';
+import { useAuth, useUser } from '@/firebase';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import {
@@ -18,7 +18,6 @@ import {
   Leaf,
 } from 'lucide-react';
 import { FruitIcon } from '../icons';
-import { useAuth } from '../auth/use-auth';
 
 const navItems = [
   { href: '/admin/dashboard', label: 'Tổng quan', icon: LayoutDashboard },
@@ -36,7 +35,8 @@ const settingsNav = [
 export function AdminSidebar() {
   const pathname = usePathname();
   const router = useRouter();
-  const { user } = useAuth();
+  const auth = useAuth();
+  const { user } = useUser();
 
   const handleLogout = async () => {
     await signOut(auth);

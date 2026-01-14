@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
-import { AuthProvider } from '@/components/auth/auth-provider';
+import { FirebaseClientProvider } from '@/firebase';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Toaster } from '@/components/ui/toaster';
@@ -29,12 +29,12 @@ export default function RootLayout({
           'min-h-screen bg-background text-text-main font-body antialiased overflow-x-hidden'
         )}
       >
-        <AuthProvider>
+        <FirebaseClientProvider>
           <Header />
           <main className="flex-grow">{children}</main>
           <Footer />
           <Toaster />
-        </AuthProvider>
+        </FirebaseClientProvider>
       </body>
     </html>
   );
