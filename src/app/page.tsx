@@ -77,7 +77,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             <Link href="#" className="group relative aspect-[4/5] overflow-hidden rounded-xl bg-gray-100">
-              {categoryImages.local && <Image src={categoryImages.local.imageUrl} alt={categoryImages.local.description} fill className="object-cover transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.local.imageHint}/>}
+              {categoryImages.local && <Image src={categoryImages.local.imageUrl} alt={categoryImages.local.description} width={400} height={500} className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.local.imageHint}/>}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               <div className="absolute bottom-0 p-4 w-full">
                 <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors">Trái cây nội địa</h3>
@@ -85,7 +85,7 @@ export default function Home() {
               </div>
             </Link>
             <Link href="#" className="group relative aspect-[4/5] overflow-hidden rounded-xl bg-gray-100">
-              {categoryImages.imported && <Image src={categoryImages.imported.imageUrl} alt={categoryImages.imported.description} fill className="object-cover transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.imported.imageHint}/>}
+              {categoryImages.imported && <Image src={categoryImages.imported.imageUrl} alt={categoryImages.imported.description} width={400} height={500} className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.imported.imageHint}/>}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               <div className="absolute bottom-0 p-4 w-full">
                 <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors">Trái cây nhập khẩu</h3>
@@ -93,7 +93,7 @@ export default function Home() {
               </div>
             </Link>
             <Link href="#" className="group relative aspect-[4/5] overflow-hidden rounded-xl bg-gray-100">
-              {categoryImages.gift && <Image src={categoryImages.gift.imageUrl} alt={categoryImages.gift.description} fill className="object-cover transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.gift.imageHint}/>}
+              {categoryImages.gift && <Image src={categoryImages.gift.imageUrl} alt={categoryImages.gift.description} width={400} height={500} className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.gift.imageHint}/>}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               <div className="absolute bottom-0 p-4 w-full">
                 <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors">Quà tặng trái cây</h3>
@@ -101,7 +101,7 @@ export default function Home() {
               </div>
             </Link>
             <Link href="#" className="group relative aspect-[4/5] overflow-hidden rounded-xl bg-gray-100">
-              {categoryImages.dried && <Image src={categoryImages.dried.imageUrl} alt={categoryImages.dried.description} fill className="object-cover transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.dried.imageHint}/>}
+              {categoryImages.dried && <Image src={categoryImages.dried.imageUrl} alt={categoryImages.dried.description} width={400} height={500} className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.dried.imageHint}/>}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               <div className="absolute bottom-0 p-4 w-full">
                 <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors">Trái cây sấy</h3>
@@ -151,7 +151,7 @@ export default function Home() {
               </div>
             </div>
             <div className="relative h-full min-h-[400px] lg:min-h-[600px] rounded-2xl overflow-hidden shadow-2xl">
-              {farmerImage && <Image src={farmerImage.imageUrl} alt={farmerImage.description} fill className="object-cover" data-ai-hint={farmerImage.imageHint}/>}
+              {farmerImage && <Image src={farmerImage.imageUrl} alt={farmerImage.description} width={600} height={800} className="object-cover w-full h-full" data-ai-hint={farmerImage.imageHint}/>}
             </div>
           </div>
         </div>
