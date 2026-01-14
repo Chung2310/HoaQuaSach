@@ -19,6 +19,7 @@ import {
   Filter,
   Search,
   ShoppingCart,
+  X,
 } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
@@ -26,30 +27,71 @@ import { Label } from '@/components/ui/label';
 import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
 import { useFirestore, useMemoFirebase } from '@/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
-const categories = [
-  'Tất cả',
+const allCategories = [
   'Trái cây nhập khẩu',
   'Trái cây địa phương',
   'Combo quà tặng',
   'Rau củ hữu cơ',
 ];
-const origins = ['Việt Nam', 'Mỹ', 'Hàn Quốc', 'New Zealand', 'Úc'];
+const allOrigins = ['Việt Nam', 'Mỹ', 'Hàn Quốc', 'New Zealand', 'Úc'];
+const priceRanges = {
+  all: 'Tất cả',
+  '<100k': 'Dưới 100.000đ',
+  '100k-300k': '100.000đ - 300.000đ',
+  '300k-500k': '300.000đ - 500.000đ',
+  '>500k': 'Trên 500.000đ',
+};
 
-const FilterSidebar = () => (
-  <aside className="hidden lg:block w-64 shrink-0 space-y-8 pt-2">
+const FilterSidebar = ({
+  selectedCategories,
+  setSelectedCategories,
+  selectedPriceRange,
+  setSelectedPriceRange,
+  selectedOrigins,
+  setSelectedOrigins,
+}: {
+  selectedCategories: string[];
+  setSelectedCategories: (cats: string[]) => void;
+  selectedPriceRange: string;
+  setSelectedPriceRange: (range: string) => void;
+  selectedOrigins: string[];
+  setSelectedOrigins: (origins: string[]) => void;
+}) => {
+
+  const handleCategoryChange = (category: string) => {
+    setSelectedCategories(
+      selectedCategories.includes(category)
+        ? selectedCategories.filter((c) => c !== category)
+        : [...selectedCategories, category]
+    );
+  };
+  
+  const handleOriginChange = (origin: string) => {
+      setSelectedOrigins(
+        selectedOrigins.includes(origin)
+          ? selectedOrigins.filter((o) => o !== origin)
+          : [...selectedOrigins, origin]
+      );
+  };
+
+
+  return (
+  <aside className="w-full lg:w-64 lg:shrink-0 space-y-8 lg:pt-2">
     <div>
       <h3 className="flex items-center gap-2 text-lg font-bold text-text-main dark:text-white mb-4">
         Danh mục
       </h3>
       <div className="space-y-3 pl-1">
-        {categories.map((category) => (
+        {allCategories.map((category) => (
           <Label
             key={category}
             className="flex items-center gap-3 cursor-pointer group"
           >
             <Checkbox
-              defaultChecked={category === 'Tất cả'}
+              checked={selectedCategories.includes(category)}
+              onCheckedChange={() => handleCategoryChange(category)}
               className="h-5 w-5 rounded border-gray-300 text-primary focus:ring-primary bg-white dark:bg-white/5 dark:border-white/20"
             />
             <span className="text-sm font-medium text-text-main/80 dark:text-white/80 group-hover:text-primary transition-colors">
@@ -64,52 +106,18 @@ const FilterSidebar = () => (
       <h3 className="flex items-center gap-2 text-lg font-bold text-text-main dark:text-white mb-4">
         Khoảng giá
       </h3>
-      <RadioGroup defaultValue="all" className="space-y-3 pl-1">
-        <Label className="flex items-center gap-3 cursor-pointer group">
-          <RadioGroupItem
-            value="all"
-            className="h-5 w-5 border-gray-300 text-primary focus:ring-primary bg-white dark:bg-white/5 dark:border-white/20"
-          />
-          <span className="text-sm font-medium text-text-main/80 dark:text-white/80 group-hover:text-primary transition-colors">
-            Tất cả
-          </span>
-        </Label>
-        <Label className="flex items-center gap-3 cursor-pointer group">
-          <RadioGroupItem
-            value="<100k"
-            className="h-5 w-5 border-gray-300 text-primary focus:ring-primary bg-white dark:bg-white/5 dark:border-white/20"
-          />
-          <span className="text-sm text-text-main/80 dark:text-white/80 group-hover:text-primary transition-colors">
-            Dưới 100.000đ
-          </span>
-        </Label>
-        <Label className="flex items-center gap-3 cursor-pointer group">
-          <RadioGroupItem
-            value="100k-300k"
-            className="h-5 w-5 border-gray-300 text-primary focus:ring-primary bg-white dark:bg-white/5 dark:border-white/20"
-          />
-          <span className="text-sm text-text-main/80 dark:text-white/80 group-hover:text-primary transition-colors">
-            100.000đ - 300.000đ
-          </span>
-        </Label>
-        <Label className="flex items-center gap-3 cursor-pointer group">
-          <RadioGroupItem
-            value="300k-500k"
-            className="h-5 w-5 border-gray-300 text-primary focus:ring-primary bg-white dark:bg-white/5 dark:border-white/20"
-          />
-          <span className="text-sm text-text-main/80 dark:text-white/80 group-hover:text-primary transition-colors">
-            300.000đ - 500.000đ
-          </span>
-        </Label>
-        <Label className="flex items-center gap-3 cursor-pointer group">
-          <RadioGroupItem
-            value=">500k"
-            className="h-5 w-5 border-gray-300 text-primary focus:ring-primary bg-white dark:bg-white/5 dark:border-white/20"
-          />
-          <span className="text-sm text-text-main/80 dark:text-white/80 group-hover:text-primary transition-colors">
-            Trên 500.000đ
-          </span>
-        </Label>
+      <RadioGroup value={selectedPriceRange} onValueChange={setSelectedPriceRange} className="space-y-3 pl-1">
+        {Object.entries(priceRanges).map(([value, label]) => (
+           <Label key={value} className="flex items-center gap-3 cursor-pointer group">
+             <RadioGroupItem
+               value={value}
+               className="h-5 w-5 border-gray-300 text-primary focus:ring-primary bg-white dark:bg-white/5 dark:border-white/20"
+             />
+             <span className="text-sm text-text-main/80 dark:text-white/80 group-hover:text-primary transition-colors">
+               {label}
+             </span>
+           </Label>
+        ))}
       </RadioGroup>
     </div>
     <hr className="border-border-color dark:border-white/10" />
@@ -117,11 +125,15 @@ const FilterSidebar = () => (
       <h3 className="flex items-center gap-2 text-lg font-bold text-text-main dark:text-white mb-4">
         Xuất xứ
       </h3>
-      <div className="grid grid-cols-2 gap-2">
-        {origins.map((origin) => (
+       <div className="flex flex-wrap gap-2">
+        {allOrigins.map((origin) => (
           <div
             key={origin}
-            className="flex items-center justify-center rounded-lg border border-border-color bg-white dark:bg-white/5 dark:border-white/10 p-2 text-center cursor-pointer hover:border-primary transition-colors"
+            onClick={() => handleOriginChange(origin)}
+            className={cn(
+                "flex items-center justify-center rounded-lg border p-2 text-center cursor-pointer hover:border-primary transition-colors",
+                selectedOrigins.includes(origin) ? "border-primary bg-primary/10" : "border-border-color bg-white dark:bg-white/5 dark:border-white/10"
+            )}
           >
             <span className="text-sm font-medium">{origin}</span>
           </div>
@@ -129,7 +141,7 @@ const FilterSidebar = () => (
       </div>
     </div>
   </aside>
-);
+)};
 
 const ProductCard = ({ product }: { product: Product }) => (
   <Card
@@ -148,6 +160,16 @@ const ProductCard = ({ product }: { product: Product }) => (
           className="object-cover group-hover:scale-110 transition-transform duration-500"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
         />
+         {product.isNew && (
+          <div className="absolute top-3 left-3 bg-primary text-primary-foreground text-xs font-bold px-2 py-1 rounded-full">
+            Mới
+          </div>
+        )}
+        {product.discount && (
+           <div className="absolute top-3 right-3 bg-destructive text-destructive-foreground text-xs font-bold px-2 py-1 rounded-full">
+            -{product.discount}%
+          </div>
+        )}
         <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
           <div className="bg-white text-text-main p-2 rounded-full hover:bg-primary hover:text-white shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
             <Search className="h-5 w-5" />
@@ -156,7 +178,7 @@ const ProductCard = ({ product }: { product: Product }) => (
       </Link>
       <div className="p-4 flex flex-col flex-1">
         {product.origin && (
-          <div className="mb-1 text-xs font-medium text-text-secondary">
+          <div className="mb-1 text-xs font-medium text-text-sub">
             {product.origin}
           </div>
         )}
@@ -202,7 +224,14 @@ export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
+  const [sortOrder, setSortOrder] = useState('popular');
   const firestore = useFirestore();
+
+  // Filter state
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+  const [selectedPriceRange, setSelectedPriceRange] = useState('all');
+  const [selectedOrigins, setSelectedOrigins] = useState<string[]>([]);
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
 
   const productsQuery = useMemoFirebase(() => {
     if (!firestore) return null;
@@ -225,10 +254,60 @@ export default function ProductsPage() {
   }, [productsQuery]);
 
   const filteredProducts = useMemo(() => {
-    return products.filter((product) =>
+    let tempProducts = products.filter((product) =>
       product.name.toLowerCase().includes(searchQuery.toLowerCase())
     );
-  }, [searchQuery, products]);
+
+    if (selectedCategories.length > 0) {
+      tempProducts = tempProducts.filter(p => p.category && selectedCategories.includes(p.category));
+    }
+
+    if (selectedOrigins.length > 0) {
+        tempProducts = tempProducts.filter(p => p.origin && selectedOrigins.includes(p.origin));
+    }
+    
+    if (selectedPriceRange !== 'all') {
+      tempProducts = tempProducts.filter(p => {
+        switch (selectedPriceRange) {
+          case '<100k': return p.price < 100000;
+          case '100k-300k': return p.price >= 100000 && p.price <= 300000;
+          case '300k-500k': return p.price > 300000 && p.price <= 500000;
+          case '>500k': return p.price > 500000;
+          default: return true;
+        }
+      });
+    }
+    
+    switch (sortOrder) {
+        case 'price-asc':
+            tempProducts.sort((a,b) => a.price - b.price);
+            break;
+        case 'price-desc':
+            tempProducts.sort((a,b) => b.price - a.price);
+            break;
+        case 'newest':
+            tempProducts.sort((a,b) => (b.createdAt as any) - (a.createdAt as any));
+            break;
+        default: // 'popular'
+            // Add popularity logic if available, otherwise default sort
+            break;
+    }
+
+
+    return tempProducts;
+  }, [searchQuery, products, selectedCategories, selectedPriceRange, selectedOrigins, sortOrder]);
+
+  const clearFilters = () => {
+    setSelectedCategories([]);
+    setSelectedPriceRange('all');
+    setSelectedOrigins([]);
+  }
+
+  const activeFilters = [
+      ...selectedCategories,
+      ...selectedOrigins,
+      ...(selectedPriceRange !== 'all' ? [priceRanges[selectedPriceRange as keyof typeof priceRanges]] : [])
+  ];
 
   return (
     <>
@@ -261,7 +340,13 @@ export default function ProductsPage() {
       </div>
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 pb-12">
         <div className="flex flex-col lg:flex-row gap-8">
-          <FilterSidebar />
+          <div className="hidden lg:block">
+            <FilterSidebar 
+              selectedCategories={selectedCategories} setSelectedCategories={setSelectedCategories}
+              selectedPriceRange={selectedPriceRange} setSelectedPriceRange={setSelectedPriceRange}
+              selectedOrigins={selectedOrigins} setSelectedOrigins={setSelectedOrigins}
+             />
+          </div>
           <div className="flex-1">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pt-2">
               <p className="text-text-main dark:text-white font-medium">
@@ -269,18 +354,30 @@ export default function ProductsPage() {
                 trên <span className="font-bold">{products.length}</span> sản phẩm
               </p>
               <div className="flex items-center gap-3">
-                <Button
-                  variant="outline"
-                  className="lg:hidden flex items-center gap-2 px-4 py-2 bg-white dark:bg-white/10 border border-border-color dark:border-white/10 rounded-lg text-sm font-medium shadow-sm"
-                >
-                  <Filter className="h-4 w-4" />
-                  Bộ lọc
-                </Button>
+                <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
+                    <SheetTrigger asChild>
+                         <Button
+                          variant="outline"
+                          className="lg:hidden flex items-center gap-2 px-4 py-2 bg-white dark:bg-white/10 border border-border-color dark:border-white/10 rounded-lg text-sm font-medium shadow-sm"
+                        >
+                          <Filter className="h-4 w-4" />
+                          Bộ lọc
+                        </Button>
+                    </SheetTrigger>
+                    <SheetContent side="left" className="w-full max-w-sm overflow-y-auto p-6">
+                       <FilterSidebar 
+                          selectedCategories={selectedCategories} setSelectedCategories={setSelectedCategories}
+                          selectedPriceRange={selectedPriceRange} setSelectedPriceRange={setSelectedPriceRange}
+                          selectedOrigins={selectedOrigins} setSelectedOrigins={setSelectedOrigins}
+                       />
+                       <Button onClick={() => setIsSheetOpen(false)} className="w-full mt-6">Xem kết quả</Button>
+                    </SheetContent>
+                </Sheet>
                 <div className="flex items-center gap-2">
                   <span className="text-sm text-text-sub hidden sm:inline">
                     Sắp xếp:
                   </span>
-                  <Select defaultValue="popular">
+                  <Select value={sortOrder} onValueChange={setSortOrder}>
                     <SelectTrigger className="w-auto border-none bg-[#e7f3eb] dark:bg-white/10 rounded-lg text-sm font-medium py-2 pl-3 pr-8 focus:ring-0 cursor-pointer">
                       <SelectValue placeholder="Sắp xếp" />
                     </SelectTrigger>
@@ -294,23 +391,16 @@ export default function ProductsPage() {
                 </div>
               </div>
             </div>
-            <div className="flex flex-wrap gap-2 mb-6">
-              <div className="flex items-center gap-1 pl-3 pr-2 py-1 bg-primary/20 text-text-main dark:text-white rounded-full text-xs font-medium group cursor-pointer hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors">
-                Trái cây nhập khẩu
-                <span className="material-symbols-outlined text-[16px] group-hover:text-red-500">
-                  close
-                </span>
-              </div>
-              <div className="flex items-center gap-1 pl-3 pr-2 py-1 bg-primary/20 text-text-main dark:text-white rounded-full text-xs font-medium group cursor-pointer hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors">
-                Mỹ
-                <span className="material-symbols-outlined text-[16px] group-hover:text-red-500">
-                  close
-                </span>
-              </div>
-              <button className="text-xs text-text-sub hover:text-red-500 font-medium ml-2 underline decoration-dashed">
+            {activeFilters.length > 0 && <div className="flex flex-wrap gap-2 mb-6">
+              {activeFilters.map((filter) => (
+                  <div key={filter} className="flex items-center gap-1 pl-3 pr-2 py-1 bg-primary/20 text-text-main dark:text-white rounded-full text-xs font-medium">
+                    {filter}
+                </div>
+              ))}
+              <button onClick={clearFilters} className="text-xs text-text-sub hover:text-red-500 font-medium ml-2 underline decoration-dashed">
                 Xóa tất cả
               </button>
-            </div>
+            </div>}
             {loading ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                 {Array.from({ length: 8 }).map((_, i) => (
@@ -359,4 +449,3 @@ export default function ProductsPage() {
     </>
   );
 }
-    
