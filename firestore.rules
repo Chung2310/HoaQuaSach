@@ -1,83 +1,26 @@
-/**
- * This ruleset establishes a security model for a fruit e-commerce application.
- *
- * Core Philosophy:
- * The security model is designed for a content-driven site where public information
- * (products, news) is managed by a trusted set of administrators. Public users can
- * browse content freely and submit contact inquiries, but cannot modify any data.
- * Write access is granted globally to any authenticated user, treating them as an
- * administrator for this prototyping phase.
- *
- * Data Structure:
- * The data is organized into three distinct, top-level collections:
- * - /products: Stores all product information.
- * - /news: Stores all news articles.
- * - /contacts: Acts as a "drop box" for user-submitted inquiries.
- * There is no user-specific data nesting, which simplifies the rules.
- *
- * Key Security Decisions:
- * - Public Read Access: The `/products` and `/news` collections are world-readable
- *   to allow browsing by any visitor, signed-in or not.
- * - Admin-Only Writes: All write operations (create, update, delete) on the
- *   `/products` and `/news` collections are restricted to authenticated users.
- * - Private Contact Submissions: The `/contacts` collection allows anyone to submit
- *   (create) a new inquiry, but reading, listing, or deleting inquiries is
- *   restricted to authenticated administrators to protect submitter privacy.
- * - No Schema Validation: In line with the prototyping philosophy, these rules
- *   focus strictly on authorization and do not enforce data shapes or types.
- */
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Helper functions for readable, reusable logic
     function isSignedIn() {
       return request.auth != null;
     }
 
-    /**
-     * @description Controls access to product data. Products are public to read but can only be managed by authenticated admins.
-     * @path /products/{productId}
-     * @allow (get) Any user, signed in or not, can view a specific product.
-     * @deny (create) An unauthenticated user attempts to add a new product.
-     * @principle Public read access for marketing content with authenticated-only write access for content management.
-     */
     match /products/{productId} {
-      allow get: if true;
-      allow list: if true;
-      allow create: if isSignedIn();
-      allow update: if isSignedIn() && resource != null;
-      allow delete: if isSignedIn() && resource != null;
+      allow read: if true;
+      allow write: if isSignedIn();
     }
 
-    /**
-     * @description Controls access to news articles. Articles are public to read but can only be managed by authenticated admins.
-     * @path /news/{newsArticleId}
-     * @allow (list) Any user, signed in or not, can list all news articles.
-     * @deny (update) An unauthenticated user attempts to modify an existing news article.
-     * @principle Public read access for marketing content with authenticated-only write access for content management.
-     */
     match /news/{newsArticleId} {
-      allow get: if true;
-      allow list: if true;
-      allow create: if isSignedIn();
-      allow update: if isSignedIn() && resource != null;
-      allow delete: if isSignedIn() && resource != null;
+      allow read: if true;
+      allow write: if isSignedIn();
     }
 
-    /**
-     * @description Manages access to user-submitted contact inquiries. Anyone can submit a message, but only admins can read or manage them.
-     * @path /contacts/{contactInquiryId}
-     * @allow (create) An anonymous user can submit a new contact form inquiry.
-     * @deny (list) An anonymous user attempts to list all submitted contact messages, which would violate privacy.
-     * @principle Implements a secure "drop box" pattern where data is write-only for the public and read/managed only by privileged users.
-     */
     match /contacts/{contactInquiryId} {
-      allow get: if isSignedIn();
-      allow list: if isSignedIn();
+      allow read: if isSignedIn();
       allow create: if true;
-      allow update: if isSignedIn() && resource != null;
-      allow delete: if isSignedIn() && resource != null;
+      allow update, delete: if isSignedIn();
     }
   }
 }
@@ -89,14 +32,9 @@ service firebase.storage {
       return request.auth != null;
     }
 
-    // Product images: public read, admin write
-    match /products/{allPaths=**} {
-      allow read: if true;
-      allow write: if isSignedIn();
-    }
-
-    // News images: public read, admin write
-    match /news/{allPaths=**} {
+    // Allow public read access to all files.
+    // Allow write access (create, update, delete) only for authenticated users.
+    match /{allPaths=**} {
       allow read: if true;
       allow write: if isSignedIn();
     }
