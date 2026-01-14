@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, User, Search, X } from 'lucide-react';
+import { Menu, User, Search, X, ShoppingCart } from 'lucide-react';
 import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -17,7 +17,7 @@ const navLinks = [
   { href: '/', label: 'Trang chủ' },
   { href: '/products', label: 'Sản phẩm' },
   { href: '/about', label: 'Giới thiệu' },
-  { href: '/news', label: 'Blog' },
+  { href: '/news', label: 'Tin tức' },
   { href: '/contact', label: 'Liên hệ' },
 ];
 
@@ -34,7 +34,7 @@ export function Header() {
           href={link.href}
           className={cn(
             'text-sm font-semibold text-text-main hover:text-primary dark:text-white dark:hover:text-primary transition-colors',
-             pathname === link.href && 'text-primary'
+             pathname === link.href && 'text-primary font-bold'
           )}
           onClick={() => setIsMenuOpen(false)}
         >
@@ -89,8 +89,9 @@ export function Header() {
                            </Link>
                         </Button>
                        
-                        <Button asChild className="hidden sm:flex bg-primary text-text-main hover:bg-green-400 font-bold py-2 px-4 rounded-lg transition-colors text-sm">
-                            <Link href="/products">
+                        <Button asChild className="flex bg-primary text-text-main hover:bg-green-400 font-bold py-2 px-4 rounded-lg transition-colors text-sm">
+                            <Link href="/contact">
+                                <ShoppingCart className="mr-2 h-4 w-4" />
                                 Mua Ngay
                             </Link>
                         </Button>

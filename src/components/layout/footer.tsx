@@ -1,55 +1,82 @@
+
 import Link from 'next/link';
 import { SachMartLogo } from '../icons';
-import { Facebook, Instagram, Youtube, MapPin, Phone, Mail } from 'lucide-react';
+import { Facebook, Instagram, Youtube, MapPin, Phone, Mail, Send } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 
 export function Footer() {
   return (
-    <footer className="bg-white dark:bg-background-dark border-t border-border-color dark:border-white/10 py-12">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-                <div className="col-span-1 md:col-span-1">
-                    <Link href="/" className="flex items-center gap-2 mb-4 text-text-main dark:text-white">
-                      <div className="size-6 text-primary">
-                          <SachMartLogo />
-                      </div>
-                      <h2 className="text-lg font-bold">Sạch Mart</h2>
-                    </Link>
-                    <p className="text-text-sub text-sm">Cung cấp hoa quả sạch, nhập khẩu và nội địa chất lượng cao đến mọi gia đình.</p>
-                </div>
-                <div>
-                    <h4 className="font-bold text-text-main dark:text-white mb-4">Về chúng tôi</h4>
-                    <ul className="space-y-2 text-sm text-text-sub">
-                        <li><a className="hover:text-primary transition-colors" href="/about">Câu chuyện thương hiệu</a></li>
-                        <li><a className="hover:text-primary transition-colors" href="#">Tuyển dụng</a></li>
-                        <li><a className="hover:text-primary transition-colors" href="/news">Blog Sống Sạch</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 className="font-bold text-text-main dark:text-white mb-4">Hỗ trợ khách hàng</h4>
-                    <ul className="space-y-2 text-sm text-text-sub">
-                        <li><a className="hover:text-primary transition-colors" href="#">Chính sách đổi trả</a></li>
-                        <li><a className="hover:text-primary transition-colors" href="#">Chính sách giao hàng</a></li>
-                        <li><a className="hover:text-primary transition-colors" href="#">Hướng dẫn mua hàng</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 className="font-bold text-text-main dark:text-white mb-4">Đăng ký nhận tin</h4>
-                    <div className="flex gap-2">
-                        <Input className="flex-1 rounded-lg border-none bg-[#e7f3eb] dark:bg-white/10 px-3 py-2 text-sm text-text-main dark:text-white placeholder-text-sub focus:ring-1 focus:ring-primary" placeholder="Email của bạn" type="email"/>
-                        <Button className="bg-primary text-text-main px-4 py-2 rounded-lg text-sm font-bold hover:bg-primary-dark transition-colors">Gửi</Button>
-                    </div>
-                </div>
+    <footer className="bg-white dark:bg-[#0c1a11] border-t border-border-color dark:border-[#1e3b26] pt-16 pb-8">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+          {/* Brand */}
+          <div className="flex flex-col gap-4">
+            <Link href="/" className="flex items-center gap-2 text-text-main dark:text-white">
+              <div className="size-8 text-primary">
+                <SachMartLogo />
+              </div>
+              <h2 className="text-lg font-bold">Sạch Mart</h2>
+            </Link>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              Hệ thống cửa hàng trái cây sạch hàng đầu, mang đến sức khỏe cho mọi nhà.
+            </p>
+            <div className="flex gap-4 mt-2">
+              <Link href="#" className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-text-main dark:text-white hover:bg-primary hover:text-white transition-colors cursor-pointer">
+                <Facebook className="w-4 h-4" />
+              </Link>
+              <Link href="#" className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-text-main dark:text-white hover:bg-primary hover:text-white transition-colors cursor-pointer">
+                <Instagram className="w-4 h-4" />
+              </Link>
+               <Link href="#" className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-text-main dark:text-white hover:bg-primary hover:text-white transition-colors cursor-pointer">
+                <Youtube className="w-4 h-4" />
+              </Link>
             </div>
-            <div className="mt-12 pt-8 border-t border-border-color dark:border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-text-sub">
-                <p>© 2024 Sạch Mart. All rights reserved.</p>
-                <div className="flex gap-4">
-                    <Link className="hover:text-primary transition-colors" href="/privacy">Điều khoản</Link>
-                    <Link className="hover:text-primary transition-colors" href="/privacy">Bảo mật</Link>
-                </div>
+          </div>
+          {/* Links */}
+          <div className="flex flex-col gap-4">
+            <h3 className="text-text-main dark:text-white font-bold text-base">Về Chúng Tôi</h3>
+            <ul className="flex flex-col gap-2">
+              <li><Link className="text-muted-foreground hover:text-primary text-sm transition-colors" href="/about">Giới thiệu chung</Link></li>
+              <li><Link className="text-muted-foreground hover:text-primary text-sm transition-colors" href="#">Tuyển dụng</Link></li>
+              <li><Link className="text-muted-foreground hover:text-primary text-sm transition-colors" href="/privacy">Chính sách bảo mật</Link></li>
+              <li><Link className="text-muted-foreground hover:text-primary text-sm transition-colors" href="#">Điều khoản sử dụng</Link></li>
+            </ul>
+          </div>
+          {/* Contact */}
+          <div className="flex flex-col gap-4">
+            <h3 className="text-text-main dark:text-white font-bold text-base">Liên Hệ</h3>
+            <ul className="flex flex-col gap-3">
+              <li className="flex items-start gap-3 text-sm text-muted-foreground">
+                <MapPin className="text-primary text-base shrink-0 mt-1" />
+                123 Đường Nguyễn Trãi, Thanh Xuân, Hà Nội
+              </li>
+              <li className="flex items-center gap-3 text-sm text-muted-foreground">
+                <Phone className="text-primary text-base shrink-0" />
+                1900 1234 56
+              </li>
+              <li className="flex items-center gap-3 text-sm text-muted-foreground">
+                <Mail className="text-primary text-base shrink-0" />
+                lienhe@sachmart.vn
+              </li>
+            </ul>
+          </div>
+          {/* Newsletter */}
+          <div className="flex flex-col gap-4">
+            <h3 className="text-text-main dark:text-white font-bold text-base">Đăng Ký Nhận Tin</h3>
+            <p className="text-muted-foreground text-sm">Nhận thông tin khuyến mãi và sản phẩm mới nhất.</p>
+            <div className="flex gap-2">
+              <Input className="flex-1 bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary text-text-main dark:text-white" placeholder="Email của bạn" type="email" />
+              <Button className="bg-primary hover:bg-green-400 text-[#0d1b12] rounded-lg px-3 font-bold transition-colors">
+                <Send className="w-5 h-5" />
+              </Button>
             </div>
+          </div>
         </div>
+        <div className="pt-10 mt-10 border-t border-border-color dark:border-[#1e3b26] text-center">
+          <p className="text-muted-foreground text-sm">© 2024 Sạch Mart. Tất cả các quyền được bảo lưu.</p>
+        </div>
+      </div>
     </footer>
   );
 }

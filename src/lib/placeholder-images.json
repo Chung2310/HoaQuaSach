@@ -55,64 +55,34 @@
       "imageHint": "young woman"
     },
     {
-      "id": "product1",
-      "description": "Fresh Gala apples.",
-      "imageUrl": "https://images.unsplash.com/photo-1669999207738-fcdb7103a6f3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxyZWQlMjBhcHBsZXN8ZW58MHx8fHwxNzY4MzA4NDg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "red apples"
+      "id": "about_hero_farm",
+      "description": "A green fruit farm with bright sunlight.",
+      "imageUrl": "https://images.unsplash.com/photo-1625875296316-431802958428?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "fruit farm"
     },
     {
-      "id": "product2",
-      "description": "Ripe Hoa Loc mangoes.",
-      "imageUrl": "https://images.unsplash.com/photo-1758696235640-d2ffde0a774b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyaXBlJTIwbWFuZ29lc3xlbnwwfHx8fDE3NjgzNTY2MzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "ripe mangoes"
+      "id": "team_member_1",
+      "description": "Portrait of a male CEO in a professional suit.",
+      "imageUrl": "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "male ceo"
     },
     {
-      "id": "product3",
-      "description": "Bunches of American grapes.",
-      "imageUrl": "https://images.unsplash.com/photo-1632748662904-126a249f100d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwdXJwbGUlMjBncmFwZXN8ZW58MHx8fHwxNzY4MzI2NzcxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "purple grapes"
+      "id": "team_member_2",
+      "description": "Portrait of a smiling female COO.",
+      "imageUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "female coo"
     },
     {
-      "id": "product4",
-      "description": "Ri6 durian fruit.",
-      "imageUrl": "https://images.unsplash.com/photo-1622921844213-0398325e3cc3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkdXJpYW4lMjBmcnVpdHxlbnwwfHx8fDE3NjgzNTY2MzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "durian fruit"
+      "id": "team_member_3",
+      "description": "Portrait of a male agricultural expert wearing a hard hat.",
+      "imageUrl": "https://images.unsplash.com/photo-1582233479523-0a9936a2890a?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "male expert"
     },
     {
-      "id": "product5",
-      "description": "Fresh strawberries from Da Lat.",
-      "imageUrl": "https://images.unsplash.com/photo-1710528184650-fc75ae862c13?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmcmVzaCUyMHN0cmF3YmVycmllc3xlbnwwfHx8fDE3NjgzNDAxMjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "fresh strawberries"
-    },
-    {
-      "id": "product6",
-      "description": "Green sành oranges.",
-      "imageUrl": "https://images.unsplash.com/photo-1673694865286-02d25495d2ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxncmVlbiUyMG9yYW5nZXN8ZW58MHx8fHwxNzY4MzU2NjMwfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "green oranges"
-    },
-    {
-      "id": "news1",
-      "description": "An article about fruit benefits.",
-      "imageUrl": "https://images.unsplash.com/photo-1642588420290-058839d71554?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxoZWFsdGglMjBudXRyaXRpb258ZW58MHx8fHwxNzY4MzU2NjMxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "health nutrition"
-    },
-    {
-      "id": "news2",
-      "description": "An article about seasonal fruits.",
-      "imageUrl": "https://images.unsplash.com/photo-1629905796123-559d5cc00eb7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmcnVpdCUyMGJhc2tldHxlbnwwfHx8fDE3NjgzNTY2MzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "fruit basket"
-    },
-    {
-      "id": "about_team",
-      "description": "A picture of the store's team.",
-      "imageUrl": "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGl2ZXJzZSUyMHRlYW18ZW58MHx8fHwxNzY4MzIyMjU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "diverse team"
-    },
-    {
-      "id": "about_store",
-      "description": "A picture of the storefront.",
-      "imageUrl": "https://images.unsplash.com/photo-1744748208552-4592da29b8fe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtYXJrZXQlMjBzdGFsbHxlbnwwfHx8fDE3NjgzMTIzMDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "market stall"
+      "id": "team_member_4",
+      "description": "Portrait of a female quality manager holding a clipboard.",
+      "imageUrl": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "female manager"
     }
   ]
 }
