@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import type { Product } from '@/lib/types';
-import { Minus, Plus, ShoppingCart, ArrowLeft } from 'lucide-react';
+import { Phone, ArrowLeft } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent } from '@/components/ui/card';
 import { doc, getDoc, collection, getDocs, query, where, limit } from 'firebase/firestore';
@@ -14,7 +14,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 export default function ProductDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { toast } = useToast();
-  const [quantity, setQuantity] = useState(1);
   const [product, setProduct] = useState<Product | null>(null);
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -56,14 +55,6 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
   }, [id]);
 
 
-  const handleAddToCart = () => {
-    if (!product) return;
-    toast({
-      title: 'Đã thêm vào giỏ hàng',
-      description: `${quantity}kg ${product.name} đã được thêm vào giỏ hàng của bạn.`,
-    });
-  };
-
   if (loading) {
     return (
        <div className="bg-background py-16">
@@ -77,8 +68,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
               <Skeleton className="h-10 w-1/2 mb-6" />
               <Skeleton className="h-20 w-full mb-8" />
               <div className="flex items-center gap-4">
-                <Skeleton className="h-12 w-32" />
-                <Skeleton className="h-12 flex-grow" />
+                <Skeleton className="h-12 w-full" />
               </div>
             </div>
           </div>
@@ -128,19 +118,12 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
             </p>
             <p className="text-muted-foreground mt-6 leading-relaxed">{product.description}</p>
             
-            <div className="mt-8 flex items-center gap-4">
-              <div className="flex items-center border rounded-md">
-                <Button variant="ghost" size="icon" onClick={() => setQuantity(q => Math.max(1, q - 1))}>
-                  <Minus className="h-4 w-4" />
-                </Button>
-                <span className="w-12 text-center font-bold">{quantity}</span>
-                <Button variant="ghost" size="icon" onClick={() => setQuantity(q => q + 1)}>
-                  <Plus className="h-4 w-4" />
-                </Button>
-              </div>
-              <Button size="lg" className="flex-grow bg-accent text-accent-foreground hover:bg-accent/90" onClick={handleAddToCart}>
-                <ShoppingCart className="mr-2 h-5 w-5" />
-                Thêm vào giỏ hàng
+            <div className="mt-8">
+              <Button size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" asChild>
+                <Link href="/contact">
+                  <Phone className="mr-2 h-5 w-5" />
+                  Liên hệ mua hàng
+                </Link>
               </Button>
             </div>
           </div>

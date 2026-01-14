@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, ShoppingCart, User, Search, X } from 'lucide-react';
+import { Menu, User, Search, X } from 'lucide-react';
 import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -82,19 +82,16 @@ export function Header() {
                         <NavContent />
                     </nav>
                     <div className="flex items-center gap-3">
-                        <Button variant="ghost" size="icon" className="relative rounded-full p-2 text-text-main hover:bg-[#e7f3eb] dark:text-white dark:hover:bg-gray-800 transition-colors">
-                            <ShoppingCart />
-                            <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-text-main">3</span>
-                        </Button>
-
                          <Button variant="ghost" size="icon" asChild className="rounded-full p-2 text-text-main hover:bg-[#e7f3eb] dark:text-white dark:hover:bg-gray-800 transition-colors">
                            <Link href={user ? '/admin/dashboard' : '/admin/login'}>
                             <User />
                            </Link>
                         </Button>
                        
-                        <Button className="hidden sm:flex bg-primary text-text-main hover:bg-green-400 font-bold py-2 px-4 rounded-lg transition-colors text-sm">
-                            Mua Ngay
+                        <Button asChild className="hidden sm:flex bg-primary text-text-main hover:bg-green-400 font-bold py-2 px-4 rounded-lg transition-colors text-sm">
+                            <Link href="/products">
+                                Mua Ngay
+                            </Link>
                         </Button>
                         <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
                             {isMenuOpen ? <X /> : <Menu />}
