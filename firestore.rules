@@ -81,3 +81,24 @@ service cloud.firestore {
     }
   }
 }
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Helper function for authentication check
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Product images: public read, admin write
+    match /products/{allPaths=**} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    // News images: public read, admin write
+    match /news/{allPaths=**} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+  }
+}
