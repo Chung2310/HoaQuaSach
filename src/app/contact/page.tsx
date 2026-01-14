@@ -133,18 +133,23 @@ export default function ContactPage() {
                         <p className="text-muted-foreground text-sm mt-1">Tìm đường đến cửa hàng gần nhất của chúng tôi.</p>
                     </div>
                     <Button variant="outline" asChild>
-                        <a href="#" target="_blank" rel="noopener noreferrer">
+                        <a href="https://www.google.com/maps/search/?api=1&query=110+Đ.+Lê+Quang+Đạo,+Đồng+Nguyên,+Từ+Sơn,+Bắc+Ninh" target="_blank" rel="noopener noreferrer">
                         Mở Google Maps
                         <ExternalLink className="ml-2 h-4 w-4" />
                         </a>
                     </Button>
                 </div>
                 <div className="relative w-full h-[450px] rounded-2xl overflow-hidden border border-border dark:border-white/10 shadow-lg group">
-                    <Image src="https://images.unsplash.com/photo-1566576721346-d4a3b4ea954d?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Map showing location" fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-500"></div>
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-                        <MapPin className="text-primary text-5xl drop-shadow-md animate-bounce" />
-                    </div>
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3719.894709403487!2d105.95294581541108!3d21.19637178590829!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31350b5e82845c43%3A0x5a18b623d387797e!2zMTEwIMSQLiBMw6ogUXVhbmcgxJDhuqFvLCDEkOG7k25nIE5ndXnDqm4sIFThu4ogU8ahbiwgQuG6r2MgTmluaCwgVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1689848525857!5m2!1svi!2s"
+                        width="100%"
+                        height="100%"
+                        style={{ border: 0 }}
+                        allowFullScreen={false}
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        title="Google Map of Sach Mart location"
+                    ></iframe>
                 </div>
             </div>
             <div>
