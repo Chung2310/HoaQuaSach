@@ -9,6 +9,8 @@ export interface Product {
   imageUrl: string;
   createdAt?: Timestamp;
   origin?: string;
+  isNew?: boolean;
+  discount?: number;
 }
 
 export interface NewsArticle {
@@ -17,7 +19,7 @@ export interface NewsArticle {
   content: string;
   imageUrl: string;
   author: string;
-  createdAt: Timestamp;
+  createdAt: Timestamp | Date;
 }
 
 export interface Contact {
@@ -27,3 +29,5 @@ export interface Contact {
   message: string;
   createdAt: Timestamp;
 }
+
+    
