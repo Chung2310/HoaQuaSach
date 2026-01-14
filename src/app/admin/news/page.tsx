@@ -43,7 +43,7 @@ export default function ManageNewsPage() {
       const articles = snapshot.docs.map(doc => ({ 
         id: doc.id, 
         ...doc.data(),
-        createdAt: doc.data().createdAt.toDate() // Convert Firestore Timestamp to Date
+        createdAt: doc.data().createdAt?.toDate() // Convert Firestore Timestamp to Date
       } as NewsArticle));
       setNews(articles);
       setLoading(false);

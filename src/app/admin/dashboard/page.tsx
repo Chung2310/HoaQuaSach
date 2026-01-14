@@ -233,7 +233,7 @@ export default function DashboardPage() {
                                 <span className="text-xs font-bold text-primary uppercase tracking-wide">Tin tức</span>
                             </div>
                             <h4 className="font-bold text-text-main text-lg leading-tight line-clamp-2 mb-1 group-hover:text-primary transition-colors">{post.title}</h4>
-                             <p className="text-xs text-muted-foreground">{new Date(post.createdAt).toLocaleDateString('vi-VN')} • Bởi {post.author}</p>
+                             <p className="text-xs text-muted-foreground">{post.createdAt ? new Date(post.createdAt).toLocaleDateString('vi-VN') : '...'} • Bởi {post.author}</p>
                         </div>
                         <div className="flex items-center justify-end gap-2 mt-2">
                              <Button asChild variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-text-main"><Link href={`/news/${post.id}`} target="_blank"><Edit className="h-4 w-4" /></Link></Button>

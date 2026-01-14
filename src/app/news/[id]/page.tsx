@@ -33,7 +33,7 @@ export default function NewsDetailPage({
   const firestore = useFirestore();
 
   useEffect(() => {
-    if (!id) return;
+    if (!id || !firestore) return;
 
     const fetchArticle = async () => {
       setLoading(true);
@@ -44,7 +44,7 @@ export default function NewsDetailPage({
         const articleData = {
           id: articleSnap.id,
           ...articleSnap.data(),
-          createdAt: articleSnap.data().createdAt.toDate(),
+          createdAt: articleSnap.data().createdAt?.toDate(),
         } as NewsArticle;
         setArticle(articleData);
 
@@ -59,7 +59,7 @@ export default function NewsDetailPage({
             ({
               id: doc.id,
               ...doc.data(),
-              createdAt: doc.data().createdAt.toDate(),
+              createdAt: doc.data().createdAt?.toDate(),
             } as NewsArticle)
         );
         setRelatedNews(related);
@@ -122,7 +122,7 @@ export default function NewsDetailPage({
               <div className="flex items-center gap-2">
                 <Calendar className="h-4 w-4" />
                 <span>
-                  {format(new Date(article.createdAt as any), 'PPP', { locale: vi })}
+                  {article.createdAt ? format(new Date(article.createdAt as any), 'PPP', { locale: vi }) : '...'}
                 </span>
               </div>
               <div className="flex items-center gap-2">

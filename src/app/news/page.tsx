@@ -28,7 +28,7 @@ export default function NewsPage() {
           ({
             id: doc.id,
             ...doc.data(),
-            createdAt: doc.data().createdAt.toDate(),
+            createdAt: doc.data().createdAt?.toDate(),
           } as NewsArticle)
       );
       setNewsArticles(articles);
@@ -80,7 +80,7 @@ export default function NewsPage() {
                 </div>
                 <div className="p-6 flex flex-col flex-grow">
                   <p className="text-sm text-muted-foreground mb-2">
-                    {format(new Date(article.createdAt as any), 'PPP', { locale: vi })}
+                    {article.createdAt ? format(new Date(article.createdAt as any), 'PPP', { locale: vi }) : '...'}
                   </p>
                   <h2 className="text-xl font-bold font-headline flex-grow">
                     {article.title}

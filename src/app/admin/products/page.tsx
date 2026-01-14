@@ -40,7 +40,7 @@ export default function ManageProductsPage() {
   useEffect(() => {
     if (!productsQuery) return;
     const unsubscribe = onSnapshot(productsQuery, (snapshot) => {
-      const prods = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Product));
+      const prods = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data(), createdAt: doc.data().createdAt?.toDate() } as Product));
       setProducts(prods);
       setLoading(false);
     });
