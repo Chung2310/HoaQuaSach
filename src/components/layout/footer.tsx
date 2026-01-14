@@ -35,12 +35,6 @@ export function Footer() {
               <Link href="#" className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-text-main dark:text-white hover:bg-primary hover:text-white transition-colors cursor-pointer">
                 <Facebook className="w-4 h-4" />
               </Link>
-              <Link href="#" className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-text-main dark:text-white hover:bg-primary hover:text-white transition-colors cursor-pointer">
-                <Instagram className="w-4 h-4" />
-              </Link>
-               <Link href="#" className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-text-main dark:text-white hover:bg-primary hover:text-white transition-colors cursor-pointer">
-                <Youtube className="w-4 h-4" />
-              </Link>
             </div>
           </div>
           {/* Links */}
@@ -71,7 +65,7 @@ export function Footer() {
               </li>
                <li className="flex items-center gap-3 text-sm text-muted-foreground">
                 <ZaloIcon className="text-primary text-base shrink-0 w-4 h-4" />
-                0917888468 (Zalo OA)
+                0917888468
               </li>
               <li className="flex items-center gap-3 text-sm text-muted-foreground">
                 <Mail className="text-primary text-base shrink-0" />
