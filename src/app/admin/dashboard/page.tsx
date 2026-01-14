@@ -186,8 +186,8 @@ export default function DashboardPage() {
                     <TableCell className="font-medium">{new Intl.NumberFormat('vi-VN').format(product.price)} đ/kg</TableCell>
                     <TableCell className="text-right">
                        <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <Button asChild variant="ghost" size="icon" className="h-8 w-8" title="Chỉnh sửa"><Link href="/admin/products"><Edit className="h-4 w-4" /></Link></Button>
-                        <Button asChild variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive" title="Xóa"><Link href="/admin/products"><Trash2 className="h-4 w-4" /></Link></Button>
+                        <Button asChild variant="ghost" size="icon" className="h-8 w-8" title="Chỉnh sửa"><Link href={`/admin/products`}><Edit className="h-4 w-4" /></Link></Button>
+                        <Button asChild variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive" title="Xóa"><Link href={`/admin/products/${product.id}/delete`}><Trash2 className="h-4 w-4" /></Link></Button>
                       </div>
                     </TableCell>
                   </TableRow>

@@ -79,7 +79,7 @@ export function ProductsTable({ products, onEdit, onDelete, loading }: ProductsT
                         <Edit className="mr-2 h-4 w-4" />
                         Chỉnh sửa
                       </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => onDelete(product)} className="text-destructive">
+                      <DropdownMenuItem onClick={() => onDelete(product)} className="text-destructive focus:bg-destructive/10 focus:text-destructive">
                         <Trash2 className="mr-2 h-4 w-4" />
                         Xóa
                       </DropdownMenuItem>
