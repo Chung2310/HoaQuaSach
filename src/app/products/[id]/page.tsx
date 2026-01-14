@@ -18,7 +18,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
   const [product, setProduct] = useState<Product | null>(null);
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
-  const { id } = params;
+  const id = params.id;
 
   useEffect(() => {
     if (!id) return;
@@ -33,15 +33,17 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
         setProduct(productData);
 
         // Fetch related products
-        const relatedQuery = query(
-          collection(firestore, 'products'),
-          where('category', '==', productData.category),
-          where('id', '!=', productData.id),
-          limit(4)
-        );
-        const relatedSnap = await getDocs(relatedQuery);
-        const related = relatedSnap.docs.map(doc => ({ id: doc.id, ...doc.data() } as Product));
-        setRelatedProducts(related);
+        if (productData.category) {
+            const relatedQuery = query(
+              collection(firestore, 'products'),
+              where('category', '==', productData.category),
+              where('__name__', '!=', productData.id),
+              limit(4)
+            );
+            const relatedSnap = await getDocs(relatedQuery);
+            const related = relatedSnap.docs.map(doc => ({ id: doc.id, ...doc.data() } as Product));
+            setRelatedProducts(related);
+        }
 
       } else {
         // Handle product not found
