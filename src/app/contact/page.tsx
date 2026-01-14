@@ -42,6 +42,7 @@ export default function ContactPage() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
+    if(!firestore) return;
     setIsSubmitting(true);
     try {
       await addDoc(collection(firestore, 'contacts'), {
@@ -96,16 +97,19 @@ export default function ContactPage() {
                 <MapPin className="h-8 w-8" />
               </div>
               <h3 className="font-bold text-xl text-card-foreground mb-2">Địa chỉ cửa hàng</h3>
-              <p className="text-muted-foreground leading-relaxed">123 Đường Xanh, Phường Bến Nghé,<br />Quận 1, TP. Hồ Chí Minh</p>
+              <p className="text-muted-foreground leading-relaxed">
+                120 Trần Hưng Đạo - Tiền An - Tp Bắc Ninh<br />
+                110 Đ. Lê Quang Đạo, Đồng Nguyên, Từ Sơn, Bắc Ninh
+                </p>
             </div>
             <div className="group flex flex-col items-center text-center p-8 rounded-2xl bg-card border border-border dark:border-white/10 shadow-sm hover:shadow-lg transition-all hover:border-primary/50">
               <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
                 <Phone className="h-8 w-8" />
               </div>
               <h3 className="font-bold text-xl text-card-foreground mb-2">Hotline hỗ trợ</h3>
-              <p className="text-muted-foreground mb-3">1900 123 456 (8:00 - 21:00)</p>
+              <p className="text-muted-foreground mb-3">0917888468 (8:00 - 21:00)</p>
               <Button asChild>
-                <a href="tel:1900123456">
+                <a href="tel:0917888468">
                   <Phone className="mr-2 h-4 w-4" />
                   Gọi ngay
                 </a>
@@ -116,8 +120,7 @@ export default function ContactPage() {
                 <Mail className="h-8 w-8" />
               </div>
               <h3 className="font-bold text-xl text-card-foreground mb-2">Email</h3>
-              <p className="text-muted-foreground mb-1">cskh@sachmart.vn</p>
-              <p className="text-muted-foreground">business@sachmart.vn</p>
+              <p className="text-muted-foreground mb-1">hoaquasachbacninh@gmail.com</p>
             </div>
           </div>
         </div>
