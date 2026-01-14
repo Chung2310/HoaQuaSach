@@ -173,7 +173,7 @@ export default function Home() {
                 {testimonialImages.customer1 && <Image src={testimonialImages.customer1.imageUrl} alt={testimonialImages.customer1.description} width={40} height={40} className="rounded-full object-cover" data-ai-hint={testimonialImages.customer1.imageHint}/>}
                 <div>
                   <h4 className="font-bold text-sm text-text-main dark:text-white">Chị Thu Hằng</h4>
-                  <p className="text-xs text-text-sub">Quận 3, TP.HCM</p>
+                  <p className="text-xs text-text-sub">Võ Cường, TP. Bắc Ninh</p>
                 </div>
               </div>
             </div>
@@ -186,7 +186,7 @@ export default function Home() {
                 {testimonialImages.customer2 && <Image src={testimonialImages.customer2.imageUrl} alt={testimonialImages.customer2.description} width={40} height={40} className="rounded-full object-cover" data-ai-hint={testimonialImages.customer2.imageHint} />}
                 <div>
                   <h4 className="font-bold text-sm text-text-main dark:text-white">Anh Minh Tuấn</h4>
-                  <p className="text-xs text-text-sub">Cầu Giấy, Hà Nội</p>
+                  <p className="text-xs text-text-sub">Tiền An, TP. Bắc Ninh</p>
                 </div>
               </div>
             </div>
@@ -199,7 +199,7 @@ export default function Home() {
                 {testimonialImages.customer3 && <Image src={testimonialImages.customer3.imageUrl} alt={testimonialImages.customer3.description} width={40} height={40} className="rounded-full object-cover" data-ai-hint={testimonialImages.customer3.imageHint}/>}
                 <div>
                   <h4 className="font-bold text-sm text-text-main dark:text-white">Chị Mai Lan</h4>
-                  <p className="text-xs text-text-sub">Thủ Đức, TP.HCM</p>
+                  <p className="text-xs text-text-sub">Suối Hoa, TP. Bắc Ninh</p>
                 </div>
               </div>
             </div>
