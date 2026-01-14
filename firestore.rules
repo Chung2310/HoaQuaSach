@@ -27,13 +27,14 @@ service cloud.firestore {
 
 service firebase.storage {
   match /b/{bucket}/o {
-    // Helper function for authentication check
+    // Helper function for authentication check.
     function isSignedIn() {
       return request.auth != null;
     }
 
     // Allow public read access to all files.
     // Allow write access (create, update, delete) only for authenticated users.
+    // Re-deploying rules to fix unauthorized access.
     match /{allPaths=**} {
       allow read: if true;
       allow write: if isSignedIn();
