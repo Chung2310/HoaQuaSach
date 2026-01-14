@@ -1,0 +1,215 @@
+'use client';
+
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { Button } from '@/components/ui/button';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { useToast } from '@/hooks/use-toast';
+import type { Product } from '@/lib/types';
+import { addDoc, collection, doc, serverTimestamp, updateDoc } from 'firebase/firestore';
+import { firestore, storage } from '@/lib/firebase/config';
+import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
+import { useState } from 'react';
+import { translateToVietnamese } from '@/ai/flows/translate-to-vietnamese';
+import { Languages } from 'lucide-react';
+
+const formSchema = z.object({
+  name: z.string().min(2, 'Tên phải có ít nhất 2 ký tự.'),
+  price: z.coerce.number().min(0, 'Giá không được âm.'),
+  category: z.string().min(1, 'Vui lòng chọn danh mục.'),
+  description: z.string().min(10, 'Mô tả phải có ít nhất 10 ký tự.'),
+  image: z.any(),
+});
+
+interface ProductFormProps {
+  product?: Product | null;
+  onFinished: () => void;
+}
+
+export function ProductForm({ product, onFinished }: ProductFormProps) {
+  const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isTranslating, setIsTranslating] = useState(false);
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: product?.name || '',
+      price: product?.price || 0,
+      category: product?.category || '',
+      description: product?.description || '',
+      image: null,
+    },
+  });
+
+  async function handleTranslate() {
+    const description = form.getValues('description');
+    if (!description) {
+      toast({ title: 'Chưa có mô tả', description: 'Vui lòng nhập mô tả trước khi dịch.', variant: 'destructive' });
+      return;
+    }
+    setIsTranslating(true);
+    try {
+      const result = await translateToVietnamese({ text: description });
+      if (result.translatedText) {
+        form.setValue('description', result.translatedText);
+        toast({ title: 'Dịch thành công!', description: 'Mô tả đã được dịch sang tiếng Việt.' });
+      }
+    } catch (error) {
+      toast({ title: 'Lỗi dịch', description: 'Không thể dịch văn bản. Vui lòng thử lại.', variant: 'destructive' });
+    } finally {
+      setIsTranslating(false);
+    }
+  }
+
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setIsSubmitting(true);
+    try {
+      let imageUrl = product?.imageUrl || '';
+      if (values.image && values.image.length > 0) {
+        const file = values.image[0] as File;
+        const storageRef = ref(storage, `products/${Date.now()}_${file.name}`);
+        await uploadBytes(storageRef, file);
+        imageUrl = await getDownloadURL(storageRef);
+      } else if (!product) {
+        toast({ title: 'Thiếu hình ảnh', description: 'Vui lòng chọn hình ảnh cho sản phẩm mới.', variant: 'destructive'});
+        setIsSubmitting(false);
+        return;
+      }
+      
+      const productData = {
+        name: values.name,
+        price: values.price,
+        category: values.category,
+        description: values.description,
+        imageUrl: imageUrl,
+      };
+
+      if (product) {
+        // Update existing product
+        const productRef = doc(firestore, 'products', product.id);
+        await updateDoc(productRef, productData);
+        toast({ title: 'Thành công', description: 'Sản phẩm đã được cập nhật.' });
+      } else {
+        // Add new product
+        await addDoc(collection(firestore, 'products'), {
+          ...productData,
+          createdAt: serverTimestamp(),
+        });
+        toast({ title: 'Thành công', description: 'Sản phẩm mới đã được thêm.' });
+      }
+      onFinished();
+    } catch (error) {
+      console.error('Error submitting form: ', error);
+      toast({ title: 'Có lỗi xảy ra', description: 'Không thể lưu sản phẩm.', variant: 'destructive' });
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <FormField
+          control={form.control}
+          name="name"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Tên sản phẩm</FormLabel>
+              <FormControl><Input placeholder="Táo Gala" {...field} /></FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <div className="grid grid-cols-2 gap-4">
+          <FormField
+            control={form.control}
+            name="price"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Giá (VND/kg)</FormLabel>
+                <FormControl><Input type="number" placeholder="50000" {...field} /></FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="category"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Danh mục</FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormControl><SelectTrigger><SelectValue placeholder="Chọn danh mục" /></SelectTrigger></FormControl>
+                  <SelectContent>
+                    <SelectItem value="Trái cây nhập khẩu">Trái cây nhập khẩu</SelectItem>
+                    <SelectItem value="Trái cây địa phương">Trái cây địa phương</SelectItem>
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+        <FormField
+          control={form.control}
+          name="description"
+          render={({ field }) => (
+            <FormItem>
+              <div className="flex justify-between items-center">
+                <FormLabel>Mô tả</FormLabel>
+                <Button type="button" variant="ghost" size="sm" onClick={handleTranslate} disabled={isTranslating}>
+                  <Languages className="mr-2 h-4 w-4" />
+                  {isTranslating ? 'Đang dịch...' : 'Dịch sang tiếng Việt'}
+                </Button>
+              </div>
+              <FormControl><Textarea placeholder="Mô tả chi tiết về sản phẩm..." {...field} className="min-h-[100px]" /></FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="image"
+          render={({ field: { onChange, value, ...rest } }) => (
+            <FormItem>
+              <FormLabel>Hình ảnh</FormLabel>
+              <FormControl>
+                <Input type="file" accept="image/*" onChange={e => onChange(e.target.files)} {...rest} />
+              </FormControl>
+              {product?.imageUrl && !value && (
+                <div className='mt-2 text-sm text-muted-foreground'>
+                  <p>Hình ảnh hiện tại:</p>
+                  <img src={product.imageUrl} alt="current" className="h-20 w-20 rounded-md object-cover mt-1" />
+                </div>
+              )}
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <div className="flex justify-end">
+          <Button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? 'Đang lưu...' : 'Lưu Sản phẩm'}
+          </Button>
+        </div>
+      </form>
+    </Form>
+  );
+}
