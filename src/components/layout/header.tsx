@@ -91,8 +91,7 @@ export function Header() {
                        
                         <Button asChild className="flex bg-primary text-text-main hover:bg-green-400 font-bold py-2 px-4 rounded-lg transition-colors text-sm">
                             <Link href="/contact">
-                                <ShoppingCart className="mr-2 h-4 w-4" />
-                                Mua Ngay
+                                Liên hệ mua hàng
                             </Link>
                         </Button>
                         <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>

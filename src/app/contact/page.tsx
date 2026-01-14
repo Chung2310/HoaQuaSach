@@ -15,10 +15,12 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin, ExternalLink } from 'lucide-react';
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { firestore } from '@/lib/firebase/config';
 import { useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Tên phải có ít nhất 2 ký tự.' }),
@@ -63,93 +65,168 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-16">
-      <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold font-headline">Liên hệ với chúng tôi</h1>
-        <p className="text-lg text-muted-foreground mt-4 max-w-3xl mx-auto">
-          Có câu hỏi hoặc góp ý? Đừng ngần ngại gửi tin nhắn cho chúng tôi.
-        </p>
+    <>
+      <div className="w-full">
+        <div className="relative h-[250px] w-full overflow-hidden md:h-[350px]">
+          <Image
+            src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="Fresh green fruits and vegetables background banner"
+            fill
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-background-dark/70 via-background-dark/20 to-transparent" />
+
+          <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-12 lg:px-20 max-w-7xl mx-auto">
+            <span className="mb-2 text-primary font-bold text-sm uppercase tracking-wider">Hỗ trợ 24/7</span>
+            <h1 className="text-3xl md:text-5xl font-black text-white leading-tight">Liên Hệ Với Chúng Tôi</h1>
+            <p className="mt-2 text-gray-200 max-w-xl text-lg">Chúng tôi luôn sẵn sàng lắng nghe ý kiến đóng góp của bạn để nâng cao chất lượng dịch vụ trái cây sạch.</p>
+          </div>
+        </div>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-        <div className="bg-secondary/50 p-8 rounded-lg">
-          <h2 className="text-2xl font-bold mb-6 font-headline">Thông tin liên hệ</h2>
-          <div className="space-y-6">
-            <div className="flex items-start">
-              <MapPin className="h-6 w-6 text-primary mt-1 mr-4" />
-              <div>
-                <h3 className="font-semibold">Địa chỉ</h3>
-                <p className="text-muted-foreground">123 Đường ABC, Quận 1, TP. Hồ Chí Minh</p>
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mb-16">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <h2 className="text-3xl font-bold mb-4 text-text-main dark:text-white">Thông tin liên hệ</h2>
+            <p className="text-lg text-muted-foreground dark:text-gray-400">Kết nối trực tiếp với Sạch Mart qua các kênh chính thức dưới đây.</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="group flex flex-col items-center text-center p-8 rounded-2xl bg-card border border-border dark:border-white/10 shadow-sm hover:shadow-lg transition-all hover:border-primary/50">
+              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                <MapPin className="h-8 w-8" />
               </div>
+              <h3 className="font-bold text-xl text-card-foreground mb-2">Địa chỉ cửa hàng</h3>
+              <p className="text-muted-foreground leading-relaxed">123 Đường Xanh, Phường Bến Nghé,<br />Quận 1, TP. Hồ Chí Minh</p>
             </div>
-            <div className="flex items-start">
-              <Phone className="h-6 w-6 text-primary mt-1 mr-4" />
-              <div>
-                <h3 className="font-semibold">Điện thoại</h3>
-                <p className="text-muted-foreground">(+84) 123 456 789</p>
+            <div className="group flex flex-col items-center text-center p-8 rounded-2xl bg-card border border-border dark:border-white/10 shadow-sm hover:shadow-lg transition-all hover:border-primary/50">
+              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                <Phone className="h-8 w-8" />
               </div>
+              <h3 className="font-bold text-xl text-card-foreground mb-2">Hotline hỗ trợ</h3>
+              <p className="text-muted-foreground mb-3">1900 123 456 (8:00 - 21:00)</p>
+              <Button asChild>
+                <a href="tel:1900123456">
+                  <Phone className="mr-2 h-4 w-4" />
+                  Gọi ngay
+                </a>
+              </Button>
             </div>
-            <div className="flex items-start">
-              <Mail className="h-6 w-6 text-primary mt-1 mr-4" />
-              <div>
-                <h3 className="font-semibold">Email</h3>
-                <p className="text-muted-foreground">lienhe@vuontraicayviet.com</p>
+            <div className="group flex flex-col items-center text-center p-8 rounded-2xl bg-card border border-border dark:border-white/10 shadow-sm hover:shadow-lg transition-all hover:border-primary/50">
+              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                <Mail className="h-8 w-8" />
               </div>
+              <h3 className="font-bold text-xl text-card-foreground mb-2">Email</h3>
+              <p className="text-muted-foreground mb-1">cskh@sachmart.vn</p>
+              <p className="text-muted-foreground">business@sachmart.vn</p>
             </div>
           </div>
         </div>
-        <div>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-              <FormField
-                control={form.control}
-                name="name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Họ và tên</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Nguyễn Văn A" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Email</FormLabel>
-                    <FormControl>
-                      <Input placeholder="email@example.com" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="message"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Nội dung</FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder="Nội dung tin nhắn của bạn..."
-                        className="min-h-[150px]"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" disabled={isSubmitting}>
-                {isSubmitting ? 'Đang gửi...' : 'Gửi tin nhắn'}
-              </Button>
-            </form>
-          </Form>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                 <div className="flex flex-col sm:flex-row items-center justify-between mb-6 gap-4">
+                    <div>
+                        <h2 className="text-2xl font-bold text-text-main dark:text-white">Ghé thăm cửa hàng</h2>
+                        <p className="text-muted-foreground text-sm mt-1">Tìm đường đến cửa hàng gần nhất của chúng tôi.</p>
+                    </div>
+                    <Button variant="outline" asChild>
+                        <a href="#" target="_blank" rel="noopener noreferrer">
+                        Mở Google Maps
+                        <ExternalLink className="ml-2 h-4 w-4" />
+                        </a>
+                    </Button>
+                </div>
+                <div className="relative w-full h-[450px] rounded-2xl overflow-hidden border border-border dark:border-white/10 shadow-lg group">
+                    <Image src="https://images.unsplash.com/photo-1566576721346-d4a3b4ea954d?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Map showing location" fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-500"></div>
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                        <MapPin className="text-primary text-5xl drop-shadow-md animate-bounce" />
+                    </div>
+                </div>
+            </div>
+            <div>
+            <div className="text-center md:text-left mb-8">
+                <h2 className="text-3xl font-bold font-headline">Gửi tin nhắn cho chúng tôi</h2>
+                <p className="text-lg text-muted-foreground mt-2">
+                Có câu hỏi hoặc góp ý? Đừng ngần ngại điền vào form bên dưới.
+                </p>
+            </div>
+             <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>Họ và tên</FormLabel>
+                        <FormControl>
+                        <Input placeholder="Nguyễn Văn A" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>Email</FormLabel>
+                        <FormControl>
+                        <Input placeholder="email@example.com" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="message"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>Nội dung</FormLabel>
+                        <FormControl>
+                        <Textarea
+                            placeholder="Nội dung tin nhắn của bạn..."
+                            className="min-h-[120px]"
+                            {...field}
+                        />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                <Button type="submit" className="w-full" disabled={isSubmitting}>
+                    {isSubmitting ? 'Đang gửi...' : 'Gửi tin nhắn'}
+                </Button>
+                </form>
+            </Form>
+            </div>
+        </div>
+
+      </div>
+       <div className="border-t border-border pt-16 pb-12 text-center bg-card dark:bg-card">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h3 className="text-2xl font-bold mb-4">Câu hỏi thường gặp</h3>
+          <p className="text-muted-foreground mb-10 max-w-2xl mx-auto">Bạn có thắc mắc về chính sách giao hàng, đổi trả hoặc nguồn gốc sản phẩm? Hãy xem qua danh sách câu hỏi thường gặp của chúng tôi.</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left max-w-4xl mx-auto">
+            <Link href="#" className="group block p-6 rounded-xl bg-background border border-border hover:border-primary hover:shadow-md transition-all">
+              <span className="material-symbols-outlined text-primary mb-3 text-3xl">local_shipping</span>
+              <h4 className="font-bold text-lg mb-2 group-hover:text-primary transition-colors">Chính sách giao hàng</h4>
+              <p className="text-sm text-muted-foreground">Phí ship và thời gian giao hàng dự kiến.</p>
+            </Link>
+            <Link href="#" className="group block p-6 rounded-xl bg-background border border-border hover:border-primary hover:shadow-md transition-all">
+              <span className="material-symbols-outlined text-primary mb-3 text-3xl">verified</span>
+              <h4 className="font-bold text-lg mb-2 group-hover:text-primary transition-colors">Nguồn gốc sản phẩm</h4>
+              <p className="text-sm text-muted-foreground">Chứng nhận VietGAP và quy trình kiểm định.</p>
+            </Link>
+            <Link href="#" className="group block p-6 rounded-xl bg-background border border-border hover:border-primary hover:shadow-md transition-all">
+              <span className="material-symbols-outlined text-primary mb-3 text-3xl">published_with_changes</span>
+              <h4 className="font-bold text-lg mb-2 group-hover:text-primary transition-colors">Đổi trả hàng hóa</h4>
+              <p className="text-sm text-muted-foreground">Quy định đổi trả trong vòng 24h.</p>
+            </Link>
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }
