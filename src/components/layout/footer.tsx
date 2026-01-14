@@ -5,6 +5,12 @@ import { SachMartLogo } from '../icons';
 import { Facebook, Instagram, Youtube, MapPin, Phone, Mail, Send } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 const ZaloIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg viewBox="0 0 24 24" {...props}>
@@ -32,9 +38,19 @@ export function Footer() {
               Hệ thống cửa hàng trái cây sạch hàng đầu, mang đến sức khỏe cho mọi nhà.
             </p>
             <div className="flex gap-4 mt-2">
-              <Link href="#" className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-text-main dark:text-white hover:bg-primary hover:text-white transition-colors cursor-pointer">
-                <Facebook className="w-4 h-4" />
-              </Link>
+               <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon" className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-text-main dark:text-white hover:bg-primary hover:text-white transition-colors cursor-pointer">
+                    <Facebook className="w-4 h-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                  <DropdownMenuItem asChild><Link href="https://www.facebook.com/hoaquasachbacninh/" target="_blank">Sạch Mart Bắc Ninh</Link></DropdownMenuItem>
+                  <DropdownMenuItem asChild><Link href="https://www.facebook.com/HoaQuaSachTuSon" target="_blank">Hoa Quả Sạch Từ Sơn</Link></DropdownMenuItem>
+                  <DropdownMenuItem asChild><Link href="https://www.facebook.com/sachmartbacninh/" target="_blank">Fanpage Sạch Mart</Link></DropdownMenuItem>
+                  <DropdownMenuItem asChild><Link href="https://www.facebook.com/HR.Sach.company/" target="_blank">Tuyển dụng</Link></DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </div>
           {/* Links */}
@@ -63,9 +79,9 @@ export function Footer() {
                 <Phone className="text-primary text-base shrink-0" />
                 0917888468
               </li>
-               <li className="flex items-center gap-3 text-sm text-muted-foreground">
+              <li className="flex items-center gap-3 text-sm text-muted-foreground">
                 <ZaloIcon className="text-primary text-base shrink-0 w-4 h-4" />
-                0917888468
+                0917888468 (Zalo OA)
               </li>
               <li className="flex items-center gap-3 text-sm text-muted-foreground">
                 <Mail className="text-primary text-base shrink-0" />
