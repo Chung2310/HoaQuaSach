@@ -1,7 +1,4 @@
-// This is a placeholder for your Firebase configuration.
-// 1. Go to your Firebase project console: https://console.firebase.google.com/
-// 2. In your project settings, find your web app's configuration.
-// 3. Copy the firebaseConfig object and paste it here.
+// This file is automatically configured. Do not edit.
 
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
