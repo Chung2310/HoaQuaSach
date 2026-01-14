@@ -9,7 +9,7 @@ import { Phone, ArrowLeft } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent } from '@/components/ui/card';
 import { doc, getDoc, collection, getDocs, query, where, limit } from 'firebase/firestore';
-import { firestore } from '@/lib/firebase/config';
+import { useFirestore } from '@/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export default function ProductDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -18,9 +18,10 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const { id } = use(params);
+  const firestore = useFirestore();
 
   useEffect(() => {
-    if (!id) return;
+    if (!id || !firestore) return;
 
     const fetchProduct = async () => {
       setLoading(true);
@@ -52,7 +53,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
     };
 
     fetchProduct();
-  }, [id]);
+  }, [id, firestore]);
 
 
   if (loading) {

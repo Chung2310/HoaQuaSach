@@ -24,7 +24,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
-import { firestore } from '@/lib/firebase/config';
+import { useFirestore, useMemoFirebase } from '@/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
 
 const categories = [
@@ -202,10 +202,17 @@ export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
+  const firestore = useFirestore();
+
+  const productsQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return query(collection(firestore, 'products'), orderBy('createdAt', 'desc'));
+  }, [firestore]);
 
   useEffect(() => {
-    const q = query(collection(firestore, 'products'), orderBy('createdAt', 'desc'));
-    const unsubscribe = onSnapshot(q, (snapshot) => {
+    if (!productsQuery) return;
+
+    const unsubscribe = onSnapshot(productsQuery, (snapshot) => {
       const prods = snapshot.docs.map(doc => ({
         id: doc.id,
         ...doc.data(),
@@ -215,7 +222,7 @@ export default function ProductsPage() {
       setLoading(false);
     });
     return () => unsubscribe();
-  }, []);
+  }, [productsQuery]);
 
   const filteredProducts = useMemo(() => {
     return products.filter((product) =>
@@ -352,5 +359,4 @@ export default function ProductsPage() {
     </>
   );
 }
-
     

@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
-import { firestore } from '@/lib/firebase/config';
+import { useFirestore, useMemoFirebase } from '@/firebase';
 import type { Contact } from '@/lib/types';
 import {
   Table,
@@ -19,10 +19,17 @@ import { vi } from 'date-fns/locale';
 export default function ViewContactsPage() {
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [loading, setLoading] = useState(true);
+  const firestore = useFirestore();
+
+  const contactsQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return query(collection(firestore, 'contacts'), orderBy('createdAt', 'desc'));
+  }, [firestore]);
+
 
   useEffect(() => {
-    const q = query(collection(firestore, 'contacts'), orderBy('createdAt', 'desc'));
-    const unsubscribe = onSnapshot(q, (snapshot) => {
+    if (!contactsQuery) return;
+    const unsubscribe = onSnapshot(contactsQuery, (snapshot) => {
       const contactData = snapshot.docs.map(doc => ({
         id: doc.id,
         ...doc.data(),
@@ -32,7 +39,7 @@ export default function ViewContactsPage() {
       setLoading(false);
     });
     return () => unsubscribe();
-  }, []);
+  }, [contactsQuery]);
 
   return (
     <div>

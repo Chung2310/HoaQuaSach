@@ -1,8 +1,8 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { collection, onSnapshot, query, orderBy, deleteDoc, doc } from 'firebase/firestore';
-import { firestore, storage } from '@/lib/firebase/config';
-import { deleteObject, ref } from 'firebase/storage';
+import { useFirestore, useMemoFirebase } from '@/firebase';
+import { getStorage, deleteObject, ref } from 'firebase/storage';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { NewsForm } from '@/components/admin/news-form';
@@ -27,12 +27,19 @@ export default function ManageNewsPage() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [selectedArticle, setSelectedArticle] = useState<NewsArticle | null>(null);
   const [articleToDelete, setArticleToDelete] = useState<NewsArticle | null>(null);
+  const firestore = useFirestore();
+  const storage = getStorage();
 
   const { toast } = useToast();
+  
+  const newsQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return query(collection(firestore, 'news'), orderBy('createdAt', 'desc'));
+  }, [firestore]);
 
   useEffect(() => {
-    const q = query(collection(firestore, 'news'), orderBy('createdAt', 'desc'));
-    const unsubscribe = onSnapshot(q, (snapshot) => {
+    if (!newsQuery) return;
+    const unsubscribe = onSnapshot(newsQuery, (snapshot) => {
       const articles = snapshot.docs.map(doc => ({ 
         id: doc.id, 
         ...doc.data(),
@@ -42,7 +49,7 @@ export default function ManageNewsPage() {
       setLoading(false);
     });
     return () => unsubscribe();
-  }, []);
+  }, [newsQuery]);
 
   const handleEdit = (article: NewsArticle) => {
     setSelectedArticle(article);

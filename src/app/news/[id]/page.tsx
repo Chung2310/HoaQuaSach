@@ -18,7 +18,7 @@ import { vi } from 'date-fns/locale';
 import { Calendar, User, ArrowLeft } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { firestore } from '@/lib/firebase/config';
+import { useFirestore } from '@/firebase';
 import type { NewsArticle } from '@/lib/types';
 
 export default function NewsDetailPage({
@@ -30,6 +30,7 @@ export default function NewsDetailPage({
   const [relatedNews, setRelatedNews] = useState<NewsArticle[]>([]);
   const [loading, setLoading] = useState(true);
   const { id } = use(params);
+  const firestore = useFirestore();
 
   useEffect(() => {
     if (!id) return;
@@ -69,7 +70,7 @@ export default function NewsDetailPage({
     };
 
     fetchArticle();
-  }, [id]);
+  }, [id, firestore]);
 
   if (loading) {
     return (

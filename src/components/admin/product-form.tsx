@@ -24,8 +24,8 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import type { Product } from '@/lib/types';
 import { addDoc, collection, doc, serverTimestamp, updateDoc } from 'firebase/firestore';
-import { firestore, storage } from '@/lib/firebase/config';
-import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
+import { useFirestore } from '@/firebase';
+import { getStorage, getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import { useState } from 'react';
 import { translateToVietnamese } from '@/ai/flows/translate-to-vietnamese';
 import { Languages } from 'lucide-react';
@@ -47,6 +47,8 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isTranslating, setIsTranslating] = useState(false);
+  const firestore = useFirestore();
+  const storage = getStorage();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),

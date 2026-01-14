@@ -1,8 +1,8 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { collection, onSnapshot, query, orderBy, deleteDoc, doc } from 'firebase/firestore';
-import { firestore, storage } from '@/lib/firebase/config';
-import { deleteObject, ref } from 'firebase/storage';
+import { useFirestore, useMemoFirebase } from '@/firebase';
+import { getStorage, deleteObject, ref } from 'firebase/storage';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { ProductForm } from '@/components/admin/product-form';
@@ -27,18 +27,25 @@ export default function ManageProductsPage() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [productToDelete, setProductToDelete] = useState<Product | null>(null);
+  const firestore = useFirestore();
+  const storage = getStorage();
 
   const { toast } = useToast();
 
+  const productsQuery = useMemoFirebase(() => {
+      if (!firestore) return null;
+      return query(collection(firestore, 'products'), orderBy('createdAt', 'desc'));
+  }, [firestore]);
+
   useEffect(() => {
-    const q = query(collection(firestore, 'products'), orderBy('createdAt', 'desc'));
-    const unsubscribe = onSnapshot(q, (snapshot) => {
+    if (!productsQuery) return;
+    const unsubscribe = onSnapshot(productsQuery, (snapshot) => {
       const prods = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Product));
       setProducts(prods);
       setLoading(false);
     });
     return () => unsubscribe();
-  }, []);
+  }, [productsQuery]);
 
   const handleEdit = (product: Product) => {
     setSelectedProduct(product);

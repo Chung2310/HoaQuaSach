@@ -25,9 +25,9 @@ import {
   Search,
 } from 'lucide-react';
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { collection, onSnapshot, query, orderBy, limit } from 'firebase/firestore';
-import { firestore } from '@/lib/firebase/config';
+import { useFirestore, useMemoFirebase } from '@/firebase';
 import type { Product, NewsArticle } from '@/lib/types';
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -38,17 +38,30 @@ export default function DashboardPage() {
     const [news, setNews] = useState<NewsArticle[]>([]);
     const [loadingProducts, setLoadingProducts] = useState(true);
     const [loadingNews, setLoadingNews] = useState(true);
+    const firestore = useFirestore();
+
+    const productsQuery = useMemoFirebase(() => {
+        if (!firestore) return null;
+        return query(collection(firestore, 'products'), orderBy('createdAt', 'desc'), limit(3));
+    }, [firestore]);
+    
+    const newsQuery = useMemoFirebase(() => {
+        if (!firestore) return null;
+        return query(collection(firestore, 'news'), orderBy('createdAt', 'desc'), limit(2));
+    }, [firestore]);
 
     useEffect(() => {
-        const productsQuery = query(collection(firestore, 'products'), orderBy('createdAt', 'desc'), limit(3));
-        const newsQuery = query(collection(firestore, 'news'), orderBy('createdAt', 'desc'), limit(2));
-
+        if (!productsQuery) return;
         const unsubscribeProducts = onSnapshot(productsQuery, (snapshot) => {
             const productData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Product));
             setProducts(productData);
             setLoadingProducts(false);
         });
+        return () => unsubscribeProducts();
+    }, [productsQuery]);
 
+    useEffect(() => {
+        if (!newsQuery) return;
         const unsubscribeNews = onSnapshot(newsQuery, (snapshot) => {
             const newsData = snapshot.docs.map(doc => ({ 
                 id: doc.id, 
@@ -58,12 +71,8 @@ export default function DashboardPage() {
             setNews(newsData);
             setLoadingNews(false);
         });
-
-        return () => {
-            unsubscribeProducts();
-            unsubscribeNews();
-        };
-    }, []);
+        return () => unsubscribeNews();
+    }, [newsQuery]);
 
 
   return (

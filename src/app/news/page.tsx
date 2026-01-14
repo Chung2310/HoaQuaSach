@@ -8,15 +8,17 @@ import { Button } from '@/components/ui/button';
 import { format } from 'date-fns';
 import { vi } from 'date-fns/locale';
 import { collection, getDocs, orderBy, query } from 'firebase/firestore';
-import { firestore } from '@/lib/firebase/config';
+import { useFirestore } from '@/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export default function NewsPage() {
   const [newsArticles, setNewsArticles] = useState<NewsArticle[]>([]);
   const [loading, setLoading] = useState(true);
+  const firestore = useFirestore();
 
   useEffect(() => {
     const fetchNews = async () => {
+      if (!firestore) return;
       setLoading(true);
       const newsCollection = collection(firestore, 'news');
       const q = query(newsCollection, orderBy('createdAt', 'desc'));
@@ -33,7 +35,7 @@ export default function NewsPage() {
       setLoading(false);
     };
     fetchNews();
-  }, []);
+  }, [firestore]);
 
   return (
     <div className="container mx-auto px-4 py-16">

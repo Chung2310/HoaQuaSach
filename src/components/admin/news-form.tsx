@@ -17,12 +17,11 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import type { NewsArticle } from '@/lib/types';
 import { addDoc, collection, doc, serverTimestamp, updateDoc } from 'firebase/firestore';
-import { firestore, storage } from '@/lib/firebase/config';
-import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
+import { useFirestore, useUser } from '@/firebase';
+import { getStorage, getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import { useState } from 'react';
 import { translateToVietnamese } from '@/ai/flows/translate-to-vietnamese';
 import { Languages } from 'lucide-react';
-import { useAuth } from '../auth/use-auth';
 
 const formSchema = z.object({
   title: z.string().min(5, 'Tiêu đề phải có ít nhất 5 ký tự.'),
@@ -39,7 +38,9 @@ export function NewsForm({ article, onFinished }: NewsFormProps) {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isTranslating, setIsTranslating] = useState(false);
-  const { user } = useAuth();
+  const { user } = useUser();
+  const firestore = useFirestore();
+  const storage = getStorage();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
