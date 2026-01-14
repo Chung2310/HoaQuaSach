@@ -27,7 +27,5 @@ export interface Contact {
   name: string;
   email: string;
   message: string;
-  createdAt: Timestamp;
+  createdAt: Timestamp | Date;
 }
-
-    
