@@ -1,0 +1,181 @@
+{
+  "entities": {
+    "Product": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Product",
+      "type": "object",
+      "description": "Represents a fruit product for sale.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the product."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the fruit product (e.g., 'Táo Việt Nam')."
+        },
+        "price": {
+          "type": "number",
+          "description": "Price of the fruit product (e.g., '50000')."
+        },
+        "description": {
+          "type": "string",
+          "description": "Full description of the fruit product, including nutritional information."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category of the fruit product (e.g., 'Trái cây nhập khẩu', 'Trái cây địa phương')."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the image for the fruit product, stored in Firebase Storage."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "price",
+        "description",
+        "category",
+        "imageUrl"
+      ]
+    },
+    "NewsArticle": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "NewsArticle",
+      "type": "object",
+      "description": "Represents a news article related to fruits or the store.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the news article."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the news article."
+        },
+        "content": {
+          "type": "string",
+          "description": "Full content of the news article."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the image for the news article."
+        },
+        "date": {
+          "type": "string",
+          "description": "Date of publication for the news article.",
+          "format": "date-time"
+        },
+        "author": {
+          "type": "string",
+          "description": "Author of the news article."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "content",
+        "imageUrl",
+        "date",
+        "author"
+      ]
+    },
+    "ContactInquiry": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ContactInquiry",
+      "type": "object",
+      "description": "Represents a contact inquiry submitted by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the contact inquiry."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the person submitting the inquiry."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the person submitting the inquiry.",
+          "format": "email"
+        },
+        "message": {
+          "type": "string",
+          "description": "Message content of the inquiry."
+        },
+        "submissionDate": {
+          "type": "string",
+          "description": "Date and time when the inquiry was submitted.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "message",
+        "submissionDate"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/products/{productId}",
+        "definition": {
+          "entityName": "Product",
+          "schema": {
+            "$ref": "#/backend/entities/Product"
+          },
+          "description": "Stores fruit product information.  Admin write access is controlled via Firebase Authentication.",
+          "params": [
+            {
+              "name": "productId",
+              "description": "Unique identifier for the fruit product."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/news/{newsArticleId}",
+        "definition": {
+          "entityName": "NewsArticle",
+          "schema": {
+            "$ref": "#/backend/entities/NewsArticle"
+          },
+          "description": "Stores news articles related to fruits or the store. Admin write access is controlled via Firebase Authentication.",
+          "params": [
+            {
+              "name": "newsArticleId",
+              "description": "Unique identifier for the news article."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/contacts/{contactInquiryId}",
+        "definition": {
+          "entityName": "ContactInquiry",
+          "schema": {
+            "$ref": "#/backend/entities/ContactInquiry"
+          },
+          "description": "Stores contact inquiries submitted by users. Admin access is controlled via Firebase Authentication.",
+          "params": [
+            {
+              "name": "contactInquiryId",
+              "description": "Unique identifier for the contact inquiry."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support a fruit-selling e-commerce website with admin-managed products, news articles, and contact inquiries. The structure prioritizes security, scalability, and maintainability by adhering to the principles of Authorization Independence, Structural Segregation, and Access Modeling.\n\nAuthorization Independence is achieved primarily through path-based ownership for user-specific data (none in this specific schema, but a good practice), and relying on collection-level security for general data. Since admins manage products, news, and contacts, explicit denormalization of authorization data within documents is not required. Access control relies on checking `request.auth != null` in security rules, ensuring only authenticated users (admins) can write data.\n\nStructural Segregation is implemented by separating products, news articles, and contact inquiries into distinct collections (`/products`, `/news`, `/contacts`). This simplifies security rules, as each collection has its own set of access requirements.\n\nThe data structure is designed to support the required QAPs as follows:\n\n*   **Product Browsing & Details:** The `/products` collection allows for efficient listing and retrieval of product information using queries. Filtering by category and searching by name can be implemented with Firestore queries and indexing.\n*   **News Article Display:** The `/news` collection facilitates displaying news articles with real-time updates.\n*   **Contact Form Submission:** The `/contacts` collection stores contact inquiries submitted by users.\n*   **Admin Product/News Management:** Security rules ensure that only authenticated admins can modify the `/products` and `/news` collections, allowing for secure CRUD operations.\n\nThis structure ensures a clear separation of concerns, simplifies security rule design, and supports the application's core features."
+  }
+}
