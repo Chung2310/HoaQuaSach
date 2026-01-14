@@ -69,10 +69,6 @@ export function Footer() {
                 0917888468
               </li>
               <li className="flex items-center gap-3 text-sm text-muted-foreground">
-                 <ZaloIcon className="text-primary text-base shrink-0 w-4 h-4" />
-                0917888468 (Zalo OA)
-              </li>
-              <li className="flex items-center gap-3 text-sm text-muted-foreground">
                 <Mail className="text-primary text-base shrink-0" />
                 hoaquasachbacninh@gmail.com
               </li>
