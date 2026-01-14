@@ -183,7 +183,7 @@ export default function DashboardPage() {
                       </div>
                     </TableCell>
                     <TableCell className="text-muted-foreground">{product.category}</TableCell>
-                    <TableCell className="font-medium">{new Intl.NumberFormat('vi-VN').format(product.price)} đ/kg</TableCell>
+                    <TableCell className="font-medium">{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(product.price)}</TableCell>
                     <TableCell className="text-right">
                        <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                         <Button asChild variant="ghost" size="icon" className="h-8 w-8" title="Chỉnh sửa"><Link href={`/admin/products`}><Edit className="h-4 w-4" /></Link></Button>

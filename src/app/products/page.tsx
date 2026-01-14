@@ -194,7 +194,6 @@ const ProductCard = ({ product }: { product: Product }) => (
               currency: 'VND',
             }).format(product.price)}
           </span>
-          <span className="text-xs text-text-secondary mb-1">/kg</span>
         </div>
         <Button asChild className="mt-auto w-full" variant="default">
           <Link href="/contact">Mua ngay</Link>
