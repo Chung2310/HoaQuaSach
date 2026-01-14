@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Menu, User, Search, X, ShoppingCart } from 'lucide-react';
-import { useState, KeyboardEvent } from 'react';
+import { useState, KeyboardEvent, useEffect } from 'react';
+import Image from 'next/image';
 
 import { Button } from '@/components/ui/button';
 import { SachMartLogo } from '@/components/icons';
@@ -25,6 +26,7 @@ export function Header() {
   const pathname = usePathname();
   const { user } = useUser();
   const router = useRouter();
+  const [searchQuery, setSearchQuery] = useState('');
 
   const handleSearch = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
@@ -32,6 +34,12 @@ export function Header() {
       router.push(`/products?q=${query}`);
     }
   };
+  
+  useEffect(() => {
+    if (pathname !== '/products') {
+      setSearchQuery('');
+    }
+  }, [pathname]);
 
   const NavContent = () => (
     <>
@@ -57,8 +65,8 @@ export function Header() {
             <div className="flex h-16 items-center justify-between gap-4">
                 <div className="flex items-center gap-2">
                     <Link className="flex items-center gap-2 text-text-main dark:text-white shrink-0" href="/">
-                        <div className="size-8 text-primary">
-                           <SachMartLogo />
+                        <div className="relative size-8">
+                           <Image src="/logo.png" alt="Sach Mart Logo" fill className="object-contain"/>
                         </div>
                         <span className="text-xl font-extrabold tracking-tight">Sạch Mart</span>
                     </Link>
@@ -73,6 +81,8 @@ export function Header() {
                           className="block w-full rounded-lg border-0 bg-[#e7f3eb] dark:bg-gray-800 py-2 pl-10 pr-3 text-text-main dark:text-white placeholder:text-text-sub focus:ring-2 focus:ring-primary focus:ring-inset sm:text-sm sm:leading-6" 
                           placeholder="Tìm kiếm trái cây, rau củ..." 
                           type="text"
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
                           onKeyDown={handleSearch}
                         />
                     </div>
