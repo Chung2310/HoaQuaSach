@@ -2,34 +2,28 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
-import { LogOut, Menu, ShoppingCart, UserCircle, X } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { Menu, ShoppingCart, User, Search, X } from 'lucide-react';
 import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
-import { FruitIcon } from '@/components/icons';
+import { SachMartLogo } from '@/components/icons';
 import { useAuth } from '@/components/auth/use-auth';
 import { cn } from '@/lib/utils';
-import { auth } from '@/lib/firebase/config';
+import { Input } from '../ui/input';
+
 
 const navLinks = [
   { href: '/', label: 'Trang chủ' },
   { href: '/products', label: 'Sản phẩm' },
-  { href: '/news', label: 'Tin tức' },
   { href: '/about', label: 'Giới thiệu' },
-  { href: '/contact', label: 'Liên hệ' },
+  { href: '/news', label: 'Blog' },
 ];
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
-  const { user, loading } = useAuth();
-  const router = useRouter();
-
-  const handleLogout = async () => {
-    await auth.signOut();
-    router.push('/');
-  };
+  const { user } = useAuth();
 
   const NavContent = () => (
     <>
@@ -38,84 +32,84 @@ export function Header() {
           key={link.href}
           href={link.href}
           className={cn(
-            'transition-colors hover:text-primary',
-            pathname === link.href ? 'text-primary font-semibold' : 'text-foreground/80',
-            'text-lg md:text-sm'
+            'text-sm font-semibold text-text-main hover:text-primary dark:text-white dark:hover:text-primary transition-colors',
+             pathname === link.href && 'text-primary'
           )}
           onClick={() => setIsMenuOpen(false)}
         >
           {link.label}
         </Link>
       ))}
-      {!loading && user && (
+       {user && (
         <Link
           href="/admin/dashboard"
           className={cn(
-            'transition-colors hover:text-primary',
-            pathname.startsWith('/admin') ? 'text-primary font-semibold' : 'text-foreground/80',
-             'text-lg md:text-sm'
+            'text-sm font-semibold text-text-main hover:text-primary dark:text-white dark:hover:text-primary transition-colors',
+             pathname.startsWith('/admin') && 'text-primary'
           )}
           onClick={() => setIsMenuOpen(false)}
         >
-          Bảng điều khiển
+          Admin
         </Link>
       )}
     </>
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center">
-        <Link href="/" className="mr-6 flex items-center space-x-2">
-          <FruitIcon className="h-6 w-6 text-primary" />
-          <span className="font-bold font-headline">Vườn Trái Cây Việt</span>
-        </Link>
+    <header className="sticky top-0 z-50 w-full border-b border-border-color bg-background-light/95 backdrop-blur dark:bg-background-dark/95 dark:border-gray-800">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex h-16 items-center justify-between gap-4">
+                <div className="flex items-center gap-2">
+                    <Link className="flex items-center gap-2 text-text-main dark:text-white shrink-0" href="/">
+                        <div className="size-8 text-primary">
+                           <SachMartLogo />
+                        </div>
+                        <span className="text-xl font-extrabold tracking-tight">Sạch Mart</span>
+                    </Link>
+                </div>
 
-        <nav className="hidden md:flex flex-1 items-center gap-6 text-sm">
-            <NavContent />
-        </nav>
+                <div className="hidden md:flex flex-1 max-w-md mx-4">
+                    <div className="relative w-full">
+                        <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-text-sub">
+                            <Search className="h-5 w-5"/>
+                        </div>
+                        <Input className="block w-full rounded-lg border-0 bg-[#e7f3eb] dark:bg-gray-800 py-2 pl-10 pr-3 text-text-main dark:text-white placeholder:text-text-sub focus:ring-2 focus:ring-primary focus:ring-inset sm:text-sm sm:leading-6" placeholder="Tìm kiếm trái cây, rau củ..." type="text"/>
+                    </div>
+                </div>
 
-        <div className="flex flex-1 items-center justify-end space-x-4">
-          <Button variant="ghost" size="icon">
-            <ShoppingCart className="h-5 w-5" />
-            <span className="sr-only">Giỏ hàng</span>
-          </Button>
-          {!loading && user ? (
-            <div className="flex items-center gap-2">
-              <UserCircle className="h-6 w-6 hidden md:block" />
-              <Button onClick={handleLogout} variant="ghost" size="sm">
-                <LogOut className="h-5 w-5 mr-2" />
-                <span className="hidden md:inline">Đăng xuất</span>
-              </Button>
-            </div>
-          ) : (
-            <Button asChild size="sm" variant="outline">
-              <Link href="/admin/login">
-                <UserCircle className="h-5 w-5 mr-2" />
-                Admin
-              </Link>
-            </Button>
-          )}
+                <div className="flex items-center gap-4 lg:gap-8">
+                    <nav className="hidden lg:flex items-center gap-6">
+                        <NavContent />
+                    </nav>
+                    <div className="flex items-center gap-3">
+                        <Button variant="ghost" size="icon" className="relative rounded-full p-2 text-text-main hover:bg-[#e7f3eb] dark:text-white dark:hover:bg-gray-800 transition-colors">
+                            <ShoppingCart />
+                            <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-text-main">3</span>
+                        </Button>
 
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            <span className="sr-only">Mở menu</span>
-          </Button>
-        </div>
-      </div>
-
-      {isMenuOpen && (
-        <div className="md:hidden">
-            <div className="container pb-4 flex flex-col gap-4">
-                <NavContent />
+                         <Button variant="ghost" size="icon" asChild className="rounded-full p-2 text-text-main hover:bg-[#e7f3eb] dark:text-white dark:hover:bg-gray-800 transition-colors">
+                           <Link href={user ? '/admin/dashboard' : '/admin/login'}>
+                            <User />
+                           </Link>
+                        </Button>
+                       
+                        <Button className="hidden sm:flex bg-primary text-text-main hover:bg-green-400 font-bold py-2 px-4 rounded-lg transition-colors text-sm">
+                            Mua Ngay
+                        </Button>
+                        <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+                            {isMenuOpen ? <X /> : <Menu />}
+                        </Button>
+                    </div>
+                </div>
             </div>
         </div>
-      )}
+        {isMenuOpen && (
+            <div className="lg:hidden bg-background-light dark:bg-background-dark pb-4">
+                <nav className="container flex flex-col gap-4">
+                    <NavContent />
+                </nav>
+            </div>
+        )}
     </header>
   );
 }

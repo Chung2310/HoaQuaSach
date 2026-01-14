@@ -1,10 +1,58 @@
 {
   "placeholderImages": [
     {
-      "id": "hero1",
-      "description": "A vibrant banner of various fresh fruits on a table.",
-      "imageUrl": "https://images.unsplash.com/photo-1522712586518-5e2e8924eb0a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZnJlc2glMjBmcnVpdHN8ZW58MHx8fHwxNzY4MzU2NjMwfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "fresh fruits"
+      "id": "sach_mart_hero",
+      "description": "Fresh strawberries and oranges on a wooden table, top view",
+      "imageUrl": "https://images.unsplash.com/photo-1758570728164-15afeb60e233?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmcmVzaCUyMHN0cmF3YmVycmllcyUyMG9yYW5nZXN8ZW58MHx8fHwxNzY4MzU5OTYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fresh strawberries oranges"
+    },
+    {
+      "id": "sach_mart_cat_local",
+      "description": "Basket of local Vietnamese fruits like mango, dragon fruit",
+      "imageUrl": "https://images.unsplash.com/photo-1605552666378-2fd1186b074c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx2aWV0bmFtZXNlJTIwZnJ1aXRzfGVufDB8fHx8MTc2ODM1OTk2M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "vietnamese fruits"
+    },
+    {
+      "id": "sach_mart_cat_imported",
+      "description": "Imported cherries and kiwis in a box",
+      "imageUrl": "https://images.unsplash.com/photo-1628579485315-51535aa162bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjaGVycmllcyUyMGtpd2lzfGVufDB8fHx8MTc2ODM1OTk2M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cherries kiwis"
+    },
+    {
+      "id": "sach_mart_cat_gift",
+      "description": "Beautifully arranged fruit gift basket with ribbons",
+      "imageUrl": "https://images.unsplash.com/photo-1613061527119-56ad37b8a581?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmcnVpdCUyMGJhc2tldHxlbnwwfHx8fDE3NjgzNTY2MzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fruit basket"
+    },
+    {
+      "id": "sach_mart_cat_dried",
+      "description": "Dried mango slices and raisins in glass jars",
+      "imageUrl": "https://images.unsplash.com/photo-1641291361624-38b69b86b1cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkcmllZCUyMGZydWl0c3xlbnwwfHx8fDE3NjgzNTk5NjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dried fruits"
+    },
+    {
+      "id": "sach_mart_farmer",
+      "description": "Farmer holding a crate of fresh green apples in an orchard",
+      "imageUrl": "https://images.unsplash.com/photo-1502666231573-e36f6cdec2f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmYXJtZXIlMjBhcHBsZXN8ZW58MHx8fHwxNzY4MzU5OTYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "farmer apples"
+    },
+    {
+      "id": "sach_mart_customer1",
+      "description": "Avatar of a smiling customer woman",
+      "imageUrl": "https://images.unsplash.com/photo-1612994451093-c6791c8989cd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzbWlsaW5nJTIwd29tYW58ZW58MHx8fHwxNzY4MzIxNDg1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "smiling woman"
+    },
+    {
+      "id": "sach_mart_customer2",
+      "description": "Avatar of a smiling customer man",
+      "imageUrl": "https://images.unsplash.com/photo-1614023342667-6f060e9d1e04?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzbWlsaW5nJTIwbWFufGVufDB8fHx8MTc2ODI4MzQ2NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "smiling man"
+    },
+    {
+      "id": "sach_mart_customer3",
+      "description": "Avatar of a smiling young woman",
+      "imageUrl": "https://images.unsplash.com/photo-1621903570450-b6750dce9350?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8eW91bmclMjB3b21hbnxlbnwwfHx8fDE3NjgzNTE0OTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "young woman"
     },
     {
       "id": "product1",
