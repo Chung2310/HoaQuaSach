@@ -26,7 +26,7 @@ export default function LoginPage() {
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: { email: 'admin@example.com', password: 'password' },
+    defaultValues: { email: 'admin@sachmart.com', password: 'password' },
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
@@ -66,7 +66,7 @@ export default function LoginPage() {
                   <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                      <Input type="email" placeholder="admin@example.com" {...field} />
+                      <Input type="email" placeholder="admin@sachmart.com" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -85,7 +85,7 @@ export default function LoginPage() {
                   </FormItem>
                 )}
               />
-              <p className="text-xs text-muted-foreground">Sử dụng: <strong>admin@example.com</strong> / <strong>password</strong></p>
+              <p className="text-xs text-muted-foreground">Sử dụng: <strong>admin@sachmart.com</strong> / <strong>password</strong></p>
               <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading ? 'Đang đăng nhập...' : 'Đăng nhập'}
               </Button>
