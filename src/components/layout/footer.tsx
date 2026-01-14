@@ -49,15 +49,19 @@ export function Footer() {
             <ul className="flex flex-col gap-3">
               <li className="flex items-start gap-3 text-sm text-muted-foreground">
                 <MapPin className="text-primary text-base shrink-0 mt-1" />
-                123 Đường Nguyễn Trãi, Thanh Xuân, Hà Nội
+                120 Trần Hưng Đạo - Tiền An - Tp Bắc Ninh
+              </li>
+               <li className="flex items-start gap-3 text-sm text-muted-foreground">
+                <MapPin className="text-primary text-base shrink-0 mt-1" />
+                110 Đ. Lê Quang Đạo, Đồng Nguyên, Từ Sơn, Bắc Ninh
               </li>
               <li className="flex items-center gap-3 text-sm text-muted-foreground">
                 <Phone className="text-primary text-base shrink-0" />
-                1900 1234 56
+                0917888468
               </li>
               <li className="flex items-center gap-3 text-sm text-muted-foreground">
                 <Mail className="text-primary text-base shrink-0" />
-                lienhe@sachmart.vn
+                hoaquasachbacninh@gmail.com
               </li>
             </ul>
           </div>
