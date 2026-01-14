@@ -1,6 +1,4 @@
 
-'use client';
-
 import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
@@ -8,23 +6,19 @@ import { FirebaseClientProvider } from '@/firebase';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Toaster } from '@/components/ui/toaster';
-import { usePathname } from 'next/navigation';
+import { LayoutBody } from '@/components/layout/layout-body';
 
-// Metadata needs to be exported from a server component or a layout file.
-// Since we are converting this to a client component, we'll handle metadata differently.
-// However, for this change, we are keeping it simple.
-// export const metadata: Metadata = {
-//   title: 'Sạch Mart',
-//   description: 'Cửa hàng trái cây tươi ngon, an toàn.',
-// };
+
+export const metadata: Metadata = {
+  title: 'Sạch Mart',
+  description: 'Cửa hàng trái cây tươi ngon, an toàn.',
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const pathname = usePathname();
-  const isAdminPage = pathname.startsWith('/admin');
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -37,8 +31,6 @@ export default function RootLayout({
   return (
     <html lang="vi" className="light">
       <head>
-        <title>Sạch Mart</title>
-        <meta name="description" content="Cửa hàng trái cây tươi ngon, an toàn." />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&family=Noto+Sans:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -54,9 +46,9 @@ export default function RootLayout({
         )}
       >
         <FirebaseClientProvider>
-          {!isAdminPage && <Header />}
-          <main className={cn(!isAdminPage && "flex-grow")}>{children}</main>
-          {!isAdminPage && <Footer />}
+          <LayoutBody>
+            {children}
+          </LayoutBody>
           <Toaster />
         </FirebaseClientProvider>
       </body>
