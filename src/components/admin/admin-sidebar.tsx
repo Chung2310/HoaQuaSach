@@ -12,16 +12,26 @@ import {
   FileText,
   MessageSquare,
   LogOut,
+  Users,
+  ShoppingCart,
+  Settings,
+  Leaf,
 } from 'lucide-react';
 import { FruitIcon } from '../icons';
 import { useAuth } from '../auth/use-auth';
 
 const navItems = [
-  { href: '/admin/dashboard', label: 'Bảng điều khiển', icon: LayoutDashboard },
-  { href: '/admin/products', label: 'Quản lý Sản phẩm', icon: Package },
-  { href: '/admin/news', label: 'Quản lý Tin tức', icon: FileText },
-  { href: '/admin/contacts', label: 'Xem Liên hệ', icon: MessageSquare },
+  { href: '/admin/dashboard', label: 'Tổng quan', icon: LayoutDashboard },
+  { href: '/admin/products', label: 'Sản phẩm', icon: Package },
+  { href: '/admin/news', label: 'Bài viết', icon: FileText },
+  { href: '/admin/orders', label: 'Đơn hàng', icon: ShoppingCart, badge: '3' },
+  { href: '/admin/customers', label: 'Khách hàng', icon: Users },
+  { href: '/admin/contacts', label: 'Liên hệ', icon: MessageSquare },
 ];
+
+const settingsNav = [
+    { href: '/admin/settings', label: 'Cài đặt', icon: Settings },
+]
 
 export function AdminSidebar() {
   const pathname = usePathname();
@@ -34,46 +44,68 @@ export function AdminSidebar() {
   };
 
   return (
-    <aside className="w-64 flex-shrink-0 border-r bg-background flex flex-col">
-      <div className="h-16 border-b flex items-center px-6">
-        <Link href="/" className="flex items-center gap-2">
-          <FruitIcon className="h-6 w-6 text-primary" />
-          <span className="font-bold font-headline">Vườn Trái Cây Việt</span>
+    <aside className="w-64 flex-shrink-0 border-r bg-background flex flex-col hidden lg:flex">
+      <div className="h-16 flex items-center px-6 border-b">
+         <Link href="/" className="flex items-center gap-2">
+            <div className="size-8 rounded-lg bg-primary flex items-center justify-center text-primary-foreground">
+                <Leaf />
+            </div>
+            <h1 className="text-lg font-bold tracking-tight">Sạch Mart</h1>
         </Link>
       </div>
-      <nav className="flex-1 px-4 py-4">
-        <ul className="space-y-2">
-          {navItems.map((item) => (
-            <li key={item.href}>
-              <Link
+      <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-6">
+        <div className="flex flex-col gap-1">
+             <p className="px-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Menu chính</p>
+            {navItems.map((item) => (
+                <Link
+                key={item.href}
                 href={item.href}
                 className={cn(
-                  'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                  'flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors cursor-pointer text-text-main hover:bg-secondary/50',
                   pathname === item.href
-                    ? 'bg-primary/20 text-primary'
-                    : 'text-muted-foreground hover:bg-secondary'
+                    ? 'bg-secondary font-medium'
+                    : 'text-text-main'
                 )}
               >
-                <item.icon className="h-5 w-5" />
+                <item.icon className="h-6 w-6" />
                 <span>{item.label}</span>
+                {item.badge && <span className="ml-auto bg-primary/20 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">{item.badge}</span>}
               </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <div className="mt-auto p-4 border-t">
+            ))}
+        </div>
+         <div className="flex flex-col gap-1 mt-auto">
+            <p className="px-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Hệ thống</p>
+            {settingsNav.map((item) => (
+                 <Link
+                    key={item.href}
+                    href={item.href}
+                    className={cn(
+                    'flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors cursor-pointer text-text-main hover:bg-secondary/50',
+                    pathname === item.href
+                        ? 'bg-secondary font-medium'
+                        : 'text-text-main'
+                    )}
+                >
+                    <item.icon className="h-6 w-6" />
+                    <span>{item.label}</span>
+                </Link>
+            ))}
+            <button className="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors cursor-pointer text-text-main hover:bg-red-50 hover:text-red-600 mt-2" onClick={handleLogout}>
+                <LogOut className="h-6 w-6" />
+                <span>Đăng xuất</span>
+            </button>
+        </div>
+      </div>
+       <div className="p-4 border-t">
          {user && (
-          <div className="flex items-center gap-2 mb-4">
+          <div className="flex items-center gap-3">
+             <div className="size-10 rounded-full bg-cover bg-center" style={{backgroundImage: `url(${user.photoURL || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=1780&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'})`}}></div>
             <div className='truncate'>
-              <p className="text-sm font-semibold truncate">{user.displayName || "Admin"}</p>
+              <p className="text-sm font-bold truncate">{user.displayName || "Admin"}</p>
               <p className="text-xs text-muted-foreground truncate">{user.email}</p>
             </div>
           </div>
         )}
-        <Button variant="outline" className="w-full" onClick={handleLogout}>
-          <LogOut className="mr-2 h-4 w-4" />
-          Đăng xuất
-        </Button>
       </div>
     </aside>
   );
