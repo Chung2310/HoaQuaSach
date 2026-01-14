@@ -38,7 +38,7 @@ export function NewsForm({ article, onFinished }: NewsFormProps) {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isTranslating, setIsTranslating] = useState(false);
-  const { user } = useUser();
+  const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const storage = getStorage();
 
@@ -73,6 +73,10 @@ export function NewsForm({ article, onFinished }: NewsFormProps) {
 
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
+    if (!user) {
+      toast({ title: 'Chưa xác thực', description: 'Vui lòng đăng nhập để thực hiện thao tác này.', variant: 'destructive' });
+      return;
+    }
     setIsSubmitting(true);
     try {
       let imageUrl = article?.imageUrl || '';
@@ -167,7 +171,7 @@ export function NewsForm({ article, onFinished }: NewsFormProps) {
           )}
         />
         <div className="flex justify-end">
-          <Button type="submit" disabled={isSubmitting}>
+          <Button type="submit" disabled={isSubmitting || isUserLoading}>
             {isSubmitting ? 'Đang lưu...' : 'Lưu Bài viết'}
           </Button>
         </div>

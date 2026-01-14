@@ -24,7 +24,7 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import type { Product } from '@/lib/types';
 import { addDoc, collection, doc, serverTimestamp, updateDoc } from 'firebase/firestore';
-import { useFirestore } from '@/firebase';
+import { useFirestore, useUser } from '@/firebase';
 import { getStorage, getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import { useState } from 'react';
 import { translateToVietnamese } from '@/ai/flows/translate-to-vietnamese';
@@ -49,6 +49,7 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
   const [isTranslating, setIsTranslating] = useState(false);
   const firestore = useFirestore();
   const storage = getStorage();
+  const { user, isUserLoading } = useUser();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -82,6 +83,10 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
   }
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
+    if (!user) {
+      toast({ title: 'Chưa xác thực', description: 'Vui lòng đăng nhập để thực hiện thao tác này.', variant: 'destructive' });
+      return;
+    }
     setIsSubmitting(true);
     try {
       let imageUrl = product?.imageUrl || '';
@@ -207,7 +212,7 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
           )}
         />
         <div className="flex justify-end">
-          <Button type="submit" disabled={isSubmitting}>
+          <Button type="submit" disabled={isSubmitting || isUserLoading}>
             {isSubmitting ? 'Đang lưu...' : 'Lưu Sản phẩm'}
           </Button>
         </div>
