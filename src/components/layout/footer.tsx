@@ -2,76 +2,51 @@ import Link from 'next/link';
 import { SachMartLogo } from '../icons';
 import { Facebook, Instagram, Youtube, MapPin, Phone, Mail } from 'lucide-react';
 import { Button } from '../ui/button';
+import { Input } from '../ui/input';
 
 export function Footer() {
   return (
-    <footer className="bg-white dark:bg-background-dark border-t border-border-color dark:border-gray-800 pt-16 pb-8">
+    <footer className="bg-white dark:bg-background-dark border-t border-border-color dark:border-white/10 py-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
-                <div className="col-span-2 lg:col-span-2">
-                    <Link href="/" className="flex items-center gap-2 mb-6">
-                      <div className="size-8 text-primary">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div className="col-span-1 md:col-span-1">
+                    <Link href="/" className="flex items-center gap-2 mb-4 text-text-main dark:text-white">
+                      <div className="size-6 text-primary">
                           <SachMartLogo />
                       </div>
-                      <span className="text-xl font-extrabold tracking-tight text-text-main dark:text-white">Sạch Mart</span>
+                      <h2 className="text-lg font-bold">Sạch Mart</h2>
                     </Link>
-                    <p className="text-text-sub dark:text-gray-400 text-sm leading-relaxed max-w-sm mb-6">
-                        Hệ thống cung cấp trái cây sạch uy tín hàng đầu. Sứ mệnh của chúng tôi là mang lại sức khỏe cho cộng đồng thông qua những sản phẩm nông nghiệp chất lượng cao.
-                    </p>
-                    <div className="flex gap-4">
-                        <Button variant="ghost" size="icon" asChild>
-                            <a href="#" className="text-gray-400 hover:text-primary transition-colors"><Facebook /></a>
-                        </Button>
-                         <Button variant="ghost" size="icon" asChild>
-                            <a href="#" className="text-gray-400 hover:text-primary transition-colors"><Instagram /></a>
-                        </Button>
-                         <Button variant="ghost" size="icon" asChild>
-                            <a href="#" className="text-gray-400 hover:text-primary transition-colors"><Youtube /></a>
-                        </Button>
-                    </div>
+                    <p className="text-text-sub text-sm">Cung cấp hoa quả sạch, nhập khẩu và nội địa chất lượng cao đến mọi gia đình.</p>
                 </div>
                 <div>
-                    <h3 className="font-bold text-text-main dark:text-white mb-4">Về Sạch Mart</h3>
-                    <ul className="space-y-3 text-sm text-text-sub dark:text-gray-400">
+                    <h4 className="font-bold text-text-main dark:text-white mb-4">Về chúng tôi</h4>
+                    <ul className="space-y-2 text-sm text-text-sub">
                         <li><a className="hover:text-primary transition-colors" href="/about">Câu chuyện thương hiệu</a></li>
                         <li><a className="hover:text-primary transition-colors" href="#">Tuyển dụng</a></li>
-                        <li><a className="hover:text-primary transition-colors" href="#">Hệ thống cửa hàng</a></li>
-                        <li><a className="hover:text-primary transition-colors" href="/contact">Liên hệ</a></li>
+                        <li><a className="hover:text-primary transition-colors" href="/news">Blog Sống Sạch</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h3 className="font-bold text-text-main dark:text-white mb-4">Hỗ Trợ</h3>
-                    <ul className="space-y-3 text-sm text-text-sub dark:text-gray-400">
+                    <h4 className="font-bold text-text-main dark:text-white mb-4">Hỗ trợ khách hàng</h4>
+                    <ul className="space-y-2 text-sm text-text-sub">
                         <li><a className="hover:text-primary transition-colors" href="#">Chính sách đổi trả</a></li>
-                        <li><a className="hover:text-primary transition-colors" href="#">Phương thức thanh toán</a></li>
-                        <li><a className="hover:text-primary transition-colors" href="#">Chính sách vận chuyển</a></li>
-                        <li><a className="hover:text-primary transition-colors" href="#">Câu hỏi thường gặp</a></li>
+                        <li><a className="hover:text-primary transition-colors" href="#">Chính sách giao hàng</a></li>
+                        <li><a className="hover:text-primary transition-colors" href="#">Hướng dẫn mua hàng</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h3 className="font-bold text-text-main dark:text-white mb-4">Liên Hệ</h3>
-                    <ul className="space-y-3 text-sm text-text-sub dark:text-gray-400">
-                        <li className="flex items-start gap-2">
-                            <MapPin className="text-primary text-base shrink-0 mt-0.5" />
-                            123 Đường Lê Lợi, Q.1, TP.HCM
-                        </li>
-                        <li className="flex items-center gap-2">
-                           <Phone className="text-primary text-base shrink-0" />
-                            1900 1234
-                        </li>
-                        <li className="flex items-center gap-2">
-                            <Mail className="text-primary text-base shrink-0" />
-                            cskh@sachmart.vn
-                        </li>
-                    </ul>
+                    <h4 className="font-bold text-text-main dark:text-white mb-4">Đăng ký nhận tin</h4>
+                    <div className="flex gap-2">
+                        <Input className="flex-1 rounded-lg border-none bg-[#e7f3eb] dark:bg-white/10 px-3 py-2 text-sm text-text-main dark:text-white placeholder-text-sub focus:ring-1 focus:ring-primary" placeholder="Email của bạn" type="email"/>
+                        <Button className="bg-primary text-text-main px-4 py-2 rounded-lg text-sm font-bold hover:bg-primary-dark transition-colors">Gửi</Button>
+                    </div>
                 </div>
             </div>
-            <div className="border-t border-border-color dark:border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                <p className="text-xs text-gray-400">© 2024 Sạch Mart. All rights reserved.</p>
+            <div className="mt-12 pt-8 border-t border-border-color dark:border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-text-sub">
+                <p>© 2024 Sạch Mart. All rights reserved.</p>
                 <div className="flex gap-4">
-                    <div className="h-6 w-10 bg-gray-200 rounded" title="Visa card icon"></div>
-                    <div className="h-6 w-10 bg-gray-200 rounded" title="Mastercard icon"></div>
-                    <div className="h-6 w-10 bg-gray-200 rounded" title="Momo icon"></div>
+                    <Link className="hover:text-primary transition-colors" href="/privacy">Điều khoản</Link>
+                    <Link className="hover:text-primary transition-colors" href="/privacy">Bảo mật</Link>
                 </div>
             </div>
         </div>

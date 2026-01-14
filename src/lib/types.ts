@@ -8,6 +8,7 @@ export interface Product {
   category: string;
   imageUrl: string;
   createdAt?: Timestamp;
+  origin?: string;
 }
 
 export interface NewsArticle {

@@ -18,6 +18,7 @@ const navLinks = [
   { href: '/products', label: 'Sản phẩm' },
   { href: '/about', label: 'Giới thiệu' },
   { href: '/news', label: 'Blog' },
+  { href: '/contact', label: 'Liên hệ' },
 ];
 
 export function Header() {
@@ -56,7 +57,7 @@ export function Header() {
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border-color bg-background-light/95 backdrop-blur dark:bg-background-dark/95 dark:border-gray-800">
+    <header className="sticky top-0 z-50 w-full border-b border-border-color bg-background/95 backdrop-blur dark:bg-background-dark/95 dark:border-gray-800">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex h-16 items-center justify-between gap-4">
                 <div className="flex items-center gap-2">
@@ -101,7 +102,7 @@ export function Header() {
             </div>
         </div>
         {isMenuOpen && (
-            <div className="lg:hidden bg-background-light dark:bg-background-dark pb-4">
+            <div className="lg:hidden bg-background pb-4">
                 <nav className="container flex flex-col gap-4">
                     <NavContent />
                 </nav>
