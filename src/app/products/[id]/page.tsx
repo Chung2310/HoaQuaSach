@@ -18,13 +18,14 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
   const [product, setProduct] = useState<Product | null>(null);
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const { id } = params;
 
   useEffect(() => {
-    if (!params.id) return;
+    if (!id) return;
 
     const fetchProduct = async () => {
       setLoading(true);
-      const productRef = doc(firestore, 'products', params.id);
+      const productRef = doc(firestore, 'products', id);
       const productSnap = await getDoc(productRef);
 
       if (productSnap.exists()) {
@@ -50,7 +51,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
     };
 
     fetchProduct();
-  }, [params.id]);
+  }, [id]);
 
 
   const handleAddToCart = () => {
