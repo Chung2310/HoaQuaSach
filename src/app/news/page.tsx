@@ -1,61 +1,97 @@
+'use client';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { placeholderImages } from '@/lib/placeholder-images';
 import type { NewsArticle } from '@/lib/types';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { format } from 'date-fns';
 import { vi } from 'date-fns/locale';
-
-// Mock data, to be replaced with Firebase data
-const mockNews: Omit<NewsArticle, 'createdAt'>[] = [
-  { id: '1', title: 'Lợi ích tuyệt vời của việc ăn trái cây mỗi ngày', content: '...', imageUrl: placeholderImages.find(p => p.id === 'news1')!.imageUrl, author: 'Bác sĩ Dinh dưỡng' },
-  { id: '2', title: 'Mùa nào thức nấy: Khám phá trái cây theo mùa ở Việt Nam', content: '...', imageUrl: placeholderImages.find(p => p.id === 'news2')!.imageUrl, author: 'Chuyên gia Nông nghiệp' },
-  { id: '3', title: 'Cách chọn sầu riêng ngon không phải ai cũng biết', content: '...', imageUrl: placeholderImages.find(p => p.id === 'product4')!.imageUrl, author: 'Người bán hàng' },
-  { id: '4', title: 'Dâu tây Đà Lạt: Món quà từ thiên nhiên', content: '...', imageUrl: placeholderImages.find(p => p.id === 'product5')!.imageUrl, author: 'Người nông dân' },
-];
-
-const newsArticles = mockNews.map(article => ({
-    ...article,
-    createdAt: new Date()
-}));
-
+import { collection, getDocs, orderBy, query } from 'firebase/firestore';
+import { firestore } from '@/lib/firebase/config';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function NewsPage() {
+  const [newsArticles, setNewsArticles] = useState<NewsArticle[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchNews = async () => {
+      setLoading(true);
+      const newsCollection = collection(firestore, 'news');
+      const q = query(newsCollection, orderBy('createdAt', 'desc'));
+      const newsSnapshot = await getDocs(q);
+      const articles = newsSnapshot.docs.map(
+        (doc) =>
+          ({
+            id: doc.id,
+            ...doc.data(),
+            createdAt: doc.data().createdAt.toDate(),
+          } as NewsArticle)
+      );
+      setNewsArticles(articles);
+      setLoading(false);
+    };
+    fetchNews();
+  }, []);
+
   return (
     <div className="container mx-auto px-4 py-16">
       <div className="text-center mb-12">
         <h1 className="text-4xl font-bold font-headline">Tin tức & Sự kiện</h1>
         <p className="text-lg text-muted-foreground mt-4 max-w-3xl mx-auto">
-          Cập nhật những thông tin mới nhất về thế giới trái cây, dinh dưỡng và các mẹo vặt hữu ích.
+          Cập nhật những thông tin mới nhất về thế giới trái cây, dinh dưỡng và
+          các mẹo vặt hữu ích.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {newsArticles.map((article) => (
-          <Card key={article.id} className="flex flex-col overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
-            <CardContent className="p-0 flex flex-col flex-grow">
-              <div className="relative w-full h-52">
-                <Image
-                  src={article.imageUrl}
-                  alt={article.title}
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <div className="p-6 flex flex-col flex-grow">
-                <p className="text-sm text-muted-foreground mb-2">
-                  {format(article.createdAt, "PPP", { locale: vi })}
-                </p>
-                <h2 className="text-xl font-bold font-headline flex-grow">{article.title}</h2>
-                <Button asChild className="mt-4 w-full" variant="outline">
-                  <Link href={`/news/${article.id}`}>Đọc thêm</Link>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+      {loading ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <Card key={i} className="flex flex-col overflow-hidden">
+              <CardContent className="p-0 flex flex-col flex-grow">
+                <Skeleton className="w-full h-52" />
+                <div className="p-6 flex flex-col flex-grow">
+                  <Skeleton className="h-4 w-2/3 mb-2" />
+                  <Skeleton className="h-8 w-full mb-4" />
+                  <Skeleton className="h-10 w-full mt-auto" />
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {newsArticles.map((article) => (
+            <Card
+              key={article.id}
+              className="flex flex-col overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
+            >
+              <CardContent className="p-0 flex flex-col flex-grow">
+                <div className="relative w-full h-52">
+                  <Image
+                    src={article.imageUrl}
+                    alt={article.title}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                <div className="p-6 flex flex-col flex-grow">
+                  <p className="text-sm text-muted-foreground mb-2">
+                    {format(new Date(article.createdAt as any), 'PPP', { locale: vi })}
+                  </p>
+                  <h2 className="text-xl font-bold font-headline flex-grow">
+                    {article.title}
+                  </h2>
+                  <Button asChild className="mt-4 w-full" variant="outline">
+                    <Link href={`/news/${article.id}`}>Đọc thêm</Link>
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
