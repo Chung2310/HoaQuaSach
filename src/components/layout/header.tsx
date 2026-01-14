@@ -40,18 +40,6 @@ export function Header() {
           {link.label}
         </Link>
       ))}
-       {user && (
-        <Link
-          href="/admin/dashboard"
-          className={cn(
-            'text-sm font-semibold text-text-main hover:text-primary dark:text-white dark:hover:text-primary transition-colors',
-             pathname.startsWith('/admin') && 'text-primary'
-          )}
-          onClick={() => setIsMenuOpen(false)}
-        >
-          Admin
-        </Link>
-      )}
     </>
   );
 
