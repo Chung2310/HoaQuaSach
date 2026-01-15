@@ -78,7 +78,7 @@ export default function DashboardPage() {
   return (
     <div className="flex flex-col gap-8">
       {/* Quick Stats */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Card className="p-5 flex items-start justify-between hover:shadow-md transition-shadow">
           <div>
             <p className="text-muted-foreground text-sm font-medium mb-1">
@@ -107,21 +107,6 @@ export default function DashboardPage() {
           </div>
           <div className="size-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
             <FileText className="h-6 w-6" />
-          </div>
-        </Card>
-        <Card className="p-5 flex items-start justify-between hover:shadow-md transition-shadow">
-          <div>
-            <p className="text-muted-foreground text-sm font-medium mb-1">
-              Đơn hàng cần xử lý
-            </p>
-            <h3 className="text-3xl font-bold text-text-main">8</h3>
-            <p className="text-orange-600 text-sm font-medium mt-1 flex items-center gap-1">
-              <Clock className="h-4 w-4" />
-              Cần giao gấp
-            </p>
-          </div>
-          <div className="size-12 rounded-full bg-orange-100 flex items-center justify-center text-orange-600">
-            <ShoppingCart className="h-6 w-6" />
           </div>
         </Card>
       </section>
@@ -247,4 +232,6 @@ export default function DashboardPage() {
     </div>
   );
 }
+    
+
     
