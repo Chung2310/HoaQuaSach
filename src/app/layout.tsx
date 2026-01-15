@@ -24,7 +24,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Sạch Mart",
-    "url": "https://sachmart.com", // Replace with your actual domain
+    "url": "https://sachmart.com/logo.png", // Replace with your actual domain
     "logo": "https://sachmart.com/logo.png" // Replace with your actual domain
   };
 

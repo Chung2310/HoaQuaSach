@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { SachMartLogo } from '../icons';
-import { Facebook, Instagram, Youtube, MapPin, Phone, Mail, Send } from 'lucide-react';
+import { Facebook, MapPin, Phone, Mail, Send } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import {
@@ -25,7 +25,7 @@ export function Footer() {
   return (
     <footer className="bg-white dark:bg-[#0c1a11] border-t border-border-color dark:border-[#1e3b26] pt-16 pb-8">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {/* Brand */}
           <div className="flex flex-col gap-4">
             <Link href="/" className="flex items-center gap-2 text-text-main dark:text-white">
@@ -80,25 +80,10 @@ export function Footer() {
                 0917888468
               </li>
               <li className="flex items-center gap-3 text-sm text-muted-foreground">
-                <ZaloIcon className="text-primary text-base shrink-0 w-4 h-4" />
-                0917888468 (Zalo OA)
-              </li>
-              <li className="flex items-center gap-3 text-sm text-muted-foreground">
                 <Mail className="text-primary text-base shrink-0" />
                 hoaquasachbacninh@gmail.com
               </li>
             </ul>
-          </div>
-          {/* Newsletter */}
-          <div className="flex flex-col gap-4">
-            <h3 className="text-text-main dark:text-white font-bold text-base">Đăng Ký Nhận Tin</h3>
-            <p className="text-muted-foreground text-sm">Nhận thông tin khuyến mãi và sản phẩm mới nhất.</p>
-            <div className="flex gap-2">
-              <Input className="flex-1 bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary text-text-main dark:text-white" placeholder="Email của bạn" type="email" />
-              <Button className="bg-primary hover:bg-green-400 text-[#0d1b12] rounded-lg px-3 font-bold transition-colors">
-                <Send className="w-5 h-5" />
-              </Button>
-            </div>
           </div>
         </div>
         <div className="pt-10 mt-10 border-t border-border-color dark:border-[#1e3b26] text-center">
