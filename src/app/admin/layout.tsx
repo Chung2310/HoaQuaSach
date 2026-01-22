@@ -6,7 +6,8 @@ import { useEffect, useState } from 'react';
 import { AdminSidebar } from '@/components/admin/admin-sidebar';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
-import { Menu, Search, Bell, HelpCircle } from 'lucide-react';
+import { Menu } from 'lucide-react';
+import { AdminHeader } from '@/components/admin/admin-header';
 import {
   Sheet,
   SheetContent,
@@ -28,15 +29,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (loading && pathname !== '/admin/login') {
     return (
-      <div className="flex min-h-screen">
-        <div className="w-64 border-r p-4 space-y-4 hidden lg:block">
+      <div className="flex min-h-screen bg-secondary/50">
+        <div className="w-64 border-r p-4 space-y-4 hidden lg:block bg-card">
             <Skeleton className="h-8 w-3/4" />
             <Skeleton className="h-8 w-full" />
             <Skeleton className="h-8 w-full" />
             <Skeleton className="h-8 w-full" />
         </div>
         <div className="flex-1 p-8">
-            <Skeleton className="h-12 w-1/2 mb-8" />
+            <Skeleton className="h-16 w-full mb-8" />
             <Skeleton className="h-96 w-full" />
         </div>
       </div>
@@ -52,7 +53,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }
   
   return (
-    <div className="flex h-screen w-full overflow-hidden">
+    <div className="flex h-screen w-full overflow-hidden bg-secondary/30">
         <AdminSidebar />
         <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild>
@@ -60,18 +61,19 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     <Menu/>
                 </button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-64 p-0">
+            <SheetContent side="left" className="w-64 p-0 bg-card">
                  <AdminSidebar />
             </SheetContent>
         </Sheet>
 
-      <main className="flex-1 flex flex-col h-full relative overflow-hidden">
-        <div className="flex-1 overflow-y-auto p-4 md:p-8 pb-20">
+      <div className="flex-1 flex flex-col h-full overflow-hidden">
+        <AdminHeader />
+        <main className="flex-1 overflow-y-auto p-4 md:p-6">
             <div className="max-w-7xl mx-auto">
                 {children}
             </div>
-        </div>
-      </main>
+        </main>
+      </div>
     </div>
   );
 }

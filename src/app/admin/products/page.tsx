@@ -6,10 +6,11 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { ProductForm } from '@/components/admin/product-form';
 import { ProductsTable } from '@/components/admin/products-table';
-import { PlusCircle } from 'lucide-react';
+import { PlusCircle, ListFilter, ArrowUpDown, Search, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Product } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
+import { Input } from '@/components/ui/input';
 
 export default function ManageProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -53,8 +54,11 @@ export default function ManageProductsPage() {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold">Quản lý Sản phẩm</h1>
+      <div className="flex justify-between items-center mb-6">
+        <div>
+          <h1 className="text-2xl font-bold">Quản lý Sản phẩm</h1>
+          <p className="text-muted-foreground">Danh sách các loại hoa quả hiện có tại cửa hàng</p>
+        </div>
         <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
           <DialogTrigger asChild>
             <Button onClick={() => setSelectedProduct(null)}>
@@ -70,12 +74,37 @@ export default function ManageProductsPage() {
           </DialogContent>
         </Dialog>
       </div>
+
+       <div className="mb-4 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2">
+          <Button variant="outline"><ListFilter className="mr-2 h-4 w-4" />Lọc</Button>
+          <Button variant="outline"><ArrowUpDown className="mr-2 h-4 w-4" />Sắp xếp</Button>
+        </div>
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+          <Input placeholder="Tìm tên hoa quả..." className="pl-10 w-64 bg-card" />
+        </div>
+      </div>
+
       <ProductsTable
         products={products}
         onEdit={handleEdit}
         onDelete={handleDelete}
         loading={loading}
       />
+
+      <div className="flex items-center justify-between mt-6 text-sm text-muted-foreground">
+        <div>Hiển thị 1-10 trong {products.length} sản phẩm</div>
+        <div className="flex items-center gap-2">
+            <Button variant="outline" size="sm"><ChevronLeft className="h-4 w-4" />Trước</Button>
+            <div className="flex items-center gap-1">
+                <Button variant="outline" size="icon" className="h-8 w-8 bg-primary/10 text-primary">1</Button>
+                <Button variant="outline" size="icon" className="h-8 w-8">2</Button>
+                <Button variant="outline" size="icon" className="h-8 w-8">3</Button>
+            </div>
+            <Button variant="outline" size="sm">Sau<ChevronRight className="h-4 w-4" /></Button>
+        </div>
+    </div>
     </div>
   );
 }

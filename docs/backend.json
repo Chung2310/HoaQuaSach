@@ -29,6 +29,14 @@
         "imageUrl": {
           "type": "string",
           "description": "URL of the image for the fruit product, stored in Firebase Storage."
+        },
+        "sku": {
+          "type": "string",
+          "description": "Stock Keeping Unit for the product."
+        },
+        "stock": {
+          "type": "number",
+          "description": "Available stock quantity for the product."
         }
       },
       "required": [

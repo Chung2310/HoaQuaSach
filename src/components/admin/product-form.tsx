@@ -29,6 +29,7 @@ import { getStorage, getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import { useState } from 'react';
 import { translateToVietnamese } from '@/ai/flows/translate-to-vietnamese';
 import { Languages } from 'lucide-react';
+import Image from 'next/image';
 
 const formSchema = z.object({
   name: z.string().min(2, 'Tên phải có ít nhất 2 ký tự.'),
@@ -36,6 +37,8 @@ const formSchema = z.object({
   category: z.string().min(1, 'Vui lòng chọn danh mục.'),
   description: z.string().min(10, 'Mô tả phải có ít nhất 10 ký tự.'),
   image: z.any(),
+  sku: z.string().optional(),
+  stock: z.coerce.number().min(0, "Tồn kho không hợp lệ").optional(),
 });
 
 interface ProductFormProps {
@@ -59,6 +62,8 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
       category: product?.category || '',
       description: product?.description || '',
       image: null,
+      sku: product?.sku || '',
+      stock: product?.stock || 0,
     },
   });
 
@@ -107,6 +112,8 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
         category: values.category,
         description: values.description,
         imageUrl: imageUrl,
+        sku: values.sku,
+        stock: values.stock,
       };
 
       if (product) {
@@ -148,11 +155,11 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
         <div className="grid grid-cols-2 gap-4">
           <FormField
             control={form.control}
-            name="price"
+            name="sku"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Giá (VND/kg)</FormLabel>
-                <FormControl><Input type="number" placeholder="50000" {...field} /></FormControl>
+                <FormLabel>SKU</FormLabel>
+                <FormControl><Input placeholder="VD: TNN-001" {...field} /></FormControl>
                 <FormMessage />
               </FormItem>
             )}
@@ -170,6 +177,30 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
                     <SelectItem value="Trái cây địa phương">Trái cây địa phương</SelectItem>
                   </SelectContent>
                 </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+         <div className="grid grid-cols-2 gap-4">
+          <FormField
+            control={form.control}
+            name="price"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Giá (VND)</FormLabel>
+                <FormControl><Input type="number" placeholder="50000" {...field} /></FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+           <FormField
+            control={form.control}
+            name="stock"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Tồn kho</FormLabel>
+                <FormControl><Input type="number" placeholder="100" {...field} /></FormControl>
                 <FormMessage />
               </FormItem>
             )}
@@ -204,7 +235,7 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
               {product?.imageUrl && !value && (
                 <div className='mt-2 text-sm text-muted-foreground'>
                   <p>Hình ảnh hiện tại:</p>
-                  <img src={product.imageUrl} alt="current" className="h-20 w-20 rounded-md object-cover mt-1" />
+                  <Image src={product.imageUrl} alt="current" width={80} height={80} className="h-20 w-20 rounded-md object-cover mt-1" />
                 </div>
               )}
               <FormMessage />

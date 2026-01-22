@@ -11,6 +11,8 @@ export interface Product {
   origin?: string;
   isNew?: boolean;
   discount?: number;
+  sku?: string;
+  stock?: number;
 }
 
 export interface NewsArticle {
