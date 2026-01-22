@@ -152,7 +152,7 @@ const ProductCard = ({ product }: { product: Product }) => (
   >
     <CardContent className="p-0 flex flex-col flex-1">
       <Link
-        href="/contact"
+        href={`/products/${product.id}`}
         className="relative aspect-square overflow-hidden bg-gray-100 dark:bg-white/5"
       >
         <Image
@@ -185,7 +185,7 @@ const ProductCard = ({ product }: { product: Product }) => (
           </div>
         )}
         <h3 className="text-base font-bold text-text-main dark:text-white line-clamp-1 mb-2 flex-grow">
-          <Link href="/contact">{product.name}</Link>
+          <Link href={`/products/${product.id}`}>{product.name}</Link>
         </h3>
         <div className="flex items-end gap-2 mb-4">
           <span className="text-lg font-extrabold text-primary">
@@ -196,7 +196,7 @@ const ProductCard = ({ product }: { product: Product }) => (
           </span>
         </div>
         <Button asChild className="mt-auto w-full" variant="default">
-          <Link href="/contact">Mua ngay</Link>
+          <Link href={`/products/${product.id}`}>Mua ngay</Link>
         </Button>
       </div>
     </CardContent>
