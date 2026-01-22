@@ -63,9 +63,9 @@ export function OrderModal({ product, quantity, isOpen, onOpenChange }: OrderMod
     setIsSubmitting(true);
 
     const formData = new FormData();
-    formData.append('productName', product.name);
-    formData.append('price', String(product.price));
-    formData.append('quantity', String(quantity));
+    const productSummary = `${product.name} (x${quantity})`;
+
+    formData.append('productSummary', productSummary);
     formData.append('name', values.name);
     formData.append('phone', values.phone);
     formData.append('address', values.address);
