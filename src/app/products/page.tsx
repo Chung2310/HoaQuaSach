@@ -30,6 +30,7 @@ import { useFirestore, useMemoFirebase } from '@/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
+import { OrderModal } from '@/components/products/order-modal';
 
 const allCategories = [
   'Trái cây nhập khẩu',
@@ -145,7 +146,7 @@ const FilterSidebar = ({
   </aside>
 )};
 
-const ProductCard = ({ product }: { product: Product }) => (
+const ProductCard = ({ product, onBuyNowClick }: { product: Product, onBuyNowClick: () => void }) => (
   <Card
     key={product.id}
     className="group flex flex-col bg-white dark:bg-white/5 rounded-2xl border border-border-color dark:border-white/10 overflow-hidden hover:shadow-lg hover:border-primary/50 transition-all duration-300"
@@ -195,8 +196,8 @@ const ProductCard = ({ product }: { product: Product }) => (
             }).format(product.price)}
           </span>
         </div>
-        <Button asChild className="mt-auto w-full" variant="default">
-          <Link href={`/products/${product.id}`}>Mua ngay</Link>
+        <Button onClick={onBuyNowClick} className="mt-auto w-full" variant="default">
+            Mua ngay
         </Button>
       </div>
     </CardContent>
@@ -234,6 +235,9 @@ function ProductsPageContent() {
   const [selectedPriceRange, setSelectedPriceRange] = useState('all');
   const [selectedOrigins, setSelectedOrigins] = useState<string[]>([]);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
+  
+  // Order Modal state
+  const [productToOrder, setProductToOrder] = useState<Product | null>(null);
 
   useEffect(() => {
     const queryParam = searchParams.get('q');
@@ -419,7 +423,7 @@ function ProductsPageContent() {
             ) : filteredProducts.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                 {filteredProducts.map((product) => (
-                  <ProductCard key={product.id} product={product} />
+                  <ProductCard key={product.id} product={product} onBuyNowClick={() => setProductToOrder(product)} />
                 ))}
               </div>
             ) : (
@@ -455,6 +459,12 @@ function ProductsPageContent() {
           </div>
         </div>
       </main>
+      <OrderModal 
+        product={productToOrder}
+        quantity={1}
+        isOpen={!!productToOrder}
+        onOpenChange={(open) => !open && setProductToOrder(null)}
+      />
     </>
   );
 }

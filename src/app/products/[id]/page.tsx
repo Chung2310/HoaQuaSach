@@ -18,6 +18,7 @@ import { useFirestore } from '@/firebase';
 import type { Product } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ChevronRight, ShoppingCart, Star, Minus, Plus, Search } from 'lucide-react';
+import { OrderModal } from '@/components/products/order-modal';
 
 const ProductCard = ({ product }: { product: Product }) => (
   <Card
@@ -88,6 +89,7 @@ export default function ProductDetailPage({
   const { id } = use(params);
   const firestore = useFirestore();
   const [quantity, setQuantity] = useState(1);
+  const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
 
   useEffect(() => {
     if (!id || !firestore) return;
@@ -262,9 +264,9 @@ export default function ProductDetailPage({
                     </div>
                 </div>
 
-                <Button type="submit" size="lg" className="w-full">
+                <Button type="button" size="lg" className="w-full" onClick={() => setIsOrderModalOpen(true)}>
                     <ShoppingCart className="mr-2 h-5 w-5" />
-                    Thêm vào giỏ hàng
+                    Mua ngay
                 </Button>
             </div>
           </div>
@@ -287,6 +289,12 @@ export default function ProductDetailPage({
             </div>
         )}
       </div>
+      <OrderModal
+        product={product}
+        quantity={quantity}
+        isOpen={isOrderModalOpen}
+        onOpenChange={setIsOrderModalOpen}
+      />
     </div>
   )
 }
