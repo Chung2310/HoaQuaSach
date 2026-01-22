@@ -33,6 +33,7 @@ export default function AdminRootPage() {
   });
 
   useEffect(() => {
+    // Nếu đã đăng nhập, chuyển hướng đến dashboard
     if (!isUserLoading && user) {
         router.replace('/admin/dashboard');
     }
@@ -43,7 +44,7 @@ export default function AdminRootPage() {
     setIsLoading(true);
     try {
       await signInWithEmailAndPassword(auth, values.email, values.password);
-      // The useEffect will handle redirecting to the dashboard on successful login.
+      // useEffect sẽ xử lý việc chuyển hướng khi đăng nhập thành công
     } catch (error) {
       toast({
         title: 'Đăng nhập thất bại',
@@ -56,8 +57,7 @@ export default function AdminRootPage() {
     }
   }
   
-  // If we are checking the user's auth state, or if the user is already logged in,
-  // show a loading screen while we redirect to the dashboard.
+  // Hiển thị skeleton loading trong khi kiểm tra trạng thái đăng nhập hoặc đang chuyển hướng
   if (isUserLoading || user) {
     return (
         <div className="flex h-screen items-center justify-center bg-secondary/30">
@@ -73,7 +73,7 @@ export default function AdminRootPage() {
       );
   }
 
-  // If the user is not logged in and we are not loading, show the login form.
+  // Nếu chưa đăng nhập, hiển thị form login
   return (
     <div className="flex min-h-screen items-center justify-center bg-secondary/30 p-4">
       <Card className="w-full max-w-sm">

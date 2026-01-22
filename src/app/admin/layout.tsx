@@ -22,15 +22,21 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [isSheetOpen, setIsSheetOpen] = useState(false);
 
   useEffect(() => {
-    if (!loading && !user && pathname !== '/admin') {
-      router.push('/admin');
+    // Nếu chưa hết loading, hoặc đã có user, hoặc đang ở trang login thì không làm gì
+    if (loading || user || pathname === '/admin') {
+      return;
     }
+    // Nếu không có user và không ở trang login, chuyển hướng về trang login
+    router.push('/admin');
+
   }, [user, loading, router, pathname]);
 
+  // Trang /admin là trang login, không cần layout
   if (pathname === '/admin') {
       return <>{children}</>
   }
 
+  // Hiển thị skeleton loading khi đang xác thực
   if (loading) {
     return (
       <div className="flex min-h-screen bg-secondary/50">
@@ -48,10 +54,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     );
   }
   
+  // Nếu không có user, không hiển thị gì cho đến khi useEffect chuyển hướng
   if (!user) {
     return null;
   }
   
+  // Nếu đã đăng nhập, hiển thị layout quản trị
   return (
     <div className="flex h-screen w-full overflow-hidden bg-secondary/30">
         <AdminSidebar />

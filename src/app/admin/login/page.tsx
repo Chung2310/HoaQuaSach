@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Skeleton } from '@/components/ui/skeleton';
 
-// This page is now a fallback redirect. The main login is at /admin.
+// Trang này chỉ dùng để chuyển hướng về /admin
 export default function LoginPage() {
   const router = useRouter();
   useEffect(() => {
