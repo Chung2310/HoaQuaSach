@@ -50,25 +50,31 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const { toast } = useToast();
 
   const addToCart = (product: Product, quantity: number) => {
+    const isExisting = cartItems.some(item => item.product.id === product.id);
+
     setCartItems(prevItems => {
       const existingItem = prevItems.find(item => item.product.id === product.id);
       if (existingItem) {
-        toast({
-          title: "Đã cập nhật giỏ hàng",
-          description: `Số lượng ${product.name} đã được cập nhật.`,
-        });
         return prevItems.map(item =>
           item.product.id === product.id
             ? { ...item, quantity: item.quantity + quantity }
             : item
         );
       }
+      return [...prevItems, { product, quantity }];
+    });
+
+    if (isExisting) {
+      toast({
+        title: "Đã cập nhật giỏ hàng",
+        description: `Số lượng ${product.name} đã được cập nhật.`,
+      });
+    } else {
       toast({
         title: "Đã thêm vào giỏ hàng",
         description: `${product.name} (x${quantity})`,
       });
-      return [...prevItems, { product, quantity }];
-    });
+    }
   };
 
   const updateQuantity = (productId: string, quantity: number) => {
