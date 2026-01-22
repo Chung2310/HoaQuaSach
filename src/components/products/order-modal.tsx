@@ -92,8 +92,8 @@ export function OrderModal({ product, quantity, isOpen, onOpenChange }: OrderMod
         });
         
         toast({
-            title: 'Đặt hàng thành công!',
-            description: 'Cảm ơn bạn đã đặt hàng. Chúng tôi sẽ sớm liên hệ để xác nhận.',
+            title: 'Đã gửi đơn hàng!',
+            description: 'Cảm ơn bạn. Chúng tôi sẽ sớm liên hệ để xác nhận đơn hàng.',
         });
         form.reset();
         onOpenChange(false);
