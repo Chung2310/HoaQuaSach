@@ -26,6 +26,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import type { Product } from '@/lib/types';
 import Image from 'next/image';
+import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
+import { useFirestore } from '@/firebase';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Tên phải có ít nhất 2 ký tự.' }),
@@ -41,12 +43,13 @@ interface OrderModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
-// QUAN TRỌNG: Thay thế URL bên dưới bằng URL ứng dụng web Google Apps Script của bạn.
+// QUAN TRỌNG: URL của Google Apps Script được triển khai.
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyVsBP_6yn1KFQv0CAvDt2jlpurEyLOoK8AqgFvplHpklvm38wscsD7pp6NsA6P0t8/exec';
 
 export function OrderModal({ product, quantity, isOpen, onOpenChange }: OrderModalProps) {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const firestore = useFirestore();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -59,37 +62,43 @@ export function OrderModal({ product, quantity, isOpen, onOpenChange }: OrderMod
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    if (!product) return;
+    if (!product || !firestore) return;
     setIsSubmitting(true);
 
-    const formData = new FormData();
+    const totalPrice = product.price * quantity;
     const productSummary = `${product.name} (x${quantity})`;
-    
+
+    // --- Dữ liệu gửi đến Google Sheet ---
+    const formData = new FormData();
+    formData.append('timestamp', new Date().toISOString());
     formData.append('productSummary', productSummary);
     formData.append('name', values.name);
     formData.append('phone', values.phone);
     formData.append('address', values.address);
     formData.append('notes', values.notes || '');
-    formData.append('timestamp', new Date().toISOString());
 
-    if (GOOGLE_SCRIPT_URL.includes('YOUR_SCRIPT_ID_HERE')) {
-         toast({
-            title: 'Chưa cấu hình Google Script',
-            description: 'Vui lòng cấu hình URL Google Apps Script trong file order-modal.tsx.',
-            variant: 'destructive',
-        });
-        setIsSubmitting(false);
-        return;
-    }
+    // --- Dữ liệu lưu vào Firestore ---
+    const orderData = {
+        customerName: values.name,
+        phone: values.phone,
+        address: values.address,
+        notes: values.notes || '',
+        productSummary,
+        totalPrice,
+        status: 'Pending', // Trạng thái ban đầu
+        createdAt: serverTimestamp(),
+    };
 
     try {
-        // We use 'no-cors' mode to avoid CORS errors from Google's redirect.
-        // This means we can't read the response, so we'll be optimistic.
-        await fetch(GOOGLE_SCRIPT_URL, {
+        // Gửi đến Google Script (không chờ phản hồi để tránh lỗi CORS)
+        fetch(GOOGLE_SCRIPT_URL, {
             method: 'POST',
             body: formData,
             mode: 'no-cors',
         });
+        
+        // Lưu vào Firestore
+        await addDoc(collection(firestore, 'orders'), orderData);
         
         toast({
             title: 'Đã gửi đơn hàng!',

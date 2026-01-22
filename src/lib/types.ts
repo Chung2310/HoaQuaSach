@@ -31,3 +31,15 @@ export interface Contact {
   message: string;
   createdAt: Timestamp | Date;
 }
+
+export interface Order {
+  id: string;
+  customerName: string;
+  phone: string;
+  address: string;
+  notes?: string;
+  productSummary: string;
+  totalPrice: number;
+  status: 'Pending' | 'Processing' | 'Shipped' | 'Completed' | 'Cancelled';
+  createdAt: Timestamp | Date;
+}

@@ -21,8 +21,8 @@ const navItems = [
   { href: '/admin/dashboard', label: 'Tổng quan', icon: LayoutGrid },
   { href: '/admin/products', label: 'Sản phẩm', icon: Package },
   { href: '/admin/news', label: 'Bài viết', icon: FileText },
-  { href: '/admin/orders', label: '#', label: 'Đơn hàng', icon: ShoppingCart, badge: '3' },
-  { href: '/admin/customers', label: '#', label: 'Khách hàng', icon: Users },
+  { href: '/admin/orders', label: 'Đơn hàng', icon: ShoppingCart },
+  { href: '/admin/contacts', label: 'Liên hệ', icon: Users },
 ];
 
 const settingsNav = [
@@ -68,7 +68,6 @@ export function AdminSidebar() {
                 >
                     <item.icon className="h-5 w-5" />
                     <span>{item.label}</span>
-                    {item.badge && <span className="ml-auto bg-primary/20 text-primary text-xs font-bold px-2 py-0.5 rounded-full">{item.badge}</span>}
                 </Link>
                 ))}
             </div>
