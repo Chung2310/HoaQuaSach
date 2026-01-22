@@ -22,17 +22,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [isSheetOpen, setIsSheetOpen] = useState(false);
 
   useEffect(() => {
-    // Nếu chưa hết loading, hoặc đã có user, hoặc đang ở trang login thì không làm gì
-    if (loading || user || pathname === '/admin') {
+    // Nếu chưa hết loading, hoặc đã có user, hoặc đang ở trang login/chuyển hướng thì không làm gì
+    if (loading || user || pathname === '/admin/login' || pathname === '/admin') {
       return;
     }
     // Nếu không có user và không ở trang login, chuyển hướng về trang login
-    router.push('/admin');
+    router.push('/admin/login');
 
   }, [user, loading, router, pathname]);
 
-  // Trang /admin là trang login, không cần layout
-  if (pathname === '/admin') {
+  // Các trang /admin và /admin/login không cần layout quản trị
+  if (pathname === '/admin' || pathname === '/admin/login') {
       return <>{children}</>
   }
 

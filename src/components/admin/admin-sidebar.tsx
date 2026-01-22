@@ -38,7 +38,7 @@ export function AdminSidebar() {
   const handleLogout = async () => {
     if (!auth) return;
     await signOut(auth);
-    router.push('/admin');
+    router.push('/admin/login');
   };
 
   return (
