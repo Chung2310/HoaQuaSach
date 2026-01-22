@@ -40,7 +40,14 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { MoreHorizontal, Trash2 } from 'lucide-react';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import { OrderForm } from '@/components/admin/order-form';
+import { MoreHorizontal, Trash2, Edit } from 'lucide-react';
 
 
 const statusColors: { [key in Order['status']]: string } = {
@@ -63,6 +70,8 @@ export default function ManageOrdersPage() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [orderToDelete, setOrderToDelete] = useState<Order | null>(null);
+  const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+  const [isFormOpen, setIsFormOpen] = useState(false);
   const firestore = useFirestore();
   const { toast } = useToast();
 
@@ -100,6 +109,17 @@ export default function ManageOrdersPage() {
       toast({ title: 'Lỗi', description: 'Không thể cập nhật trạng thái.', variant: 'destructive' });
     }
   };
+  
+  const handleEdit = (order: Order) => {
+    setSelectedOrder(order);
+    setIsFormOpen(true);
+  };
+
+  const closeForm = () => {
+    setIsFormOpen(false);
+    setSelectedOrder(null);
+  };
+
 
   const handleDelete = async () => {
     if (!orderToDelete || !firestore) return;
@@ -185,12 +205,16 @@ export default function ManageOrdersPage() {
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
+                         <DropdownMenuItem onClick={() => handleEdit(order)}>
+                            <Edit className="mr-2 h-4 w-4" />
+                            Sửa
+                        </DropdownMenuItem>
                         <DropdownMenuItem
                           onClick={() => setOrderToDelete(order)}
                           className="text-destructive focus:bg-destructive/10 focus:text-destructive"
                         >
                           <Trash2 className="mr-2 h-4 w-4" />
-                          Xóa đơn hàng
+                          Xóa
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -207,6 +231,16 @@ export default function ManageOrdersPage() {
           </TableBody>
         </Table>
       </div>
+
+       <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
+            <DialogContent className="sm:max-w-[480px]">
+                <DialogHeader>
+                    <DialogTitle>Chỉnh sửa Đơn hàng</DialogTitle>
+                </DialogHeader>
+                <OrderForm order={selectedOrder} onFinished={closeForm} />
+            </DialogContent>
+        </Dialog>
+
        <AlertDialog open={!!orderToDelete} onOpenChange={() => setOrderToDelete(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
