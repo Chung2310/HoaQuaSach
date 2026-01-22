@@ -37,7 +37,7 @@ export function ProductsTable({ products, onEdit, onDelete, loading }: ProductsT
             <TableHead className="w-[50px] px-4"><Checkbox /></TableHead>
             <TableHead>Sản phẩm</TableHead>
             <TableHead>Danh mục</TableHead>
-            <TableHead>Giá bán (VNĐ)</TableHead>
+            <TableHead>Giá bán</TableHead>
             <TableHead>Tồn kho</TableHead>
             <TableHead>Trạng thái</TableHead>
             <TableHead className="w-[100px] text-right">Thao tác</TableHead>
@@ -78,8 +78,9 @@ export function ProductsTable({ products, onEdit, onDelete, loading }: ProductsT
                 <TableCell className="text-muted-foreground">{product.category}</TableCell>
                 <TableCell>
                   {new Intl.NumberFormat('vi-VN').format(product.price)}
+                   <span className="text-xs text-muted-foreground"> VNĐ{product.unit ? ` / ${product.unit}` : ''}</span>
                 </TableCell>
-                <TableCell className="text-muted-foreground">{product.stock ?? 0} kg</TableCell>
+                <TableCell className="text-muted-foreground">{product.stock ?? 0} {product.unit || ''}</TableCell>
                 <TableCell>
                     <Badge variant="outline" className={cn(
                         'font-medium',

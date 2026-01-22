@@ -62,13 +62,14 @@ const ProductCard = ({ product }: { product: Product }) => (
         <h3 className="text-base font-bold text-text-main dark:text-white line-clamp-1 mb-2 flex-grow">
           <Link href={`/products/${product.id}`}>{product.name}</Link>
         </h3>
-        <div className="flex items-end gap-2 mb-4">
+        <div className="flex items-baseline gap-2 mb-4">
           <span className="text-lg font-extrabold text-primary">
             {new Intl.NumberFormat('vi-VN', {
               style: 'currency',
               currency: 'VND',
             }).format(product.price)}
           </span>
+          {product.unit && <span className="text-sm font-normal text-muted-foreground">/ {product.unit}</span>}
         </div>
         <Button asChild className="mt-auto w-full" variant="default">
           <Link href={`/products/${product.id}`}>Xem chi tiết</Link>
@@ -241,9 +242,12 @@ export default function ProductDetailPage({
                 </div>
             </div>
             <div className="mt-4">
-              <p className="text-4xl tracking-tight text-primary font-bold">
-                {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(product.price)}
-              </p>
+              <div className="flex items-baseline gap-2">
+                 <p className="text-4xl tracking-tight text-primary font-bold">
+                    {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(product.price)}
+                </p>
+                {product.unit && <span className="text-xl font-medium text-muted-foreground">/ {product.unit}</span>}
+              </div>
             </div>
             
             <div className="mt-6">
@@ -259,7 +263,7 @@ export default function ProductDetailPage({
                     <h3 className="text-sm font-medium text-foreground">Số lượng</h3>
                     <div className="flex items-center rounded-lg border border-input">
                         <Button variant="ghost" size="icon" onClick={() => setQuantity(q => Math.max(1, q-1))}><Minus className="h-4 w-4"/></Button>
-                        <span className="w-12 text-center font-medium">{quantity}</span>
+                        <span className="w-12 text-center font-medium">{quantity} {product.unit}</span>
                          <Button variant="ghost" size="icon" onClick={() => setQuantity(q => q+1)}><Plus className="h-4 w-4"/></Button>
                     </div>
                 </div>

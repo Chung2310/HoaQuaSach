@@ -188,13 +188,14 @@ const ProductCard = ({ product, onBuyNowClick }: { product: Product, onBuyNowCli
         <h3 className="text-base font-bold text-text-main dark:text-white line-clamp-1 mb-2 flex-grow">
           <Link href={`/products/${product.id}`}>{product.name}</Link>
         </h3>
-        <div className="flex items-end gap-2 mb-4">
+        <div className="flex items-baseline gap-2 mb-4">
           <span className="text-lg font-extrabold text-primary">
             {new Intl.NumberFormat('vi-VN', {
               style: 'currency',
               currency: 'VND',
             }).format(product.price)}
           </span>
+          {product.unit && <span className="text-sm font-normal text-muted-foreground">/ {product.unit}</span>}
         </div>
         <Button onClick={onBuyNowClick} className="mt-auto w-full" variant="default">
             Mua ngay

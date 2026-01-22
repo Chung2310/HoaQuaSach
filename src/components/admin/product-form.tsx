@@ -34,11 +34,12 @@ import Image from 'next/image';
 const formSchema = z.object({
   name: z.string().min(2, 'Tên phải có ít nhất 2 ký tự.'),
   price: z.coerce.number().min(0, 'Giá không được âm.'),
+  unit: z.string().optional(),
+  stock: z.coerce.number().min(0, 'Tồn kho không hợp lệ').optional(),
+  sku: z.string().optional(),
   category: z.string().min(1, 'Vui lòng chọn danh mục.'),
   description: z.string().min(10, 'Mô tả phải có ít nhất 10 ký tự.'),
   image: z.any(),
-  sku: z.string().optional(),
-  stock: z.coerce.number().min(0, "Tồn kho không hợp lệ").optional(),
 });
 
 interface ProductFormProps {
@@ -59,11 +60,12 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
     defaultValues: {
       name: product?.name || '',
       price: product?.price || 0,
+      unit: product?.unit || '',
+      stock: product?.stock || 0,
+      sku: product?.sku || '',
       category: product?.category || '',
       description: product?.description || '',
       image: null,
-      sku: product?.sku || '',
-      stock: product?.stock || 0,
     },
   });
 
@@ -109,11 +111,12 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
       const productData = {
         name: values.name,
         price: values.price,
+        unit: values.unit,
+        stock: values.stock,
+        sku: values.sku,
         category: values.category,
         description: values.description,
         imageUrl: imageUrl,
-        sku: values.sku,
-        stock: values.stock,
       };
 
       if (product) {
@@ -152,37 +155,8 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
             </FormItem>
           )}
         />
+        
         <div className="grid grid-cols-2 gap-4">
-          <FormField
-            control={form.control}
-            name="sku"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>SKU</FormLabel>
-                <FormControl><Input placeholder="VD: TNN-001" {...field} /></FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="category"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Danh mục</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                  <FormControl><SelectTrigger><SelectValue placeholder="Chọn danh mục" /></SelectTrigger></FormControl>
-                  <SelectContent>
-                    <SelectItem value="Trái cây nhập khẩu">Trái cây nhập khẩu</SelectItem>
-                    <SelectItem value="Trái cây địa phương">Trái cây địa phương</SelectItem>
-                  </SelectContent>
-                </Select>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        </div>
-         <div className="grid grid-cols-2 gap-4">
           <FormField
             control={form.control}
             name="price"
@@ -194,6 +168,20 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
               </FormItem>
             )}
           />
+          <FormField
+            control={form.control}
+            name="unit"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Đơn vị tính</FormLabel>
+                <FormControl><Input placeholder="kg, quả, hộp" {...field} /></FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+
+        <div className="grid grid-cols-2 gap-4">
            <FormField
             control={form.control}
             name="stock"
@@ -205,7 +193,39 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
               </FormItem>
             )}
           />
+          <FormField
+            control={form.control}
+            name="sku"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>SKU</FormLabel>
+                <FormControl><Input placeholder="VD: TNN-001" {...field} /></FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
         </div>
+
+        <FormField
+            control={form.control}
+            name="category"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Danh mục</FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormControl><SelectTrigger><SelectValue placeholder="Chọn danh mục" /></SelectTrigger></FormControl>
+                  <SelectContent>
+                    <SelectItem value="Trái cây nhập khẩu">Trái cây nhập khẩu</SelectItem>
+                    <SelectItem value="Trái cây địa phương">Trái cây địa phương</SelectItem>
+                     <SelectItem value="Combo quà tặng">Combo quà tặng</SelectItem>
+                    <SelectItem value="Rau củ hữu cơ">Rau củ hữu cơ</SelectItem>
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
         <FormField
           control={form.control}
           name="description"

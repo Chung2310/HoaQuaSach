@@ -18,6 +18,10 @@
           "type": "number",
           "description": "Price of the fruit product (e.g., '50000')."
         },
+        "unit": {
+          "type": "string",
+          "description": "The unit of measurement for the price (e.g., 'kg', 'quả', 'hộp')."
+        },
         "description": {
           "type": "string",
           "description": "Full description of the fruit product, including nutritional information."

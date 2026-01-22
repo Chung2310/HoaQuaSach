@@ -13,6 +13,7 @@ export interface Product {
   discount?: number;
   sku?: string;
   stock?: number;
+  unit?: string;
 }
 
 export interface NewsArticle {
