@@ -21,6 +21,8 @@ import {
   Search,
   ShoppingCart,
   X,
+  Minus,
+  Plus,
 } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
@@ -146,64 +148,78 @@ const FilterSidebar = ({
   </aside>
 )};
 
-const ProductCard = ({ product, onBuyNowClick }: { product: Product, onBuyNowClick: () => void }) => (
-  <Card
-    key={product.id}
-    className="group flex flex-col bg-white dark:bg-white/5 rounded-2xl border border-border-color dark:border-white/10 overflow-hidden hover:shadow-lg hover:border-primary/50 transition-all duration-300"
-  >
-    <CardContent className="p-0 flex flex-col flex-1">
-      <Link
-        href={`/products/${product.id}`}
-        className="relative aspect-square overflow-hidden bg-gray-100 dark:bg-white/5"
-      >
-        <Image
-          src={product.imageUrl}
-          alt={product.name}
-          fill
-          className="object-cover group-hover:scale-110 transition-transform duration-500"
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
-        />
-         {product.isNew && (
-          <div className="absolute top-3 left-3 bg-primary text-primary-foreground text-xs font-bold px-2 py-1 rounded-full">
-            Mới
+const ProductCard = ({ product, onBuyNowClick }: { product: Product, onBuyNowClick: (quantity: number) => void }) => {
+  const [quantity, setQuantity] = useState(1);
+  
+  return (
+    <Card
+      key={product.id}
+      className="group flex flex-col bg-white dark:bg-white/5 rounded-2xl border border-border-color dark:border-white/10 overflow-hidden hover:shadow-lg hover:border-primary/50 transition-all duration-300"
+    >
+      <CardContent className="p-0 flex flex-col flex-1">
+        <Link
+          href={`/products/${product.id}`}
+          className="relative aspect-square overflow-hidden bg-gray-100 dark:bg-white/5"
+        >
+          <Image
+            src={product.imageUrl}
+            alt={product.name}
+            fill
+            className="object-cover group-hover:scale-110 transition-transform duration-500"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+          />
+           {product.isNew && (
+            <div className="absolute top-3 left-3 bg-primary text-primary-foreground text-xs font-bold px-2 py-1 rounded-full">
+              Mới
+            </div>
+          )}
+          {product.discount && (
+             <div className="absolute top-3 right-3 bg-destructive text-destructive-foreground text-xs font-bold px-2 py-1 rounded-full">
+              -{product.discount}%
+            </div>
+          )}
+          <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+            <div className="bg-white text-text-main p-2 rounded-full hover:bg-primary hover:text-white shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+              <Search className="h-5 w-5" />
+            </div>
           </div>
-        )}
-        {product.discount && (
-           <div className="absolute top-3 right-3 bg-destructive text-destructive-foreground text-xs font-bold px-2 py-1 rounded-full">
-            -{product.discount}%
+        </Link>
+        <div className="p-4 flex flex-col flex-1">
+          {product.origin && (
+            <div className="mb-1 text-xs font-medium text-text-sub">
+              {product.origin}
+            </div>
+          )}
+          <h3 className="text-base font-bold text-text-main dark:text-white line-clamp-1 mb-2 flex-grow">
+            <Link href={`/products/${product.id}`}>{product.name}</Link>
+          </h3>
+          <div className="flex items-baseline gap-2 mb-4">
+            <span className="text-lg font-extrabold text-primary">
+              {new Intl.NumberFormat('vi-VN', {
+                style: 'currency',
+                currency: 'VND',
+              }).format(product.price)}
+            </span>
+            {product.unit && <span className="text-sm font-normal text-muted-foreground">/ {product.unit}</span>}
           </div>
-        )}
-        <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-          <div className="bg-white text-text-main p-2 rounded-full hover:bg-primary hover:text-white shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
-            <Search className="h-5 w-5" />
+          <div className="mt-auto flex flex-col gap-2">
+            <div className="flex items-center justify-between">
+                <span className="text-sm font-medium">Số lượng:</span>
+                <div className="flex items-center rounded-lg border">
+                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setQuantity(q => Math.max(1, q-1))}><Minus className="h-4 w-4" /></Button>
+                    <span className="w-8 text-center font-medium text-sm">{quantity}</span>
+                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setQuantity(q => q+1)}><Plus className="h-4 w-4" /></Button>
+                </div>
+            </div>
+            <Button onClick={() => onBuyNowClick(quantity)} className="w-full" variant="default">
+                Mua ngay
+            </Button>
           </div>
         </div>
-      </Link>
-      <div className="p-4 flex flex-col flex-1">
-        {product.origin && (
-          <div className="mb-1 text-xs font-medium text-text-sub">
-            {product.origin}
-          </div>
-        )}
-        <h3 className="text-base font-bold text-text-main dark:text-white line-clamp-1 mb-2 flex-grow">
-          <Link href={`/products/${product.id}`}>{product.name}</Link>
-        </h3>
-        <div className="flex items-baseline gap-2 mb-4">
-          <span className="text-lg font-extrabold text-primary">
-            {new Intl.NumberFormat('vi-VN', {
-              style: 'currency',
-              currency: 'VND',
-            }).format(product.price)}
-          </span>
-          {product.unit && <span className="text-sm font-normal text-muted-foreground">/ {product.unit}</span>}
-        </div>
-        <Button onClick={onBuyNowClick} className="mt-auto w-full" variant="default">
-            Mua ngay
-        </Button>
-      </div>
-    </CardContent>
-  </Card>
-);
+      </CardContent>
+    </Card>
+  );
+}
 
 const ProductSkeletonCard = () => (
   <Card className="group flex flex-col bg-white dark:bg-white/5 rounded-2xl border border-border-color dark:border-white/10 overflow-hidden">
@@ -238,7 +254,7 @@ function ProductsPageContent() {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   
   // Order Modal state
-  const [productToOrder, setProductToOrder] = useState<Product | null>(null);
+  const [orderState, setOrderState] = useState<{product: Product, quantity: number} | null>(null);
 
   useEffect(() => {
     const queryParam = searchParams.get('q');
@@ -316,6 +332,11 @@ function ProductsPageContent() {
     setSelectedPriceRange('all');
     setSelectedOrigins([]);
   }
+  
+  const handleBuyNow = (product: Product, quantity: number) => {
+    setOrderState({ product, quantity });
+  };
+
 
   const activeFilters = [
       ...selectedCategories,
@@ -424,7 +445,7 @@ function ProductsPageContent() {
             ) : filteredProducts.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                 {filteredProducts.map((product) => (
-                  <ProductCard key={product.id} product={product} onBuyNowClick={() => setProductToOrder(product)} />
+                  <ProductCard key={product.id} product={product} onBuyNowClick={(quantity) => handleBuyNow(product, quantity)} />
                 ))}
               </div>
             ) : (
@@ -461,10 +482,10 @@ function ProductsPageContent() {
         </div>
       </main>
       <OrderModal 
-        product={productToOrder}
-        quantity={1}
-        isOpen={!!productToOrder}
-        onOpenChange={(open) => !open && setProductToOrder(null)}
+        product={orderState?.product ?? null}
+        quantity={orderState?.quantity ?? 1}
+        isOpen={!!orderState}
+        onOpenChange={(open) => !open && setOrderState(null)}
       />
     </>
   );
