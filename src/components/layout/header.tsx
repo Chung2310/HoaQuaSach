@@ -2,15 +2,14 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Menu, User, Search, X, ShoppingCart } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { useState, KeyboardEvent, useEffect } from 'react';
 import Image from 'next/image';
 
 import { Button } from '@/components/ui/button';
-import { SachMartLogo } from '@/components/icons';
-import { useUser } from '@/firebase';
 import { cn } from '@/lib/utils';
 import { Input } from '../ui/input';
+import { CartSheet } from '@/lib/cart';
 
 
 const navLinks = [
@@ -24,7 +23,6 @@ const navLinks = [
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
-  const { user } = useUser();
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -93,11 +91,7 @@ export function Header() {
                         <NavContent />
                     </nav>
                     <div className="flex items-center gap-3">
-                         <Button variant="ghost" size="icon" asChild className="rounded-full p-2 text-text-main hover:bg-[#e7f3eb] dark:text-white dark:hover:bg-gray-800 transition-colors">
-                           <Link href="/admin">
-                            <User />
-                           </Link>
-                        </Button>
+                         <CartSheet />
                        
                         <Button asChild className="flex bg-primary text-text-main hover:bg-green-400 font-bold py-2 px-4 rounded-lg transition-colors text-sm">
                             <Link href="/contact">

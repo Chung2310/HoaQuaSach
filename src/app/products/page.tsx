@@ -32,7 +32,7 @@ import { useFirestore, useMemoFirebase } from '@/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
-import { OrderModal } from '@/components/products/order-modal';
+import { useCart } from '@/lib/cart';
 
 const allCategories = [
   'Trái cây nhập khẩu',
@@ -148,8 +148,9 @@ const FilterSidebar = ({
   </aside>
 )};
 
-const ProductCard = ({ product, onBuyNowClick }: { product: Product, onBuyNowClick: (quantity: number) => void }) => {
+const ProductCard = ({ product }: { product: Product }) => {
   const [quantity, setQuantity] = useState(1);
+  const { addToCart } = useCart();
   
   return (
     <Card
@@ -211,8 +212,8 @@ const ProductCard = ({ product, onBuyNowClick }: { product: Product, onBuyNowCli
                     <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setQuantity(q => q+1)}><Plus className="h-4 w-4" /></Button>
                 </div>
             </div>
-            <Button onClick={() => onBuyNowClick(quantity)} className="w-full" variant="default">
-                Mua ngay
+            <Button onClick={() => addToCart(product, quantity)} className="w-full" variant="default">
+                Thêm vào giỏ
             </Button>
           </div>
         </div>
@@ -252,9 +253,6 @@ function ProductsPageContent() {
   const [selectedPriceRange, setSelectedPriceRange] = useState('all');
   const [selectedOrigins, setSelectedOrigins] = useState<string[]>([]);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
-  
-  // Order Modal state
-  const [orderState, setOrderState] = useState<{product: Product, quantity: number} | null>(null);
 
   useEffect(() => {
     const queryParam = searchParams.get('q');
@@ -332,11 +330,6 @@ function ProductsPageContent() {
     setSelectedPriceRange('all');
     setSelectedOrigins([]);
   }
-  
-  const handleBuyNow = (product: Product, quantity: number) => {
-    setOrderState({ product, quantity });
-  };
-
 
   const activeFilters = [
       ...selectedCategories,
@@ -445,7 +438,7 @@ function ProductsPageContent() {
             ) : filteredProducts.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                 {filteredProducts.map((product) => (
-                  <ProductCard key={product.id} product={product} onBuyNowClick={(quantity) => handleBuyNow(product, quantity)} />
+                  <ProductCard key={product.id} product={product} />
                 ))}
               </div>
             ) : (
@@ -481,12 +474,6 @@ function ProductsPageContent() {
           </div>
         </div>
       </main>
-      <OrderModal 
-        product={orderState?.product ?? null}
-        quantity={orderState?.quantity ?? 1}
-        isOpen={!!orderState}
-        onOpenChange={(open) => !open && setOrderState(null)}
-      />
     </>
   );
 }

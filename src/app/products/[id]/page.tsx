@@ -18,10 +18,11 @@ import { useFirestore } from '@/firebase';
 import type { Product } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ChevronRight, ShoppingCart, Star, Minus, Plus, Search } from 'lucide-react';
-import { OrderModal } from '@/components/products/order-modal';
+import { useCart } from '@/lib/cart';
 
-const ProductCard = ({ product, onBuyNowClick }: { product: Product; onBuyNowClick: (quantity: number) => void }) => {
+const ProductCard = ({ product }: { product: Product }) => {
   const [quantity, setQuantity] = useState(1);
+  const { addToCart } = useCart();
   return (
     <Card
       key={product.id}
@@ -82,8 +83,8 @@ const ProductCard = ({ product, onBuyNowClick }: { product: Product; onBuyNowCli
                     <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setQuantity(q => q+1)}><Plus className="h-4 w-4" /></Button>
                 </div>
             </div>
-            <Button onClick={() => onBuyNowClick(quantity)} className="w-full" variant="default">
-                Mua ngay
+            <Button onClick={() => addToCart(product, quantity)} className="w-full" variant="default">
+                Thêm vào giỏ
             </Button>
           </div>
         </div>
@@ -104,7 +105,7 @@ export default function ProductDetailPage({
   const { id } = use(params);
   const firestore = useFirestore();
   const [quantity, setQuantity] = useState(1);
-  const [modalOrder, setModalOrder] = useState<{ product: Product; quantity: number } | null>(null);
+  const { addToCart } = useCart();
 
 
   useEffect(() => {
@@ -189,11 +190,6 @@ export default function ProductDetailPage({
       </div>
     );
   }
-  
-  const handleBuyNow = (productToOrder: Product, quantityToOrder: number) => {
-    setModalOrder({ product: productToOrder, quantity: quantityToOrder });
-  };
-
 
   return (
     <div className="bg-background">
@@ -288,9 +284,9 @@ export default function ProductDetailPage({
                     </div>
                 </div>
 
-                <Button type="button" size="lg" className="w-full" onClick={() => handleBuyNow(product, quantity)}>
+                <Button type="button" size="lg" className="w-full" onClick={() => addToCart(product, quantity)}>
                     <ShoppingCart className="mr-2 h-5 w-5" />
-                    Mua ngay
+                    Thêm vào giỏ
                 </Button>
             </div>
           </div>
@@ -307,18 +303,12 @@ export default function ProductDetailPage({
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     {relatedProducts.map((p) => (
-                        <ProductCard key={p.id} product={p} onBuyNowClick={(quantity) => handleBuyNow(p, quantity)} />
+                        <ProductCard key={p.id} product={p} />
                     ))}
                 </div>
             </div>
         )}
       </div>
-      <OrderModal
-        product={modalOrder?.product ?? null}
-        quantity={modalOrder?.quantity ?? 1}
-        isOpen={!!modalOrder}
-        onOpenChange={(open) => !open && setModalOrder(null)}
-      />
     </div>
   )
 }

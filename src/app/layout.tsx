@@ -7,6 +7,7 @@ import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Toaster } from '@/components/ui/toaster';
 import { LayoutBody } from '@/components/layout/layout-body';
+import { CartProviderWrapper } from '@/lib/cart';
 
 
 export const metadata: Metadata = {
@@ -46,10 +47,12 @@ export default function RootLayout({
         )}
       >
         <FirebaseClientProvider>
-          <LayoutBody>
-            {children}
-          </LayoutBody>
-          <Toaster />
+          <CartProviderWrapper>
+            <LayoutBody>
+              {children}
+            </LayoutBody>
+            <Toaster />
+          </CartProviderWrapper>
         </FirebaseClientProvider>
       </body>
     </html>
