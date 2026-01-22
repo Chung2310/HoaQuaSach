@@ -15,7 +15,7 @@ import { useToast } from '@/hooks/use-toast';
 import { FruitIcon } from '@/components/icons';
 
 const formSchema = z.object({
-  email: z.string().email({ message: 'Email không hợp lệ.' }),
+  email: z.string().email({ message: 'Vui lòng nhập một địa chỉ email hợp lệ.' }),
   password: z.string().min(6, { message: 'Mật khẩu phải có ít nhất 6 ký tự.' }),
 });
 
@@ -38,7 +38,7 @@ export default function LoginPage() {
     } catch (error) {
       toast({
         title: 'Đăng nhập thất bại',
-        description: 'Email hoặc mật khẩu không đúng. Vui lòng thử lại.',
+        description: 'Tài khoản hoặc mật khẩu không đúng. Vui lòng thử lại.',
         variant: 'destructive',
       });
       console.error(error);
@@ -55,7 +55,7 @@ export default function LoginPage() {
             <FruitIcon className="h-8 w-8 text-primary" />
             <CardTitle className="text-2xl ml-2">Admin</CardTitle>
           </div>
-          <CardDescription>Đăng nhập vào bảng điều khiển</CardDescription>
+          <CardDescription>Đăng nhập vào bảng điều khiển. <br/>Sử dụng tài khoản đã tạo trên Firebase.</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -65,9 +65,9 @@ export default function LoginPage() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel>Tài khoản</FormLabel>
                     <FormControl>
-                      <Input type="email" placeholder="admin@sachmart.com" {...field} />
+                      <Input type="email" placeholder="email@example.com" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
