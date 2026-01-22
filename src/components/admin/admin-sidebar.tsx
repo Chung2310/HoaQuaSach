@@ -36,8 +36,9 @@ export function AdminSidebar() {
   const { user } = useUser();
 
   const handleLogout = async () => {
+    if (!auth) return;
     await signOut(auth);
-    router.push('/admin/login');
+    router.push('/admin');
   };
 
   return (
@@ -60,7 +61,7 @@ export function AdminSidebar() {
                     href={item.href}
                     className={cn(
                     'flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-sm',
-                    pathname === item.href
+                    pathname.startsWith(item.href) && item.href !== '#'
                         ? 'bg-primary/10 text-primary font-medium'
                         : 'text-muted-foreground hover:text-foreground'
                     )}

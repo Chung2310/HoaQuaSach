@@ -22,12 +22,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [isSheetOpen, setIsSheetOpen] = useState(false);
 
   useEffect(() => {
-    if (!loading && !user && pathname !== '/admin/login') {
-      router.push('/admin/login');
+    if (!loading && !user && pathname !== '/admin') {
+      router.push('/admin');
     }
   }, [user, loading, router, pathname]);
 
-  if (loading && pathname !== '/admin/login') {
+  if (pathname === '/admin') {
+      return <>{children}</>
+  }
+
+  if (loading) {
     return (
       <div className="flex min-h-screen bg-secondary/50">
         <div className="w-64 border-r p-4 space-y-4 hidden lg:block bg-card">
@@ -44,10 +48,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     );
   }
   
-  if (pathname === '/admin/login') {
-      return <>{children}</>
-  }
-
   if (!user) {
     return null;
   }

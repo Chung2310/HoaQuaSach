@@ -94,7 +94,7 @@ export function Header() {
                     </nav>
                     <div className="flex items-center gap-3">
                          <Button variant="ghost" size="icon" asChild className="rounded-full p-2 text-text-main hover:bg-[#e7f3eb] dark:text-white dark:hover:bg-gray-800 transition-colors">
-                           <Link href="/admin/login">
+                           <Link href="/admin">
                             <User />
                            </Link>
                         </Button>
