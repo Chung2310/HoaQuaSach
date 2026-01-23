@@ -6,6 +6,7 @@ import { Star } from 'lucide-react';
 import { CheckCircle } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { SachMartLogo } from '@/components/icons';
 
 export default function Home() {
   const heroImage = placeholderImages.find(p => p.id === 'sach_mart_hero');
@@ -40,14 +41,14 @@ export default function Home() {
                   data-ai-hint={heroImage.imageHint}
                 />
               )}
-              <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent"></div>
             </div>
             <div className="relative px-6 py-16 sm:px-12 sm:py-24 lg:py-32 xl:px-16">
               <div className="max-w-2xl">
-                <h1 className="text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl mb-6">
+                <h1 className="text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl mb-6 drop-shadow-lg">
                   Thưởng Thức <span className="text-primary">Vị Ngọt Tự Nhiên</span>
                 </h1>
-                <p className="mt-4 text-lg text-gray-200 sm:text-xl font-medium mb-8">
+                <p className="mt-4 text-lg text-gray-100 sm:text-xl font-medium mb-8 drop-shadow-lg">
                   Cam kết 100% tươi ngon, nguồn gốc rõ ràng, giao hàng trong 2h. Mang thiên nhiên vào ngôi nhà của bạn.
                 </p>
                 <div className="flex flex-wrap gap-4">
