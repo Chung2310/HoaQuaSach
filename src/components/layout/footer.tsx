@@ -57,10 +57,9 @@ export function Footer() {
           <div className="flex flex-col gap-4">
             <h3 className="text-text-main dark:text-white font-bold text-base">Về Chúng Tôi</h3>
             <ul className="flex flex-col gap-2">
-              <li><Link className="text-muted-foreground hover:text-primary text-sm transition-colors" href="/about">Giới thiệu chung</Link></li>
+              <li><Link className="text-muted-foreground hover:text-primary text-sm transition-colors" href="/about">Câu chuyện thương hiệu</Link></li>
+              <li><Link className="text-muted-foreground hover:text-primary text-sm transition-colors" href="/contact">Hệ thống cửa hàng</Link></li>
               <li><Link className="text-muted-foreground hover:text-primary text-sm transition-colors" href="#">Tuyển dụng</Link></li>
-              <li><Link className="text-muted-foreground hover:text-primary text-sm transition-colors" href="/privacy">Chính sách bảo mật</Link></li>
-              <li><Link className="text-muted-foreground hover:text-primary text-sm transition-colors" href="#">Điều khoản sử dụng</Link></li>
             </ul>
           </div>
           {/* Contact */}
