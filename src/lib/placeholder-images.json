@@ -83,6 +83,24 @@
       "description": "Portrait of a female quality manager holding a clipboard.",
       "imageUrl": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "female manager"
+    },
+    {
+      "id": "sach_mart_cat_fresh_fruit",
+      "description": "A variety of fresh fruits like apples, oranges, and grapes.",
+      "imageUrl": "https://images.unsplash.com/photo-1619566636858-52a806497341?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "fresh fruits"
+    },
+    {
+      "id": "sach_mart_cat_vegetables",
+      "description": "A collection of fresh vegetables like carrots, broccoli, and tomatoes.",
+      "imageUrl": "https://images.unsplash.com/photo-1590779033100-9f60a05a013d?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "fresh vegetables"
+    },
+    {
+      "id": "sach_mart_cat_protein",
+      "description": "Assortment of fresh meat, fish, and eggs.",
+      "imageUrl": "https://images.unsplash.com/photo-1551028150-64b9f398f678?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "meat fish"
     }
   ]
 }

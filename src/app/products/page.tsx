@@ -35,10 +35,12 @@ import { cn } from '@/lib/utils';
 import { useCart } from '@/lib/cart';
 
 const allCategories = [
-  'Trái cây nhập khẩu',
-  'Trái cây địa phương',
   'Combo quà tặng',
-  'Rau củ hữu cơ',
+  'Trái cây tươi',
+  'Rau củ quả',
+  'Mỳ, miến, hat, gia vi',
+  'Thịt, cá, trứng, hải sản',
+  'Sữa, nước, thực phẩm chức năng',
 ];
 const allOrigins = ['Việt Nam', 'Mỹ', 'Hàn Quốc', 'New Zealand', 'Úc'];
 const priceRanges = {
@@ -258,6 +260,10 @@ function ProductsPageContent() {
     const queryParam = searchParams.get('q');
     if (queryParam) {
       setSearchQuery(queryParam);
+    }
+    const categoryParam = searchParams.get('category');
+    if (categoryParam) {
+      setSelectedCategories([categoryParam]);
     }
   }, [searchParams]);
 

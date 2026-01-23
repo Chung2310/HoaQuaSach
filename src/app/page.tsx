@@ -12,10 +12,10 @@ export default function Home() {
   const farmerImage = placeholderImages.find(p => p.id === 'sach_mart_farmer');
   
   const categoryImages = {
-    local: placeholderImages.find(p => p.id === 'sach_mart_cat_local'),
-    imported: placeholderImages.find(p => p.id === 'sach_mart_cat_imported'),
+    fresh_fruit: placeholderImages.find(p => p.id === 'sach_mart_cat_fresh_fruit'),
+    vegetables: placeholderImages.find(p => p.id === 'sach_mart_cat_vegetables'),
+    protein: placeholderImages.find(p => p.id === 'sach_mart_cat_protein'),
     gift: placeholderImages.find(p => p.id === 'sach_mart_cat_gift'),
-    dried: placeholderImages.find(p => p.id === 'sach_mart_cat_dried'),
   };
 
   const testimonialImages = {
@@ -76,36 +76,36 @@ export default function Home() {
             </Link>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-            <Link href="#" className="group relative aspect-[4/5] overflow-hidden rounded-xl bg-gray-100">
-              {categoryImages.local && <Image src={categoryImages.local.imageUrl} alt={categoryImages.local.description} width={400} height={500} className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.local.imageHint}/>}
+            <Link href="/products?category=Trái%20cây%20tươi" className="group relative aspect-[4/5] overflow-hidden rounded-xl bg-gray-100">
+              {categoryImages.fresh_fruit && <Image src={categoryImages.fresh_fruit.imageUrl} alt={categoryImages.fresh_fruit.description} width={400} height={500} className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.fresh_fruit.imageHint}/>}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               <div className="absolute bottom-0 p-4 w-full">
-                <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors">Trái cây nội địa</h3>
-                <p className="text-sm text-gray-300">Đặc sản vùng miền</p>
+                <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors">Trái cây tươi</h3>
+                <p className="text-sm text-gray-300">Nội địa &amp; nhập khẩu</p>
               </div>
             </Link>
-            <Link href="#" className="group relative aspect-[4/5] overflow-hidden rounded-xl bg-gray-100">
-              {categoryImages.imported && <Image src={categoryImages.imported.imageUrl} alt={categoryImages.imported.description} width={400} height={500} className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.imported.imageHint}/>}
+            <Link href="/products?category=Rau%20củ%20quả" className="group relative aspect-[4/5] overflow-hidden rounded-xl bg-gray-100">
+              {categoryImages.vegetables && <Image src={categoryImages.vegetables.imageUrl} alt={categoryImages.vegetables.description} width={400} height={500} className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.vegetables.imageHint}/>}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               <div className="absolute bottom-0 p-4 w-full">
-                <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors">Trái cây nhập khẩu</h3>
-                <p className="text-sm text-gray-300">Chuẩn GlobalGAP</p>
+                <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors">Rau củ quả</h3>
+                <p className="text-sm text-gray-300">Chuẩn VietGAP</p>
               </div>
             </Link>
-            <Link href="#" className="group relative aspect-[4/5] overflow-hidden rounded-xl bg-gray-100">
+            <Link href="/products?category=Thịt,%20cá,%20trứng,%20hải%20sản" className="group relative aspect-[4/5] overflow-hidden rounded-xl bg-gray-100">
+              {categoryImages.protein && <Image src={categoryImages.protein.imageUrl} alt={categoryImages.protein.description} width={400} height={500} className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.protein.imageHint}/>}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+              <div className="absolute bottom-0 p-4 w-full">
+                <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors">Thịt, cá, trứng</h3>
+                <p className="text-sm text-gray-300">Tươi sống mỗi ngày</p>
+              </div>
+            </Link>
+            <Link href="/products?category=Combo%20quà%20tặng" className="group relative aspect-[4/5] overflow-hidden rounded-xl bg-gray-100">
               {categoryImages.gift && <Image src={categoryImages.gift.imageUrl} alt={categoryImages.gift.description} width={400} height={500} className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.gift.imageHint}/>}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               <div className="absolute bottom-0 p-4 w-full">
-                <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors">Quà tặng trái cây</h3>
+                <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors">Combo quà tặng</h3>
                 <p className="text-sm text-gray-300">Sang trọng &amp; ý nghĩa</p>
-              </div>
-            </Link>
-            <Link href="#" className="group relative aspect-[4/5] overflow-hidden rounded-xl bg-gray-100">
-              {categoryImages.dried && <Image src={categoryImages.dried.imageUrl} alt={categoryImages.dried.description} width={400} height={500} className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.dried.imageHint}/>}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-              <div className="absolute bottom-0 p-4 w-full">
-                <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors">Trái cây sấy</h3>
-                <p className="text-sm text-gray-300">Ăn vặt lành mạnh</p>
               </div>
             </Link>
           </div>

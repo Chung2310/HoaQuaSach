@@ -215,10 +215,12 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl><SelectTrigger><SelectValue placeholder="Chọn danh mục" /></SelectTrigger></FormControl>
                   <SelectContent>
-                    <SelectItem value="Trái cây nhập khẩu">Trái cây nhập khẩu</SelectItem>
-                    <SelectItem value="Trái cây địa phương">Trái cây địa phương</SelectItem>
-                     <SelectItem value="Combo quà tặng">Combo quà tặng</SelectItem>
-                    <SelectItem value="Rau củ hữu cơ">Rau củ hữu cơ</SelectItem>
+                    <SelectItem value="Combo quà tặng">Combo quà tặng</SelectItem>
+                    <SelectItem value="Trái cây tươi">Trái cây tươi</SelectItem>
+                    <SelectItem value="Rau củ quả">Rau củ quả</SelectItem>
+                    <SelectItem value="Mỳ, miến, hat, gia vi">Mỳ, miến, hat, gia vi</SelectItem>
+                    <SelectItem value="Thịt, cá, trứng, hải sản">Thịt, cá, trứng, hải sản</SelectItem>
+                    <SelectItem value="Sữa, nước, thực phẩm chức năng">Sữa, nước, thực phẩm chức năng</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
