@@ -12,8 +12,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { FruitIcon } from '@/components/icons';
 import { Skeleton } from '@/components/ui/skeleton';
+import Image from 'next/image';
 
 const formSchema = z.object({
   email: z.string().email({ message: 'Vui lòng nhập một địa chỉ email hợp lệ.' }),
@@ -78,9 +78,9 @@ export default function AdminLoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-secondary/30 p-4">
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
-          <div className="flex justify-center items-center mb-4">
-            <FruitIcon className="h-8 w-8 text-primary" />
-            <CardTitle className="text-2xl ml-2">Admin</CardTitle>
+          <div className="flex flex-col items-center gap-2 mb-4">
+            <Image src="https://res.cloudinary.com/dxukxjf6w/image/upload/v1769160312/LOGO-SACH.COMPANY-FINAL-1_1_dazst9.png" alt="Sạch Mart Logo" width={140} height={40} />
+            <CardTitle className="text-2xl">Admin</CardTitle>
           </div>
           <CardDescription>Đăng nhập vào bảng điều khiển. <br/>Sử dụng tài khoản đã tạo trên Firebase.</CardDescription>
         </CardHeader>

@@ -24,7 +24,8 @@ export default function RootLayout({
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "Sạch Mart"
+    "name": "Sạch Mart",
+    "logo": "https://res.cloudinary.com/dxukxjf6w/image/upload/v1769160312/LOGO-SACH.COMPANY-FINAL-1_1_dazst9.png"
   };
 
   return (

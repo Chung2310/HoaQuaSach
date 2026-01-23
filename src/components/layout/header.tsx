@@ -2,8 +2,9 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Menu, Search, X, Leaf } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { useState, KeyboardEvent, useEffect } from 'react';
+import Image from 'next/image';
 
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -62,10 +63,7 @@ export function Header() {
             <div className="flex h-16 items-center justify-between gap-4">
                 <div className="flex items-center gap-2">
                     <Link className="flex items-center gap-2 text-text-main dark:text-white shrink-0" href="/">
-                        <div className="size-8 rounded-lg bg-primary flex items-center justify-center">
-                            <Leaf className="text-primary-foreground h-5 w-5" />
-                        </div>
-                        <span className="text-xl font-extrabold tracking-tight">Sạch Mart</span>
+                        <Image src="https://res.cloudinary.com/dxukxjf6w/image/upload/v1769160312/LOGO-SACH.COMPANY-FINAL-1_1_dazst9.png" alt="Sạch Mart Logo" width={140} height={40} />
                     </Link>
                 </div>
 

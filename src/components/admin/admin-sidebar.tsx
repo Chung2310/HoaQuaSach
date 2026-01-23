@@ -13,7 +13,6 @@ import {
   Users,
   ShoppingCart,
   Settings,
-  Leaf,
 } from 'lucide-react';
 import Image from 'next/image';
 import { placeholderImages } from '@/lib/placeholder-images';
@@ -47,10 +46,7 @@ export function AdminSidebar() {
     <aside className="w-64 flex-shrink-0 border-r bg-card flex-col hidden lg:flex">
       <div className="h-16 flex items-center px-6 border-b">
          <Link href="/" className="flex items-center gap-2 text-foreground">
-            <div className="size-8 rounded-lg bg-primary flex items-center justify-center">
-                <Leaf className="text-primary-foreground" />
-            </div>
-            <h1 className="text-lg font-bold tracking-tight">Sạch Mart</h1>
+            <Image src="https://res.cloudinary.com/dxukxjf6w/image/upload/v1769160312/LOGO-SACH.COMPANY-FINAL-1_1_dazst9.png" alt="Sạch Mart Logo" width={140} height={40} />
         </Link>
       </div>
       <div className="flex-1 overflow-y-auto p-4 flex flex-col justify-between">

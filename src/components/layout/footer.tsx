@@ -1,6 +1,6 @@
 
 import Link from 'next/link';
-import { Facebook, MapPin, Phone, Mail, Send, Leaf } from 'lucide-react';
+import { Facebook, MapPin, Phone, Mail, Send } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import {
@@ -8,7 +8,8 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from "@/components/ui/dropdown-menu";
+import Image from 'next/image';
 
 const ZaloIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg viewBox="0 0 24 24" {...props}>
@@ -27,10 +28,7 @@ export function Footer() {
           {/* Brand */}
           <div className="flex flex-col gap-4">
             <Link href="/" className="flex items-center gap-2 text-text-main dark:text-white">
-              <div className="size-8 rounded-lg bg-primary flex items-center justify-center">
-                <Leaf className="text-primary-foreground h-5 w-5" />
-              </div>
-              <h2 className="text-lg font-bold">Sạch Mart</h2>
+              <Image src="https://res.cloudinary.com/dxukxjf6w/image/upload/v1769160312/LOGO-SACH.COMPANY-FINAL-1_1_dazst9.png" alt="Sạch Mart Logo" width={140} height={40} />
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed">
               Hệ thống cửa hàng trái cây sạch hàng đầu, mang đến sức khỏe cho mọi nhà.
@@ -66,7 +64,7 @@ export function Footer() {
             <ul className="flex flex-col gap-3">
               <li className="flex items-start gap-3 text-sm text-muted-foreground">
                 <MapPin className="text-primary text-base shrink-0 mt-1" />
-                120 Trần Hưng Đạo - Tiền An - Tp Bắc Ninh
+                120 Trần Hưng Đạo, Tiền An, TP. Bắc Ninh
               </li>
                <li className="flex items-start gap-3 text-sm text-muted-foreground">
                 <MapPin className="text-primary text-base shrink-0 mt-1" />
