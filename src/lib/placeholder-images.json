@@ -75,8 +75,7 @@
     {
       "id": "sach_mart_cat_fresh_fruit",
       "description": "A variety of fresh fruits like apples, oranges, and grapes.",
-      "imageUrl": "https://images.unsplash.com/photo-1619566636858-52a806497341?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "fresh fruits"
+      "imageUrl": "https://res.cloudinary.com/dxukxjf6w/image/upload/v1769158289/pngtree-many-fruits-are-placed-next-to-each-other-in-different-piles-image_2972213_zndswv.jpg"
     },
     {
       "id": "sach_mart_cat_vegetables",
