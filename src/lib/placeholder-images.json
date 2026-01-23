@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "sach_mart_hero",
-      "description": "Fresh strawberries and oranges on a wooden table, top view",
-      "imageUrl": "https://images.unsplash.com/photo-1758570728164-15afeb60e233?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmcmVzaCUyMHN0cmF3YmVycmllcyUyMG9yYW5nZXN8ZW58MHx8fHwxNzY4MzU5OTYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "fresh strawberries oranges"
+      "description": "A field of fresh, ripe strawberries ready for harvest",
+      "imageUrl": "https://res.cloudinary.com/dxukxjf6w/image/upload/v1769160855/pexels-pixabay-68525_om0wym.jpg",
+      "imageHint": "strawberry field"
     },
     {
       "id": "sach_mart_cat_gift",
