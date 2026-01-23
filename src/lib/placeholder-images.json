@@ -7,18 +7,6 @@
       "imageHint": "fresh strawberries oranges"
     },
     {
-      "id": "sach_mart_cat_local",
-      "description": "Basket of local Vietnamese fruits like mango, dragon fruit",
-      "imageUrl": "https://images.unsplash.com/photo-1605552666378-2fd1186b074c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx2aWV0bmFtZXNlJTIwZnJ1aXRzfGVufDB8fHx8MTc2ODM1OTk2M3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "vietnamese fruits"
-    },
-    {
-      "id": "sach_mart_cat_imported",
-      "description": "Imported cherries and kiwis in a box",
-      "imageUrl": "https://images.unsplash.com/photo-1628579485315-51535aa162bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjaGVycmllcyUyMGtpd2lzfGVufDB8fHx8MTc2ODM1OTk2M3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cherries kiwis"
-    },
-    {
       "id": "sach_mart_cat_gift",
       "description": "Beautifully arranged fruit gift basket with ribbons",
       "imageUrl": "https://images.unsplash.com/photo-1613061527119-56ad37b8a581?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmcnVpdCUyMGJhc2tldHxlbnwwfHx8fDE3NjgzNTY2MzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
@@ -113,6 +101,12 @@
       "description": "Fallback avatar for admin user",
       "imageUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=1780&auto=format&fit=crop",
       "imageHint": "user avatar"
+    },
+    {
+      "id": "products_hero_banner",
+      "description": "Many fruits are placed next to each other in different piles",
+      "imageUrl": "https://res.cloudinary.com/dxukxjf6w/image/upload/v1769158289/pngtree-many-fruits-are-placed-next-to-each-other-in-different-piles-image_2972213_zndswv.jpg",
+      "imageHint": "many fruits"
     }
   ]
 }

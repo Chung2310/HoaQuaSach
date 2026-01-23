@@ -33,6 +33,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { useCart } from '@/lib/cart';
+import { placeholderImages } from '@/lib/placeholder-images';
 
 const allCategories = [
   'Combo quà tặng',
@@ -255,6 +256,8 @@ function ProductsPageContent() {
   const [selectedPriceRange, setSelectedPriceRange] = useState('all');
   const [selectedOrigins, setSelectedOrigins] = useState<string[]>([]);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
+  
+  const productsBannerImage = placeholderImages.find(p => p.id === 'products_hero_banner');
 
   useEffect(() => {
     const queryParam = searchParams.get('q');
@@ -349,12 +352,13 @@ function ProductsPageContent() {
         <div className="container mx-auto px-4 py-6 sm:px-6 lg:px-8">
           <div className="overflow-hidden rounded-2xl bg-[#0d1b12] relative min-h-[180px] sm:min-h-[220px] flex items-center">
             <div className="absolute inset-0 z-0">
-              <Image
-                alt="Fresh assorted fruits background pattern"
+               {productsBannerImage && <Image
+                alt={productsBannerImage.description}
                 className="w-full h-full object-cover opacity-60"
-                src="https://images.unsplash.com/photo-1599130422177-347591c21a44?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                src={productsBannerImage.imageUrl}
                 fill
-              />
+                data-ai-hint={productsBannerImage.imageHint}
+              />}
               <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent"></div>
             </div>
             <div className="relative z-10 px-8 sm:px-12 max-w-2xl">
