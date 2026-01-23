@@ -96,7 +96,7 @@ export default function Home() {
               {categoryImages.protein && <Image src={categoryImages.protein.imageUrl} alt={categoryImages.protein.description} width={400} height={500} className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.protein.imageHint}/>}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               <div className="absolute bottom-0 p-4 w-full">
-                <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors">Thịt, cá, trứng</h3>
+                <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors">Thịt, cá, trứng, hải sản</h3>
                 <p className="text-sm text-gray-300">Tươi sống mỗi ngày</p>
               </div>
             </Link>
