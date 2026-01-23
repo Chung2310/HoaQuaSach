@@ -46,7 +46,7 @@ export function AdminSidebar() {
     <aside className="w-64 flex-shrink-0 border-r bg-card flex-col hidden lg:flex">
       <div className="h-16 flex items-center px-6 border-b">
          <Link href="/" className="flex items-center gap-2 text-foreground">
-            <Image src="https://res.cloudinary.com/dxukxjf6w/image/upload/v1769160312/LOGO-SACH.COMPANY-FINAL-1_1_dazst9.png" alt="Sạch Mart Logo" width={140} height={40} />
+            <Image src="https://res.cloudinary.com/dxukxjf6w/image/upload/v1769160312/LOGO-SACH.COMPANY-FINAL-1_1_dazst9.png" alt="Sạch Mart Logo" width={140} height={35} />
         </Link>
       </div>
       <div className="flex-1 overflow-y-auto p-4 flex flex-col justify-between">
