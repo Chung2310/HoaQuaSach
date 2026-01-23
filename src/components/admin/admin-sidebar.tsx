@@ -22,7 +22,6 @@ const navItems = [
   { href: '/admin/products', label: 'Sản phẩm', icon: Package },
   { href: '/admin/news', label: 'Bài viết', icon: FileText },
   { href: '/admin/orders', label: 'Đơn hàng', icon: ShoppingCart },
-  { href: '/admin/contacts', label: 'Liên hệ', icon: Users },
 ];
 
 const settingsNav = [
@@ -45,7 +44,7 @@ export function AdminSidebar() {
   return (
     <aside className="w-64 flex-shrink-0 border-r bg-card flex-col hidden lg:flex">
       <div className="h-16 flex items-center px-6 border-b">
-         <Link href="/" className="flex items-center gap-2 text-foreground">
+         <Link href="/" className="flex items-center gap-2 text-text-main dark:text-white">
             <Image src="https://res.cloudinary.com/dxukxjf6w/image/upload/v1769160312/LOGO-SACH.COMPANY-FINAL-1_1_dazst9.png" alt="Sạch Mart Logo" width={140} height={35} />
         </Link>
       </div>
