@@ -79,7 +79,7 @@ export default function AdminLoginPage() {
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
           <div className="flex flex-col items-center gap-2 mb-4">
-            <Image src="https://res.cloudinary.com/dxukxjf6w/image/upload/v1769160312/LOGO-SACH.COMPANY-FINAL-1_1_dazst9.png" alt="Sạch Mart Logo" width={140} height={35} />
+            <Image src="https://res.cloudinary.com/dxukxjf6w/image/upload/v1769160312/LOGO-SACH.COMPANY-FINAL-1_1_dazst9.png" alt="Sạch Mart Logo" width={100} height={25} />
             <CardTitle className="text-2xl">Admin</CardTitle>
           </div>
           <CardDescription>Đăng nhập vào bảng điều khiển. <br/>Sử dụng tài khoản đã tạo trên Firebase.</CardDescription>
