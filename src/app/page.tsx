@@ -54,9 +54,6 @@ export default function Home() {
                   <Button asChild className="bg-primary text-text-main hover:bg-green-400 font-bold px-6 py-3 text-base">
                     <Link href="/products">Mua sắm ngay</Link>
                   </Button>
-                  <Button asChild variant="outline" className="bg-white/20 text-white backdrop-blur-sm hover:bg-white/30 font-bold px-6 py-3 text-base border-0">
-                    <Link href="#">Xem khuyến mãi</Link>
-                  </Button>
                 </div>
               </div>
             </div>
