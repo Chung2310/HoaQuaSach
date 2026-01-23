@@ -72,7 +72,7 @@ export function Footer() {
               </li>
                <li className="flex items-start gap-3 text-sm text-muted-foreground">
                 <MapPin className="text-primary text-base shrink-0 mt-1" />
-                110 Đ. Lê Quang Đạo, Đồng Nguyên, Từ Sơn, Bắc Ninh
+                110 Lê Quang Đạo, Đồng Nguyên, Từ Sơn, Bắc Ninh
               </li>
               <li className="flex items-center gap-3 text-sm text-muted-foreground">
                 <Phone className="text-primary text-base shrink-0" />
