@@ -16,6 +16,7 @@ import {
   Leaf,
 } from 'lucide-react';
 import Image from 'next/image';
+import { placeholderImages } from '@/lib/placeholder-images';
 
 const navItems = [
   { href: '/admin/dashboard', label: 'Tổng quan', icon: LayoutGrid },
@@ -34,6 +35,7 @@ export function AdminSidebar() {
   const router = useRouter();
   const auth = useAuth();
   const { user } = useUser();
+  const fallbackAvatar = placeholderImages.find(p => p.id === 'admin_fallback_avatar');
 
   const handleLogout = async () => {
     if (!auth) return;
@@ -98,7 +100,7 @@ export function AdminSidebar() {
          {user && (
           <div className="flex items-center gap-3 p-3 rounded-lg bg-secondary/50">
              <Image 
-                src={user.photoURL || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=1780&auto=format&fit=crop'}
+                src={user.photoURL || fallbackAvatar?.imageUrl || ''}
                 alt={user.displayName || 'Admin'}
                 width={40}
                 height={40}

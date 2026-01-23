@@ -21,6 +21,7 @@ import { useFirestore } from '@/firebase';
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { placeholderImages } from '@/lib/placeholder-images';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Tên phải có ít nhất 2 ký tự.' }),
@@ -49,6 +50,8 @@ export default function ContactPage() {
       message: '',
     },
   });
+  const contactHeroImage = placeholderImages.find(p => p.id === 'contact_hero');
+
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     if(!firestore) return;
@@ -79,12 +82,13 @@ export default function ContactPage() {
     <>
       <div className="w-full">
         <div className="relative h-[250px] w-full overflow-hidden md:h-[350px]">
-          <Image
-            src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-            alt="Fresh green fruits and vegetables background banner"
+          {contactHeroImage && <Image
+            src={contactHeroImage.imageUrl}
+            alt={contactHeroImage.description}
+            data-ai-hint={contactHeroImage.imageHint}
             fill
             className="object-cover"
-          />
+          />}
           <div className="absolute inset-0 bg-gradient-to-t from-background-dark/70 via-background-dark/20 to-transparent" />
 
           <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-12 lg:px-20 max-w-7xl mx-auto">
