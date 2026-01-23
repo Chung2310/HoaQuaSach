@@ -4,12 +4,12 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Menu, Search, X } from 'lucide-react';
 import { useState, KeyboardEvent, useEffect } from 'react';
-import Image from 'next/image';
 
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { Input } from '../ui/input';
 import { CartSheet } from '@/lib/cart';
+import { SachMartLogo } from '../icons';
 
 
 const navLinks = [
@@ -63,9 +63,7 @@ export function Header() {
             <div className="flex h-16 items-center justify-between gap-4">
                 <div className="flex items-center gap-2">
                     <Link className="flex items-center gap-2 text-text-main dark:text-white shrink-0" href="/">
-                        <div className="relative size-8">
-                           <Image src="/logo.png" alt="Sach Mart Logo" fill className="object-contain"/>
-                        </div>
+                        <SachMartLogo className="h-8 w-8 text-primary" />
                         <span className="text-xl font-extrabold tracking-tight">Sạch Mart</span>
                     </Link>
                 </div>

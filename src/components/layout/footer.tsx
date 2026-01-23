@@ -1,6 +1,5 @@
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { SachMartLogo } from '../icons';
 import { Facebook, MapPin, Phone, Mail, Send } from 'lucide-react';
 import { Button } from '../ui/button';
@@ -29,9 +28,7 @@ export function Footer() {
           {/* Brand */}
           <div className="flex flex-col gap-4">
             <Link href="/" className="flex items-center gap-2 text-text-main dark:text-white">
-               <div className="relative size-8">
-                  <Image src="/logo.png" alt="Sach Mart Logo" fill className="object-contain"/>
-              </div>
+              <SachMartLogo className="h-8 w-8 text-primary" />
               <h2 className="text-lg font-bold">Sạch Mart</h2>
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed">
