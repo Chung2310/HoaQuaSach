@@ -1,7 +1,6 @@
 
 import Link from 'next/link';
-import { SachMartLogo } from '../icons';
-import { Facebook, MapPin, Phone, Mail, Send } from 'lucide-react';
+import { Facebook, MapPin, Phone, Mail, Send, Leaf } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import {
@@ -28,7 +27,9 @@ export function Footer() {
           {/* Brand */}
           <div className="flex flex-col gap-4">
             <Link href="/" className="flex items-center gap-2 text-text-main dark:text-white">
-              <SachMartLogo className="h-8 w-8 text-primary" />
+              <div className="size-8 rounded-lg bg-primary flex items-center justify-center">
+                <Leaf className="text-primary-foreground h-5 w-5" />
+              </div>
               <h2 className="text-lg font-bold">Sạch Mart</h2>
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed">
