@@ -6,11 +6,12 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { ProductForm } from '@/components/admin/product-form';
 import { ProductsTable } from '@/components/admin/products-table';
-import { PlusCircle, ListFilter, ArrowUpDown, Search, ChevronLeft, ChevronRight } from 'lucide-react';
+import { PlusCircle, ListFilter, ArrowUpDown, Search, ChevronLeft, ChevronRight, Upload } from 'lucide-react';
 import type { Product } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { Input } from '@/components/ui/input';
+import Link from 'next/link';
 
 export default function ManageProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -59,20 +60,28 @@ export default function ManageProductsPage() {
           <h1 className="text-2xl font-bold">Quản lý Sản phẩm</h1>
           <p className="text-muted-foreground">Danh sách các loại hoa quả hiện có tại cửa hàng</p>
         </div>
-        <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-          <DialogTrigger asChild>
-            <Button onClick={() => setSelectedProduct(null)}>
-              <PlusCircle className="mr-2 h-4 w-4" />
-              Thêm Sản phẩm
-            </Button>
-          </DialogTrigger>
-          <DialogContent className="sm:max-w-[625px]">
-            <DialogHeader>
-              <DialogTitle>{selectedProduct ? 'Chỉnh sửa Sản phẩm' : 'Thêm Sản phẩm mới'}</DialogTitle>
-            </DialogHeader>
-            <ProductForm product={selectedProduct} onFinished={closeForm} />
-          </DialogContent>
-        </Dialog>
+        <div className="flex items-center gap-2">
+          <Button asChild variant="outline">
+            <Link href="/admin/products/import">
+              <Upload className="mr-2 h-4 w-4" />
+              Nhập hàng loạt
+            </Link>
+          </Button>
+          <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
+            <DialogTrigger asChild>
+              <Button onClick={() => setSelectedProduct(null)}>
+                <PlusCircle className="mr-2 h-4 w-4" />
+                Thêm Sản phẩm
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-[625px]">
+              <DialogHeader>
+                <DialogTitle>{selectedProduct ? 'Chỉnh sửa Sản phẩm' : 'Thêm Sản phẩm mới'}</DialogTitle>
+              </DialogHeader>
+              <ProductForm product={selectedProduct} onFinished={closeForm} />
+            </DialogContent>
+          </Dialog>
+        </div>
       </div>
 
        <div className="mb-4 flex items-center justify-between gap-4">

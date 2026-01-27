@@ -13,6 +13,7 @@ import {
   Users,
   ShoppingCart,
   Settings,
+  Upload,
 } from 'lucide-react';
 import Image from 'next/image';
 import { placeholderImages } from '@/lib/placeholder-images';
@@ -20,6 +21,7 @@ import { placeholderImages } from '@/lib/placeholder-images';
 const navItems = [
   { href: '/admin/dashboard', label: 'Tổng quan', icon: LayoutGrid },
   { href: '/admin/products', label: 'Sản phẩm', icon: Package },
+  { href: '/admin/products/import', label: 'Nhập sản phẩm', icon: Upload },
   { href: '/admin/news', label: 'Bài viết', icon: FileText },
   { href: '/admin/orders', label: 'Đơn hàng', icon: ShoppingCart },
 ];
@@ -45,7 +47,7 @@ export function AdminSidebar() {
     <aside className="w-64 flex-shrink-0 border-r bg-card flex-col hidden lg:flex">
       <div className="h-16 flex items-center px-6 border-b">
          <Link href="/" className="flex items-center gap-2 text-text-main dark:text-white">
-            <Image src="https://res.cloudinary.com/dxukxjf6w/image/upload/v1769160312/LOGO-SACH.COMPANY-FINAL-1_1_dazst9.png" alt="Sạch Mart Logo" width={100} height={25} />
+            <Image src="https://res.cloudinary.com/dxukxjf6w/image/upload/v1769160312/LOGO-SACH.COMPANY-FINAL-1_1_dazst9.png" alt="Sạch Mart Logo" width={80} height={20} />
         </Link>
       </div>
       <div className="flex-1 overflow-y-auto p-4 flex flex-col justify-between">
