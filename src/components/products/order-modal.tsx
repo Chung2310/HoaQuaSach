@@ -44,7 +44,7 @@ interface OrderModalProps {
 }
 
 // QUAN TRỌNG: URL của Google Apps Script được triển khai.
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyVsBP_6yn1KFQv0CAvDt2jlpurEyLOoK8AqgFvplHpklvm38wscsD7pp6NsA6P0t8/exec';
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxRSV-3IXEZ-fqKNWRQwUZO6ma1ntCoMxZsn5b7imUTgk-Iqo28pekk4rudfkFaGJTY/exec';
 
 export function OrderModal({ product, quantity, isOpen, onOpenChange }: OrderModalProps) {
   const { toast } = useToast();
