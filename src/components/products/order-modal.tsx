@@ -73,7 +73,7 @@ export function OrderModal({ product, quantity, isOpen, onOpenChange }: OrderMod
     formData.append('timestamp', new Date().toISOString());
     formData.append('productSummary', productSummary);
     formData.append('name', values.name);
-    formData.append('phone', values.phone);
+    formData.append('phone', `'${values.phone}`);
     formData.append('address', values.address);
     formData.append('notes', values.notes || '');
 
