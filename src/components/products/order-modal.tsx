@@ -43,9 +43,6 @@ interface OrderModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
-// QUAN TRỌNG: URL của Google Apps Script được triển khai.
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxRSV-3IXEZ-fqKNWRQwUZO6ma1ntCoMxZsn5b7imUTgk-Iqo28pekk4rudfkFaGJTY/exec';
-
 export function OrderModal({ product, quantity, isOpen, onOpenChange }: OrderModalProps) {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -68,16 +65,6 @@ export function OrderModal({ product, quantity, isOpen, onOpenChange }: OrderMod
     const totalPrice = product.price * quantity;
     const productSummary = `${product.name} (x${quantity})`;
 
-    // --- Dữ liệu gửi đến Google Sheet ---
-    const formData = new FormData();
-    formData.append('timestamp', new Date().toISOString());
-    formData.append('productSummary', productSummary);
-    formData.append('name', values.name);
-    formData.append('phone', values.phone);
-    formData.append('address', values.address);
-    formData.append('notes', values.notes || '');
-
-    // --- Dữ liệu lưu vào Firestore ---
     const orderData = {
         customerName: values.name,
         phone: values.phone,
@@ -85,19 +72,11 @@ export function OrderModal({ product, quantity, isOpen, onOpenChange }: OrderMod
         notes: values.notes || '',
         productSummary,
         totalPrice,
-        status: 'Pending', // Trạng thái ban đầu
+        status: 'Pending' as const,
         createdAt: serverTimestamp(),
     };
 
     try {
-        // Gửi đến Google Script (không chờ phản hồi để tránh lỗi CORS)
-        fetch(GOOGLE_SCRIPT_URL, {
-            method: 'POST',
-            body: formData,
-            mode: 'no-cors',
-        });
-        
-        // Lưu vào Firestore
         await addDoc(collection(firestore, 'orders'), orderData);
         
         toast({

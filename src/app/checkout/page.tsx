@@ -30,8 +30,6 @@ const formSchema = z.object({
   notes: z.string().optional(),
 });
 
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxRSV-3IXEZ-fqKNWRQwUZO6ma1ntCoMxZsn5b7imUTgk-Iqo28pekk4rudfkFaGJTY/exec';
-
 export default function CheckoutPage() {
   const { cartItems, totalPrice, totalItems, clearCart } = useCart();
   const { toast } = useToast();
@@ -66,21 +64,7 @@ export default function CheckoutPage() {
       createdAt: serverTimestamp(),
     };
     
-    const formData = new FormData();
-    formData.append('timestamp', new Date().toISOString());
-    formData.append('productSummary', productSummary);
-    formData.append('name', values.name);
-    formData.append('phone', values.phone);
-    formData.append('address', values.address);
-    formData.append('notes', values.notes || '');
-
     try {
-      fetch(GOOGLE_SCRIPT_URL, {
-          method: 'POST',
-          body: formData,
-          mode: 'no-cors',
-      });
-      
       await addDoc(collection(firestore, 'orders'), orderData);
       
       toast({
