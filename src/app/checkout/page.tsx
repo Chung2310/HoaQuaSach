@@ -53,6 +53,17 @@ export default function CheckoutPage() {
 
     const productSummary = cartItems.map(item => `${item.product.name} (x${item.quantity})`).join(', ');
 
+    // --- Google Sheets Data ---
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbxRSV-3IXEZ-fqKNWRQwUZO6ma1ntCoMxZsn5b7imUTgk-Iqo28pekk4rudfkFaGJTY/exec';
+    const formData = new FormData();
+    formData.append('timestamp', new Date().toISOString());
+    formData.append('name', values.name);
+    formData.append('phone', values.phone);
+    formData.append('address', values.address);
+    formData.append('notes', values.notes || '');
+    formData.append('productSummary', productSummary);
+
+    // --- Firestore Data ---
     const orderData = {
       customerName: values.name,
       phone: values.phone,
@@ -65,7 +76,11 @@ export default function CheckoutPage() {
     };
     
     try {
-      await addDoc(collection(firestore, 'orders'), orderData);
+      // Perform both operations
+      const firestorePromise = addDoc(collection(firestore, 'orders'), orderData);
+      const sheetsPromise = fetch(scriptURL, { method: 'POST', body: formData });
+      
+      await Promise.all([firestorePromise, sheetsPromise]);
       
       toast({
         title: 'Đặt hàng thành công!',
