@@ -259,6 +259,10 @@ function ProductsPageContent() {
   
   const productsBannerImage = placeholderImages.find(p => p.id === 'products_hero_banner');
 
+  // New pagination state
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage] = useState(12);
+
   useEffect(() => {
     const queryParam = searchParams.get('q');
     if (queryParam) {
@@ -346,6 +350,34 @@ function ProductsPageContent() {
       ...(selectedPriceRange !== 'all' ? [priceRanges[selectedPriceRange as keyof typeof priceRanges]] : [])
   ];
 
+  // --- PAGINATION LOGIC ---
+  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+  const indexOfLastItem = currentPage * itemsPerPage;
+  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+  const currentProducts = filteredProducts.slice(indexOfFirstItem, indexOfLastItem);
+
+  const handlePageChange = (page: number) => {
+      if (page >= 1 && page <= totalPages) {
+          setCurrentPage(page);
+      }
+  }
+
+  const getPageNumbers = (): (number | string)[] => {
+      if (totalPages <= 1) return [];
+      if (totalPages <= 7) {
+          return Array.from({ length: totalPages }, (_, i) => i + 1);
+      }
+      if (currentPage <= 4) {
+          return [1, 2, 3, 4, 5, '...', totalPages];
+      }
+      if (currentPage > totalPages - 4) {
+          return [1, '...', totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
+      }
+      return [1, '...', currentPage - 1, currentPage, currentPage + 1, '...', totalPages];
+  };
+  // --- END PAGINATION LOGIC ---
+
+
   return (
     <>
       <div className="relative w-full bg-background dark:bg-background-dark">
@@ -388,8 +420,8 @@ function ProductsPageContent() {
           <div className="flex-1">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pt-2">
               <p className="text-text-main dark:text-white font-medium">
-                Hiển thị <span className="font-bold">{filteredProducts.length}</span>{' '}
-                trên <span className="font-bold">{products.length}</span> sản phẩm
+                Hiển thị <span className="font-bold">{filteredProducts.length > 0 ? indexOfFirstItem + 1 : 0}-{Math.min(indexOfLastItem, filteredProducts.length)}</span>{' '}
+                trên <span className="font-bold">{filteredProducts.length}</span> sản phẩm
               </p>
               <div className="flex items-center gap-3">
                 <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
@@ -441,16 +473,43 @@ function ProductsPageContent() {
             </div>}
             {loading ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {Array.from({ length: 8 }).map((_, i) => (
+                {Array.from({ length: 12 }).map((_, i) => (
                   <ProductSkeletonCard key={i} />
                 ))}
               </div>
             ) : filteredProducts.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {filteredProducts.map((product) => (
-                  <ProductCard key={product.id} product={product} />
-                ))}
-              </div>
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                  {currentProducts.map((product) => (
+                    <ProductCard key={product.id} product={product} />
+                  ))}
+                </div>
+                {totalPages > 1 && (
+                  <div className="flex items-center justify-center mt-12">
+                      <div className="flex items-center gap-2">
+                          <Button variant="outline" size="sm" onClick={() => handlePageChange(currentPage - 1)} disabled={currentPage === 1}><ChevronLeft className="h-4 w-4" />Trước</Button>
+                          <div className="flex items-center gap-1">
+                              {getPageNumbers().map((page, index) => 
+                                  typeof page === 'number' ? (
+                                      <Button
+                                          key={index}
+                                          variant={currentPage === page ? "default" : "outline"}
+                                          size="icon"
+                                          className="h-8 w-8"
+                                          onClick={() => handlePageChange(page)}
+                                      >
+                                          {page}
+                                      </Button>
+                                  ) : (
+                                    <span key={index} className="h-8 w-8 flex items-center justify-center">...</span>
+                                  )
+                              )}
+                          </div>
+                          <Button variant="outline" size="sm" onClick={() => handlePageChange(currentPage + 1)} disabled={currentPage === totalPages}>Sau<ChevronRight className="h-4 w-4" /></Button>
+                      </div>
+                  </div>
+                )}
+              </>
             ) : (
               <div className="text-center py-16">
                 <p className="text-xl text-muted-foreground">
@@ -458,29 +517,6 @@ function ProductsPageContent() {
                 </p>
               </div>
             )}
-            <div className="mt-12 flex items-center justify-center gap-2">
-              <Button variant="outline" size="icon" className="h-10 w-10">
-                <ChevronLeft className="h-5 w-5" />
-              </Button>
-              <Button className="h-10 w-10" variant="default">
-                1
-              </Button>
-              <Button className="h-10 w-10" variant="outline">
-                2
-              </Button>
-              <Button className="h-10 w-10" variant="outline">
-                3
-              </Button>
-              <span className="flex h-10 w-10 items-center justify-center text-text-sub">
-                ...
-              </span>
-              <Button className="h-10 w-10" variant="outline">
-                8
-              </Button>
-              <Button variant="outline" size="icon" className="h-10 w-10">
-                <ChevronRight className="h-5 w-5" />
-              </Button>
-            </div>
           </div>
         </div>
       </main>
