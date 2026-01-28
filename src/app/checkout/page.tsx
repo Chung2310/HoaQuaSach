@@ -26,7 +26,7 @@ import { ShoppingCart } from 'lucide-react';
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Tên phải có ít nhất 2 ký tự.' }),
   phone: z.string().regex(/^(0?)(3[2-9]|5[6|8|9]|7[0|6-9]|8[0-6|8|9]|9[0-4|6-9])[0-9]{7}$/, { message: 'Số điện thoại không hợp lệ.' }),
-  address: z.string().min(10, { message: 'Địa chỉ phải có ít nhất 10 ký tự.' }),
+  address: z.string().optional(),
   notes: z.string().optional(),
 });
 
@@ -59,7 +59,7 @@ export default function CheckoutPage() {
     formData.append('timestamp', new Date().toISOString());
     formData.append('name', values.name);
     formData.append('phone', `'${values.phone}`);
-    formData.append('address', values.address);
+    formData.append('address', values.address || '');
     formData.append('notes', values.notes || '');
     formData.append('productSummary', productSummary);
 
@@ -67,7 +67,7 @@ export default function CheckoutPage() {
     const orderData = {
       customerName: values.name,
       phone: values.phone,
-      address: values.address,
+      address: values.address || '',
       notes: values.notes || '',
       productSummary,
       totalPrice,
@@ -121,7 +121,7 @@ export default function CheckoutPage() {
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                        <FormField control={form.control} name="name" render={({ field }) => ( <FormItem> <FormLabel>Họ và tên</FormLabel> <FormControl><Input placeholder="Nguyễn Văn A" {...field} /></FormControl> <FormMessage /> </FormItem> )}/>
                        <FormField control={form.control} name="phone" render={({ field }) => ( <FormItem> <FormLabel>Số điện thoại</FormLabel> <FormControl><Input placeholder="09xxxxxxxx" {...field} /></FormControl> <FormMessage /> </FormItem> )}/>
-                       <FormField control={form.control} name="address" render={({ field }) => ( <FormItem> <FormLabel>Địa chỉ nhận hàng</FormLabel> <FormControl><Input placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/TP" {...field} /></FormControl> <FormMessage /> </FormItem> )}/>
+                       <FormField control={form.control} name="address" render={({ field }) => ( <FormItem> <FormLabel>Địa chỉ nhận hàng (tùy chọn)</FormLabel> <FormControl><Input placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/TP" {...field} /></FormControl> <FormMessage /> </FormItem> )}/>
                        <FormField control={form.control} name="notes" render={({ field }) => ( <FormItem> <FormLabel>Ghi chú (tùy chọn)</FormLabel> <FormControl><Textarea placeholder="Ví dụ: Giao hàng trong giờ hành chính..." {...field} /></FormControl> <FormMessage /> </FormItem> )}/>
                        <Button type="submit" disabled={isSubmitting} className="w-full mt-6" size="lg">
                            {isSubmitting ? 'Đang xử lý...' : 'Xác nhận và Đặt hàng'}

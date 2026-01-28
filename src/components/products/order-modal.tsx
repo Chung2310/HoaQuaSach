@@ -32,7 +32,7 @@ import { useFirestore } from '@/firebase';
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Tên phải có ít nhất 2 ký tự.' }),
   phone: z.string().regex(/^(0?)(3[2-9]|5[6|8|9]|7[0|6-9]|8[0-6|8|9]|9[0-4|6-9])[0-9]{7}$/, { message: 'Số điện thoại không hợp lệ.' }),
-  address: z.string().min(10, { message: 'Địa chỉ phải có ít nhất 10 ký tự.' }),
+  address: z.string().optional(),
   notes: z.string().optional(),
 });
 
@@ -71,7 +71,7 @@ export function OrderModal({ product, quantity, isOpen, onOpenChange }: OrderMod
     formData.append('timestamp', new Date().toISOString());
     formData.append('name', values.name);
     formData.append('phone', `'${values.phone}`);
-    formData.append('address', values.address);
+    formData.append('address', values.address || '');
     formData.append('notes', values.notes || '');
     formData.append('productSummary', productSummary);
 
@@ -80,7 +80,7 @@ export function OrderModal({ product, quantity, isOpen, onOpenChange }: OrderMod
     const orderData = {
         customerName: values.name,
         phone: values.phone,
-        address: values.address,
+        address: values.address || '',
         notes: values.notes || '',
         productSummary,
         totalPrice,
@@ -128,7 +128,7 @@ export function OrderModal({ product, quantity, isOpen, onOpenChange }: OrderMod
         <div className="flex items-center gap-4 py-4 border-y">
             <Image src={product.imageUrl} alt={product.name} width={64} height={64} className="rounded-lg object-cover" />
             <div>
-                <h4 className="font-bold">{product.name} (x{quantity})</h4>
+                <h4 className="font-bold">{product.name} (x${quantity})</h4>
                 <p className="text-primary font-medium">{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(product.price * quantity)}</p>
             </div>
         </div>
@@ -162,7 +162,7 @@ export function OrderModal({ product, quantity, isOpen, onOpenChange }: OrderMod
               name="address"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Địa chỉ nhận hàng</FormLabel>
+                  <FormLabel>Địa chỉ nhận hàng (tùy chọn)</FormLabel>
                   <FormControl><Input placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/TP" {...field} /></FormControl>
                   <FormMessage />
                 </FormItem>
