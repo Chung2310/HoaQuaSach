@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect, useMemo } from 'react';
-import { collection, onSnapshot, query, orderBy, doc } from 'firebase/firestore';
+import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
 import { useFirestore, useMemoFirebase } from '@/firebase';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -20,6 +20,10 @@ export default function ManageProductsPage() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const firestore = useFirestore();
   const router = useRouter();
+
+  const [searchQuery, setSearchQuery] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage] = useState(10);
 
   const { toast } = useToast();
 
@@ -47,11 +51,46 @@ export default function ManageProductsPage() {
     router.push(`/admin/products/${product.id}/delete`);
   };
 
-
   const closeForm = () => {
     setIsFormOpen(false);
     setSelectedProduct(null);
   }
+
+  // Filter products based on search query
+  const filteredProducts = useMemo(() => {
+    return products.filter(product => 
+      product.name.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+  }, [products, searchQuery]);
+
+
+  // --- PAGINATION LOGIC ---
+  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+  const indexOfLastItem = currentPage * itemsPerPage;
+  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+  const currentProducts = filteredProducts.slice(indexOfFirstItem, indexOfLastItem);
+
+  const handlePageChange = (page: number) => {
+      if (page >= 1 && page <= totalPages) {
+          setCurrentPage(page);
+      }
+  }
+
+  const getPageNumbers = (): (number | string)[] => {
+      if (totalPages <= 1) return [];
+      if (totalPages <= 7) {
+          return Array.from({ length: totalPages }, (_, i) => i + 1);
+      }
+      if (currentPage <= 4) {
+          return [1, 2, 3, 4, 5, '...', totalPages];
+      }
+      if (currentPage > totalPages - 4) {
+          return [1, '...', totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
+      }
+      return [1, '...', currentPage - 1, currentPage, currentPage + 1, '...', totalPages];
+  };
+  // --- END PAGINATION LOGIC ---
+
 
   return (
     <div>
@@ -91,29 +130,53 @@ export default function ManageProductsPage() {
         </div>
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-          <Input placeholder="Tìm tên hoa quả..." className="pl-10 w-64 bg-card" />
+          <Input 
+            placeholder="Tìm tên hoa quả..." 
+            className="pl-10 w-64 bg-card"
+            value={searchQuery}
+            onChange={e => {
+              setSearchQuery(e.target.value);
+              setCurrentPage(1); // Reset to first page when searching
+            }}
+          />
         </div>
       </div>
 
       <ProductsTable
-        products={products}
+        products={currentProducts}
         onEdit={handleEdit}
         onDelete={handleDelete}
         loading={loading}
       />
 
-      <div className="flex items-center justify-between mt-6 text-sm text-muted-foreground">
-        <div>Hiển thị 1-10 trong {products.length} sản phẩm</div>
-        <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm"><ChevronLeft className="h-4 w-4" />Trước</Button>
-            <div className="flex items-center gap-1">
-                <Button variant="outline" size="icon" className="h-8 w-8 bg-primary/10 text-primary">1</Button>
-                <Button variant="outline" size="icon" className="h-8 w-8">2</Button>
-                <Button variant="outline" size="icon" className="h-8 w-8">3</Button>
-            </div>
-            <Button variant="outline" size="sm">Sau<ChevronRight className="h-4 w-4" /></Button>
+      {filteredProducts.length > 0 && (
+        <div className="flex items-center justify-between mt-6 text-sm text-muted-foreground">
+            <div>Hiển thị {indexOfFirstItem + 1}-{Math.min(indexOfLastItem, filteredProducts.length)} trong {filteredProducts.length} sản phẩm</div>
+            {totalPages > 1 && (
+                <div className="flex items-center gap-2">
+                    <Button variant="outline" size="sm" onClick={() => handlePageChange(currentPage - 1)} disabled={currentPage === 1}><ChevronLeft className="h-4 w-4" />Trước</Button>
+                    <div className="flex items-center gap-1">
+                        {getPageNumbers().map((page, index) => 
+                            typeof page === 'number' ? (
+                                <Button
+                                    key={index}
+                                    variant={currentPage === page ? "default" : "outline"}
+                                    size="icon"
+                                    className="h-8 w-8"
+                                    onClick={() => handlePageChange(page)}
+                                >
+                                    {page}
+                                </Button>
+                            ) : (
+                               <span key={index} className="h-8 w-8 flex items-center justify-center">...</span>
+                            )
+                        )}
+                    </div>
+                    <Button variant="outline" size="sm" onClick={() => handlePageChange(currentPage + 1)} disabled={currentPage === totalPages}>Sau<ChevronRight className="h-4 w-4" /></Button>
+                </div>
+            )}
         </div>
-    </div>
+      )}
     </div>
   );
 }
