@@ -29,7 +29,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="vi" className="light">
+    <html lang="vi" className="light" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
