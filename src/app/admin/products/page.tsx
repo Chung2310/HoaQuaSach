@@ -6,12 +6,18 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { ProductForm } from '@/components/admin/product-form';
 import { ProductsTable } from '@/components/admin/products-table';
-import { PlusCircle, ListFilter, ArrowUpDown, Search, ChevronLeft, ChevronRight, Upload } from 'lucide-react';
+import { PlusCircle, ListFilter, ArrowUpDown, Search, ChevronLeft, ChevronRight, Upload, X } from 'lucide-react';
 import type { Product } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetFooter } from '@/components/ui/sheet';
+import { Checkbox } from '@/components/ui/checkbox';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
+import { Badge } from '@/components/ui/badge';
+
 
 export default function ManageProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -24,6 +30,13 @@ export default function ManageProductsPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage] = useState(10);
+  
+  // Filter states
+  const [isFilterSheetOpen, setIsFilterSheetOpen] = useState(false);
+  const [allCategories, setAllCategories] = useState<string[]>([]);
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+  const [stockStatus, setStockStatus] = useState('all'); // 'all', 'in-stock', 'out-of-stock'
+
 
   const { toast } = useToast();
 
@@ -37,6 +50,10 @@ export default function ManageProductsPage() {
     const unsubscribe = onSnapshot(productsQuery, (snapshot) => {
       const prods = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data(), createdAt: doc.data().createdAt?.toDate() } as Product));
       setProducts(prods);
+      
+      const uniqueCategories = [...new Set(prods.map(p => p.category).filter(Boolean))];
+      setAllCategories(uniqueCategories);
+
       setLoading(false);
     });
     return () => unsubscribe();
@@ -58,10 +75,48 @@ export default function ManageProductsPage() {
 
   // Filter products based on search query
   const filteredProducts = useMemo(() => {
-    return products.filter(product => 
+    let tempProducts = products.filter(product => 
       product.name.toLowerCase().includes(searchQuery.toLowerCase())
     );
-  }, [products, searchQuery]);
+
+    // Category filter
+    if (selectedCategories.length > 0) {
+        tempProducts = tempProducts.filter(p => p.category && selectedCategories.includes(p.category));
+    }
+
+    // Stock status filter
+    if (stockStatus !== 'all') {
+        tempProducts = tempProducts.filter(p => {
+            if (stockStatus === 'in-stock') return (p.stock ?? 0) > 0;
+            if (stockStatus === 'out-of-stock') return (p.stock ?? 0) <= 0;
+            return true;
+        });
+    }
+
+    return tempProducts;
+  }, [products, searchQuery, selectedCategories, stockStatus]);
+
+  const activeFilterCount = selectedCategories.length + (stockStatus !== 'all' ? 1 : 0);
+
+  const clearFilters = () => {
+    setSelectedCategories([]);
+    setStockStatus('all');
+    setCurrentPage(1);
+  }
+
+  const handleCategoryChange = (category: string) => {
+    setSelectedCategories(prev => 
+      prev.includes(category) 
+        ? prev.filter(c => c !== category) 
+        : [...prev, category]
+    );
+    setCurrentPage(1);
+  };
+
+  const handleStockChange = (status: string) => {
+    setStockStatus(status);
+    setCurrentPage(1);
+  }
 
 
   // --- PAGINATION LOGIC ---
@@ -125,7 +180,60 @@ export default function ManageProductsPage() {
 
        <div className="mb-4 flex items-center justify-between gap-4">
         <div className="flex items-center gap-2">
-          <Button variant="outline"><ListFilter className="mr-2 h-4 w-4" />Lọc</Button>
+            <Sheet open={isFilterSheetOpen} onOpenChange={setIsFilterSheetOpen}>
+                <SheetTrigger asChild>
+                    <Button variant="outline">
+                        <ListFilter className="mr-2 h-4 w-4" />
+                        Lọc {activeFilterCount > 0 && `(${activeFilterCount})`}
+                    </Button>
+                </SheetTrigger>
+                <SheetContent>
+                    <SheetHeader>
+                        <SheetTitle>Bộ lọc sản phẩm</SheetTitle>
+                    </SheetHeader>
+                    <div className="py-4 grid gap-6">
+                        <div>
+                            <h4 className="font-medium text-sm mb-3">Tình trạng kho</h4>
+                            <RadioGroup value={stockStatus} onValueChange={handleStockChange} className="space-y-2">
+                                <div className="flex items-center space-x-2">
+                                    <RadioGroupItem value="all" id="r-all" />
+                                    <Label htmlFor="r-all">Tất cả</Label>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                    <RadioGroupItem value="in-stock" id="r-in-stock" />
+                                    <Label htmlFor="r-in-stock">Còn hàng</Label>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                    <RadioGroupItem value="out-of-stock" id="r-out-of-stock" />
+                                    <Label htmlFor="r-out-of-stock">Hết hàng</Label>
+                                </div>
+                            </RadioGroup>
+                        </div>
+                        
+                        <div>
+                            <h4 className="font-medium text-sm mb-3">Danh mục</h4>
+                             <div className="space-y-2">
+                                {allCategories.map(category => (
+                                    <div key={category} className="flex items-center space-x-2">
+                                        <Checkbox 
+                                            id={`cat-${category}`} 
+                                            checked={selectedCategories.includes(category)}
+                                            onCheckedChange={() => handleCategoryChange(category)}
+                                        />
+                                        <Label htmlFor={`cat-${category}`} className="font-normal">
+                                            {category}
+                                        </Label>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                    <SheetFooter>
+                        <Button variant="outline" onClick={clearFilters}>Xóa bộ lọc</Button>
+                        <Button onClick={() => setIsFilterSheetOpen(false)}>Xem kết quả</Button>
+                    </SheetFooter>
+                </SheetContent>
+            </Sheet>
           <Button variant="outline"><ArrowUpDown className="mr-2 h-4 w-4" />Sắp xếp</Button>
         </div>
         <div className="relative">
@@ -141,6 +249,29 @@ export default function ManageProductsPage() {
           />
         </div>
       </div>
+      
+        {activeFilterCount > 0 && (
+            <div className="mb-4 flex items-center gap-2 text-sm">
+                <span className="font-medium">Đang lọc bởi:</span>
+                <div className="flex flex-wrap gap-1">
+                    {selectedCategories.map(cat => (
+                        <Badge key={cat} variant="secondary" className="font-normal rounded-md">
+                            {cat}
+                            <button onClick={() => handleCategoryChange(cat)} className="ml-1.5 opacity-50 hover:opacity-100"><X className="h-3 w-3"/></button>
+                        </Badge>
+                    ))}
+                    {stockStatus !== 'all' && (
+                        <Badge variant="secondary" className="font-normal rounded-md">
+                            {stockStatus === 'in-stock' ? 'Còn hàng' : 'Hết hàng'}
+                            <button onClick={() => handleStockChange('all')} className="ml-1.5 opacity-50 hover:opacity-100"><X className="h-3 w-3"/></button>
+                        </Badge>
+                    )}
+                </div>
+                <Button variant="link" size="sm" onClick={clearFilters} className="text-destructive hover:text-destructive h-auto p-0">
+                    Xóa tất cả
+                </Button>
+            </div>
+        )}
 
       <ProductsTable
         products={currentProducts}
