@@ -29,7 +29,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="vi" className="light" suppressHydrationWarning>
+    <html lang="vi" className="light">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -44,6 +44,7 @@ export default function RootLayout({
         className={cn(
           'min-h-screen bg-background text-text-main font-body antialiased overflow-x-hidden'
         )}
+        suppressHydrationWarning
       >
         <FirebaseClientProvider>
           <CartProviderWrapper>
