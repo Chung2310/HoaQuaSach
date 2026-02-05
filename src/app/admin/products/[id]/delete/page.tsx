@@ -52,10 +52,11 @@ export default function DeleteProductPage() {
       // Delete document from Firestore
       await deleteDoc(doc(firestore, 'products', product.id));
 
-      // Delete image from Storage
-      if (product.imageUrl) {
+      // Delete image from Storage only if it's a Firebase Storage URL
+      if (product.imageUrl && product.imageUrl.includes('firebasestorage.googleapis.com')) {
         const imageRef = ref(storage, product.imageUrl);
         await deleteObject(imageRef).catch((err) => {
+          // It's okay if the object doesn't exist, but log other errors.
           if (err.code !== 'storage/object-not-found') {
             console.warn('Could not delete image from storage:', err);
           }

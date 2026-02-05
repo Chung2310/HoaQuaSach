@@ -57,15 +57,19 @@ export default function ManageNewsPage() {
   };
 
   const handleDelete = async () => {
-    if (!articleToDelete) return;
+    if (!articleToDelete || !firestore) return;
 
     try {
       await deleteDoc(doc(firestore, 'news', articleToDelete.id));
 
-      if (articleToDelete.imageUrl) {
+      // Delete image from Storage only if it's a Firebase Storage URL
+      if (articleToDelete.imageUrl && articleToDelete.imageUrl.includes('firebasestorage.googleapis.com')) {
         const imageRef = ref(storage, articleToDelete.imageUrl);
         await deleteObject(imageRef).catch(err => {
-            if(err.code !== 'storage/object-not-found') throw err;
+            // It's okay if the object doesn't exist, but log other errors.
+            if(err.code !== 'storage/object-not-found') {
+                console.warn('Could not delete image from storage:', err);
+            }
         });
       }
 
