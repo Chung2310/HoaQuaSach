@@ -230,12 +230,17 @@ function ProductsPageContent() {
 
   useEffect(() => {
     const queryParam = searchParams.get('q');
-    if (queryParam) {
-      setSearchQuery(queryParam);
-    }
+    setSearchQuery(queryParam || '');
+
     const categoryParam = searchParams.get('category');
     if (categoryParam) {
       setSelectedCategories([categoryParam]);
+    } else {
+      // Clear categories ONLY if the user is not actively filtering via the sidebar.
+      // This check prevents clearing filters when a text search is performed.
+      if (!searchParams.has('q')) {
+        setSelectedCategories([]);
+      }
     }
   }, [searchParams]);
 
@@ -260,26 +265,35 @@ function ProductsPageContent() {
   }, [productsQuery]);
 
   const filteredProducts = useMemo(() => {
-    let tempProducts = products.filter((product) =>
-      product.name.toLowerCase().includes(searchQuery.toLowerCase())
-    );
+    let tempProducts = [...products];
 
-    if (selectedCategories.length > 0) {
-      tempProducts = tempProducts.filter(p => p.category && selectedCategories.includes(p.category));
-    }
-    
-    if (selectedPriceRange !== 'all') {
-      tempProducts = tempProducts.filter(p => {
+    // Filter step
+    tempProducts = tempProducts.filter(product => {
+      // Search query filter
+      const searchMatch = !searchQuery || (
+        product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (product.description && product.description.toLowerCase().includes(searchQuery.toLowerCase())) ||
+        (product.category && product.category.toLowerCase().includes(searchQuery.toLowerCase()))
+      );
+
+      // Category filter
+      const categoryMatch = selectedCategories.length === 0 || (product.category && selectedCategories.includes(product.category));
+
+      // Price range filter
+      const priceMatch = selectedPriceRange === 'all' || (() => {
         switch (selectedPriceRange) {
-          case '<100k': return p.price < 100000;
-          case '100k-300k': return p.price >= 100000 && p.price <= 300000;
-          case '300k-500k': return p.price > 300000 && p.price <= 500000;
-          case '>500k': return p.price > 500000;
+          case '<100k': return product.price < 100000;
+          case '100k-300k': return product.price >= 100000 && product.price <= 300000;
+          case '300k-500k': return product.price > 300000 && product.price <= 500000;
+          case '>500k': return product.price > 500000;
           default: return true;
         }
-      });
-    }
-    
+      })();
+
+      return searchMatch && categoryMatch && priceMatch;
+    });
+
+    // Sort step (mutates the filtered array)
     switch (sortOrder) {
         case 'price-asc':
             tempProducts.sort((a,b) => a.price - b.price);
@@ -291,13 +305,12 @@ function ProductsPageContent() {
             tempProducts.sort((a,b) => (b.createdAt as any) - (a.createdAt as any));
             break;
         default: // 'popular'
-            // Add popularity logic if available, otherwise default sort
             break;
     }
 
-
     return tempProducts;
   }, [searchQuery, products, selectedCategories, selectedPriceRange, sortOrder]);
+
 
   const clearFilters = () => {
     setSelectedCategories([]);
@@ -314,6 +327,10 @@ function ProductsPageContent() {
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentProducts = filteredProducts.slice(indexOfFirstItem, indexOfLastItem);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, selectedCategories, selectedPriceRange]);
 
   const handlePageChange = (page: number) => {
       if (page >= 1 && page <= totalPages) {

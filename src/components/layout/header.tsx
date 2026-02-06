@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Menu, Search, X } from 'lucide-react';
 import { useState, KeyboardEvent, useEffect } from 'react';
 import Image from 'next/image';
@@ -24,21 +24,34 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [searchQuery, setSearchQuery] = useState('');
+
+  // Sync header search input with URL query param 'q'
+  useEffect(() => {
+    const currentQuery = searchParams.get('q');
+    if (pathname.startsWith('/products') && currentQuery) {
+        setSearchQuery(currentQuery);
+    } else {
+        // Clear the search box if we're not on the products page
+        // or if there's no search query in the URL.
+        setSearchQuery('');
+    }
+  }, [searchParams, pathname]);
+
 
   const handleSearch = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
-      const query = e.currentTarget.value;
-      router.push(`/products?q=${query}`);
+      const query = e.currentTarget.value.trim();
+      // Always navigate to the products page with the new query
+      if (query) {
+        router.push(`/products?q=${query}`);
+      } else {
+        router.push('/products');
+      }
     }
   };
   
-  useEffect(() => {
-    if (pathname !== '/products') {
-      setSearchQuery('');
-    }
-  }, [pathname]);
-
   const NavContent = () => (
     <>
       {navLinks.map((link) => (
