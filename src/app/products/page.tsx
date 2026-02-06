@@ -295,28 +295,34 @@ function ProductsPageContent() {
 
     // Sort step
     tempProducts.sort((a, b) => {
-      // Primary sort criteria: 'Combo quà tặng' category comes first.
-      const aIsGift = a.category === 'Combo quà tặng';
-      const bIsGift = b.category === 'Combo quà tặng';
+      const getCategoryPriority = (category?: string) => {
+        if (category === 'Combo quà tặng') return 0;
+        if (category === 'Trái cây tươi') return 1;
+        return 2;
+      }
 
-      if (aIsGift && !bIsGift) return -1;
-      if (!aIsGift && bIsGift) return 1;
-      
-      // Handle specific ordering for "Hộp Kiwi" within "Combo quà tặng"
-      if (aIsGift && bIsGift) {
+      const priorityA = getCategoryPriority(a.category);
+      const priorityB = getCategoryPriority(b.category);
+
+      if (priorityA !== priorityB) {
+        return priorityA - priorityB;
+      }
+
+      // Handle specific ordering for "Hộp Kiwi" within "Combo quà tặng" if priorities are the same
+      if (priorityA === 0) { // both are 'Combo quà tặng'
         const aIsKiwiBox = a.name === 'Hộp Kiwi';
         const bIsKiwiBox = b.name === 'Hộp Kiwi';
 
         if (aIsKiwiBox && !bIsKiwiBox) {
-          return 1; // a (Kiwi) goes after b
+          return 1; // Kiwi box goes after other gift combos
         }
         if (!aIsKiwiBox && bIsKiwiBox) {
-          return -1; // b (Kiwi) goes after a
+          return -1; // Other gift combos go before Kiwi box
         }
       }
 
 
-      // If both are gifts or neither are, apply the user-selected secondary sort.
+      // If categories are the same, apply the user-selected secondary sort.
       switch (sortOrder) {
         case 'price-asc':
           return a.price - b.price;
