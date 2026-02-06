@@ -4,8 +4,7 @@ import { Button } from '@/components/ui/button';
 import { placeholderImages } from '@/lib/placeholder-images';
 import { Star } from 'lucide-react';
 import { CheckCircle } from 'lucide-react';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
+import { SpecialOfferForm } from '@/components/home/special-offer-form';
 import { SachMartLogo } from '@/components/icons';
 
 export default function Home() {
@@ -229,25 +228,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 sm:p-8">
-                <form className="space-y-4">
-                  <div>
-                    <label className="block text-sm font-bold text-text-main dark:text-white mb-1" htmlFor="name">Họ tên</label>
-                    <Input id="name" placeholder="Nhập họ tên của bạn" type="text" className="bg-gray-50 dark:bg-gray-700"/>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-bold text-text-main dark:text-white mb-1" htmlFor="phone">Số điện thoại</label>
-                    <Input id="phone" placeholder="Nhập số điện thoại" type="tel" className="bg-gray-50 dark:bg-gray-700"/>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-bold text-text-main dark:text-white mb-1" htmlFor="message">Nội dung tin nhắn</label>
-                    <Textarea id="message" placeholder="Bạn cần tư vấn gì thêm?" rows={3} className="bg-gray-50 dark:bg-gray-700" />
-                  </div>
-                  <Button type="button" className="mt-2 w-full bg-primary text-text-main hover:bg-green-400 font-bold">
-                    Gửi Thông Tin
-                  </Button>
-                </form>
-              </div>
+              <SpecialOfferForm />
             </div>
           </div>
         </div>
