@@ -298,7 +298,8 @@ function ProductsPageContent() {
       const getCategoryPriority = (category?: string) => {
         if (category === 'Combo quà tặng') return 0;
         if (category === 'Trái cây tươi') return 1;
-        return 2;
+        if (category === 'Rau củ quả') return 2;
+        return 3;
       }
 
       const priorityA = getCategoryPriority(a.category);
