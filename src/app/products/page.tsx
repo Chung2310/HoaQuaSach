@@ -293,20 +293,29 @@ function ProductsPageContent() {
       return searchMatch && categoryMatch && priceMatch;
     });
 
-    // Sort step (mutates the filtered array)
-    switch (sortOrder) {
+    // Sort step
+    tempProducts.sort((a, b) => {
+      // Primary sort criteria: 'Combo quà tặng' category comes first.
+      const aIsGift = a.category === 'Combo quà tặng';
+      const bIsGift = b.category === 'Combo quà tặng';
+
+      if (aIsGift && !bIsGift) return -1;
+      if (!aIsGift && bIsGift) return 1;
+
+      // If both are gifts or neither are, apply the user-selected secondary sort.
+      switch (sortOrder) {
         case 'price-asc':
-            tempProducts.sort((a,b) => a.price - b.price);
-            break;
+          return a.price - b.price;
         case 'price-desc':
-            tempProducts.sort((a,b) => b.price - a.price);
-            break;
+          return b.price - a.price;
         case 'newest':
-            tempProducts.sort((a,b) => (b.createdAt as any) - (a.createdAt as any));
-            break;
         default: // 'popular'
-            break;
-    }
+          if (a.createdAt && b.createdAt) {
+            return (b.createdAt as any) - (a.createdAt as any);
+          }
+          return 0;
+      }
+    });
 
     return tempProducts;
   }, [searchQuery, products, selectedCategories, selectedPriceRange, sortOrder]);
