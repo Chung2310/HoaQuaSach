@@ -43,7 +43,6 @@ const allCategories = [
   'Thịt, cá, trứng, hải sản',
   'Sữa, nước, thực phẩm chức năng',
 ];
-const allOrigins = ['Việt Nam', 'Mỹ', 'Hàn Quốc', 'New Zealand', 'Úc'];
 const priceRanges = {
   all: 'Tất cả',
   '<100k': 'Dưới 100.000đ',
@@ -57,15 +56,11 @@ const FilterSidebar = ({
   setSelectedCategories,
   selectedPriceRange,
   setSelectedPriceRange,
-  selectedOrigins,
-  setSelectedOrigins,
 }: {
   selectedCategories: string[];
   setSelectedCategories: (cats: string[]) => void;
   selectedPriceRange: string;
   setSelectedPriceRange: (range: string) => void;
-  selectedOrigins: string[];
-  setSelectedOrigins: (origins: string[]) => void;
 }) => {
 
   const handleCategoryChange = (category: string) => {
@@ -76,15 +71,6 @@ const FilterSidebar = ({
     );
   };
   
-  const handleOriginChange = (origin: string) => {
-      setSelectedOrigins(
-        selectedOrigins.includes(origin)
-          ? selectedOrigins.filter((o) => o !== origin)
-          : [...selectedOrigins, origin]
-      );
-  };
-
-
   return (
   <aside className="w-full lg:w-64 lg:shrink-0 space-y-8 lg:pt-2">
     <div>
@@ -127,26 +113,6 @@ const FilterSidebar = ({
            </Label>
         ))}
       </RadioGroup>
-    </div>
-    <hr className="border-border-color dark:border-white/10" />
-    <div>
-      <h3 className="flex items-center gap-2 text-lg font-bold text-text-main dark:text-white mb-4">
-        Xuất xứ
-      </h3>
-       <div className="flex flex-wrap gap-2">
-        {allOrigins.map((origin) => (
-          <div
-            key={origin}
-            onClick={() => handleOriginChange(origin)}
-            className={cn(
-                "flex items-center justify-center rounded-lg border p-2 text-center cursor-pointer hover:border-primary transition-colors",
-                selectedOrigins.includes(origin) ? "border-primary bg-primary/10" : "border-border-color bg-white dark:bg-white/5 dark:border-white/10"
-            )}
-          >
-            <span className="text-sm font-medium">{origin}</span>
-          </div>
-        ))}
-      </div>
     </div>
   </aside>
 )};
@@ -254,7 +220,6 @@ function ProductsPageContent() {
   // Filter state
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedPriceRange, setSelectedPriceRange] = useState('all');
-  const [selectedOrigins, setSelectedOrigins] = useState<string[]>([]);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   
   const productsBannerImage = placeholderImages.find(p => p.id === 'products_hero_banner');
@@ -302,10 +267,6 @@ function ProductsPageContent() {
     if (selectedCategories.length > 0) {
       tempProducts = tempProducts.filter(p => p.category && selectedCategories.includes(p.category));
     }
-
-    if (selectedOrigins.length > 0) {
-        tempProducts = tempProducts.filter(p => p.origin && selectedOrigins.includes(p.origin));
-    }
     
     if (selectedPriceRange !== 'all') {
       tempProducts = tempProducts.filter(p => {
@@ -336,17 +297,15 @@ function ProductsPageContent() {
 
 
     return tempProducts;
-  }, [searchQuery, products, selectedCategories, selectedPriceRange, selectedOrigins, sortOrder]);
+  }, [searchQuery, products, selectedCategories, selectedPriceRange, sortOrder]);
 
   const clearFilters = () => {
     setSelectedCategories([]);
     setSelectedPriceRange('all');
-    setSelectedOrigins([]);
   }
 
   const activeFilters = [
       ...selectedCategories,
-      ...selectedOrigins,
       ...(selectedPriceRange !== 'all' ? [priceRanges[selectedPriceRange as keyof typeof priceRanges]] : [])
   ];
 
@@ -414,7 +373,6 @@ function ProductsPageContent() {
             <FilterSidebar 
               selectedCategories={selectedCategories} setSelectedCategories={setSelectedCategories}
               selectedPriceRange={selectedPriceRange} setSelectedPriceRange={setSelectedPriceRange}
-              selectedOrigins={selectedOrigins} setSelectedOrigins={setSelectedOrigins}
              />
           </div>
           <div className="flex-1">
@@ -438,7 +396,6 @@ function ProductsPageContent() {
                        <FilterSidebar 
                           selectedCategories={selectedCategories} setSelectedCategories={setSelectedCategories}
                           selectedPriceRange={selectedPriceRange} setSelectedPriceRange={setSelectedPriceRange}
-                          selectedOrigins={selectedOrigins} setSelectedOrigins={setSelectedOrigins}
                        />
                        <Button onClick={() => setIsSheetOpen(false)} className="w-full mt-6">Xem kết quả</Button>
                     </SheetContent>
