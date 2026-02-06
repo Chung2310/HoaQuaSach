@@ -1,33 +1,11 @@
 'use client';
 
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
 import { Button } from '@/components/ui/button';
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { useToast } from '@/hooks/use-toast';
 import { Mail, Phone, MapPin, ExternalLink } from 'lucide-react';
-import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
-import { useFirestore } from '@/firebase';
-import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { placeholderImages } from '@/lib/placeholder-images';
 
-const formSchema = z.object({
-  name: z.string().min(2, { message: 'Tên phải có ít nhất 2 ký tự.' }),
-  email: z.string().email({ message: 'Email không hợp lệ.' }),
-  message: z.string().min(10, { message: 'Nội dung phải có ít nhất 10 ký tự.' }),
-});
 
 const ZaloIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg viewBox="0 0 24 24" {...props}>
@@ -39,44 +17,7 @@ const ZaloIcon = (props: React.SVGProps<SVGSVGElement>) => (
   );
 
 export default function ContactPage() {
-  const { toast } = useToast();
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const firestore = useFirestore();
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: '',
-      email: '',
-      message: '',
-    },
-  });
   const contactHeroImage = placeholderImages.find(p => p.id === 'contact_hero');
-
-
-  async function onSubmit(values: z.infer<typeof formSchema>) {
-    if(!firestore) return;
-    setIsSubmitting(true);
-    try {
-      await addDoc(collection(firestore, 'contacts'), {
-        ...values,
-        createdAt: serverTimestamp(),
-      });
-      toast({
-        title: 'Gửi thành công!',
-        description: 'Chúng tôi đã nhận được tin nhắn của bạn và sẽ sớm liên hệ lại.',
-      });
-      form.reset();
-    } catch (error) {
-      console.error('Error adding document: ', error);
-      toast({
-        title: 'Có lỗi xảy ra',
-        description: 'Không thể gửi tin nhắn của bạn. Vui lòng thử lại sau.',
-        variant: 'destructive',
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
-  }
 
   return (
     <>
@@ -151,14 +92,15 @@ export default function ContactPage() {
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            {/* Left Column: Map */}
             <div>
-                 <div className="flex flex-col sm:flex-row items-center justify-between mb-6 gap-4">
+                <div className="flex flex-col sm:flex-row items-center justify-between mb-6 gap-4">
                     <div>
                         <h2 className="text-2xl font-bold text-text-main dark:text-white">Ghé thăm cửa hàng</h2>
-                        <p className="text-muted-foreground text-sm mt-1">Tìm đường đến cửa hàng gần nhất của chúng tôi.</p>
+                        <p className="text-muted-foreground text-sm mt-1">Bản đồ đến cửa hàng chính của chúng tôi.</p>
                     </div>
                     <Button variant="outline" asChild>
-                        <a href="https://www.google.com/maps/search/?api=1&query=110+Đ.+Lê+Quang+Đạo,+Đồng+Nguyên,+Từ+Sơn,+Bắc+Ninh" target="_blank" rel="noopener noreferrer">
+                        <a href="https://www.google.com/maps/search/?api=1&query=120+Trần+Hưng+Đạo,+Tiền+An,+TP.+Bắc+Ninh" target="_blank" rel="noopener noreferrer">
                         Mở Google Maps
                         <ExternalLink className="ml-2 h-4 w-4" />
                         </a>
@@ -166,74 +108,55 @@ export default function ContactPage() {
                 </div>
                 <div className="relative w-full h-[450px] rounded-2xl overflow-hidden border border-border dark:border-white/10 shadow-lg group">
                     <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3719.894709403487!2d105.95294581541108!3d21.19637178590829!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31350b5e82845c43%3A0x5a18b623d387797e!2zMTEwIMSQLiBMw6ogUXVhbmcgxJDhuqFvLCDEkOG7k25nIE5ndXnDqm4sIFThu4ogU8ahbiwgQuG6r2MgTmluaCwgVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1689848525857!5m2!1svi!2s"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.774438880629!2d106.06940867597956!3d21.04169728731388!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135a7702a0a2ced%3A0x6b627ddf3a35e465!2zMTIwIMSQLiBUcuG6p24gSMawbmcgxJDhuqFvLCBUaeG7gW4gQW4sIFRow6BuaCBwaOG7kSBC4bqvYyBOaW5oLCBC4bqvYyBOaW5oLCBWaeG7h3QgTmFt!5e0!3m2!1svi!2s!4v1719245167664!5m2!1svi!2s"
                         width="100%"
                         height="100%"
                         style={{ border: 0 }}
                         allowFullScreen={false}
                         loading="lazy"
                         referrerPolicy="no-referrer-when-downgrade"
-                        title="Google Map of Sach Mart location"
+                        title="Google Map of Sach Mart main location"
                     ></iframe>
                 </div>
             </div>
+            {/* Right Column: Addresses */}
             <div>
-            <div className="text-center md:text-left mb-8">
-                <h2 className="text-3xl font-bold font-headline">Gửi tin nhắn cho chúng tôi</h2>
-                <p className="text-lg text-muted-foreground mt-2">
-                Có câu hỏi hoặc góp ý? Đừng ngần ngại điền vào form bên dưới.
-                </p>
-            </div>
-             <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                    <FormItem>
-                        <FormLabel>Họ và tên</FormLabel>
-                        <FormControl>
-                        <Input placeholder="Nguyễn Văn A" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                    </FormItem>
-                    )}
-                />
-                <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                    <FormItem>
-                        <FormLabel>Email</FormLabel>
-                        <FormControl>
-                        <Input placeholder="email@example.com" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                    </FormItem>
-                    )}
-                />
-                <FormField
-                    control={form.control}
-                    name="message"
-                    render={({ field }) => (
-                    <FormItem>
-                        <FormLabel>Nội dung</FormLabel>
-                        <FormControl>
-                        <Textarea
-                            placeholder="Nội dung tin nhắn của bạn..."
-                            className="min-h-[120px]"
-                            {...field}
-                        />
-                        </FormControl>
-                        <FormMessage />
-                    </FormItem>
-                    )}
-                />
-                <Button type="submit" className="w-full" disabled={isSubmitting}>
-                    {isSubmitting ? 'Đang gửi...' : 'Gửi tin nhắn'}
-                </Button>
-                </form>
-            </Form>
+                <div className="text-center md:text-left mb-8">
+                    <h2 className="text-3xl font-bold font-headline">Hệ thống cửa hàng</h2>
+                    <p className="text-lg text-muted-foreground mt-2">
+                        Ghé thăm chúng tôi tại một trong các địa chỉ sau.
+                    </p>
+                </div>
+                <div className="space-y-8">
+                    <div className="flex gap-4">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary mt-1">
+                            <MapPin className="h-6 w-6" />
+                        </div>
+                        <div>
+                            <h3 className="font-bold text-lg text-text-main dark:text-white">Cửa hàng chính (TP. Bắc Ninh)</h3>
+                            <p className="text-muted-foreground">120 Trần Hưng Đạo, Tiền An, TP. Bắc Ninh</p>
+                            <Button variant="link" asChild className="p-0 h-auto font-semibold text-sm">
+                                <a href="https://www.google.com/maps/search/?api=1&query=120+Trần+Hưng+Đạo,+Tiền+An,+TP.+Bắc+Ninh" target="_blank" rel="noopener noreferrer">
+                                    Chỉ đường <ExternalLink className="ml-1 h-3 w-3" />
+                                </a>
+                            </Button>
+                        </div>
+                    </div>
+                    <div className="flex gap-4">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary mt-1">
+                            <MapPin className="h-6 w-6" />
+                        </div>
+                        <div>
+                            <h3 className="font-bold text-lg text-text-main dark:text-white">Chi nhánh Từ Sơn</h3>
+                            <p className="text-muted-foreground">110 Lê Quang Đạo, Đồng Nguyên, Từ Sơn, Bắc Ninh</p>
+                            <Button variant="link" asChild className="p-0 h-auto font-semibold text-sm">
+                                <a href="https://www.google.com/maps/search/?api=1&query=110+Lê+Quang+Đạo,+Đồng+Nguyên,+Từ+Sơn,+Bắc+Ninh" target="_blank" rel="noopener noreferrer">
+                                    Chỉ đường <ExternalLink className="ml-1 h-3 w-3" />
+                                </a>
+                            </Button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
