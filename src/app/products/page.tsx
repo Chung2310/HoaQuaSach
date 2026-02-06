@@ -301,6 +301,20 @@ function ProductsPageContent() {
 
       if (aIsGift && !bIsGift) return -1;
       if (!aIsGift && bIsGift) return 1;
+      
+      // Handle specific ordering for "Hộp Kiwi" within "Combo quà tặng"
+      if (aIsGift && bIsGift) {
+        const aIsKiwiBox = a.name === 'Hộp Kiwi';
+        const bIsKiwiBox = b.name === 'Hộp Kiwi';
+
+        if (aIsKiwiBox && !bIsKiwiBox) {
+          return 1; // a (Kiwi) goes after b
+        }
+        if (!aIsKiwiBox && bIsKiwiBox) {
+          return -1; // b (Kiwi) goes after a
+        }
+      }
+
 
       // If both are gifts or neither are, apply the user-selected secondary sort.
       switch (sortOrder) {
