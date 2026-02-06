@@ -82,7 +82,7 @@ export function Footer() {
           </div>
         </div>
         <div className="pt-10 mt-10 border-t border-border-color dark:border-[#1e3b26] text-center">
-          <p className="text-muted-foreground text-sm">© 2024 Sạch Mart. Tất cả các quyền được bảo lưu.</p>
+          <p className="text-muted-foreground text-sm">© 2026 Sạch Mart. Tất cả các quyền được bảo lưu.</p>
         </div>
       </div>
     </footer>
