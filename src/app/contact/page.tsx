@@ -1,10 +1,12 @@
 'use client';
 
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Mail, Phone, MapPin, ExternalLink } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { placeholderImages } from '@/lib/placeholder-images';
+import { cn } from '@/lib/utils';
 
 
 const ZaloIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -18,6 +20,11 @@ const ZaloIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export default function ContactPage() {
   const contactHeroImage = placeholderImages.find(p => p.id === 'contact_hero');
+  const mapUrls = {
+    bacNinh: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3722.951592654635!2d106.07333457593256!3d21.18204788325946!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135a7702a0a2ced%3A0x6b627ddf3a35e465!2zMTIwIMSQLiBUcuG6p24gSMawbmcgxJDhuqFvLCBUaeG7gW4gQW4sIFRow6BuaCBwaOG7kSBC4bqvYyBOaW5oLCBC4bqvYyBOaW5o!5e0!3m2!1svi!2s!4v1719910515151!5m2!1svi!2s",
+    tuSon: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.061031388046!2d105.95956297593128!3d21.11867628330107!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135a687352550b7%3A0x3519b5971a17b07!2zMTEwIEzDqiBRdWFuZyDEkOG6oW8sIMSQ4buTbmcgTmd1ecOqbiwgVOG7qyBTxqFuLCBC4bqvYyBOaW5o!5e0!3m2!1svi!2s!4v1719910574175!5m2!1svi!2s"
+  };
+  const [activeMap, setActiveMap] = useState(mapUrls.bacNinh);
 
   return (
     <>
@@ -97,18 +104,12 @@ export default function ContactPage() {
                 <div className="flex flex-col sm:flex-row items-center justify-between mb-6 gap-4">
                     <div>
                         <h2 className="text-2xl font-bold text-text-main dark:text-white">Bản đồ hệ thống cửa hàng</h2>
-                        <p className="text-muted-foreground text-sm mt-1">Xem vị trí và khoảng cách giữa hai cửa hàng của chúng tôi.</p>
+                        <p className="text-muted-foreground text-sm mt-1">Chọn một địa chỉ để xem trên bản đồ.</p>
                     </div>
-                    <Button variant="outline" asChild>
-                        <a href="https://www.google.com/maps/dir/120+Tr%E1%BA%A7n+H%C6%B0ng+%C4%90%E1%BA%A1o,+Ti%E1%BB%81n+An,+B%E1%BA%AFc+Ninh/110+L%C3%AA+Quang+%C4%90%E1%BA%A1o,+%C4%90%E1%BB%93ng+Nguy%C3%AAn,+T%E1%BB%AB+S%C6%A1n,+B%E1%BA%AFc+Ninh/" target="_blank" rel="noopener noreferrer">
-                        Mở Google Maps
-                        <ExternalLink className="ml-2 h-4 w-4" />
-                        </a>
-                    </Button>
                 </div>
                 <div className="relative w-full h-[450px] rounded-2xl overflow-hidden border border-border dark:border-white/10 shadow-lg group">
                     <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d59567.4332313658!2d105.9525420993186!3d21.15042894205423!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x3135a7702a0a2ced%3A0x6b627ddf3a35e465!2zMTIwIMSQLiBUcuG6p24gSMawbmcgxJDhuqFvLCBUaeG7gW4gQW4sIFRow6BuaCBwaOG7kSBC4bqvYyBOaW5oLCBC4bqvYyBOaW5o!3m2!1d21.1820432!2d106.0759089!4m5!1s0x3135a687352550b7%3A0x3519b5971a17b07!2zMTEwIEzDqiBRdWFuZyDEkOG6oW8sIMSQ4buTbmcgTmd1ecOqbiwgVOG7qyBTxqFuLCBC4bqvYyBOaW5o!3m2!1d21.1186716!2d105.9621376!5e0!3m2!1svi!2s!4v1719908611175!5m2!1svi!2s"
+                        src={activeMap}
                         width="100%"
                         height="100%"
                         style={{ border: 0 }}
@@ -127,9 +128,18 @@ export default function ContactPage() {
                         Ghé thăm chúng tôi tại một trong các địa chỉ sau.
                     </p>
                 </div>
-                <div className="space-y-8">
-                    <div className="flex gap-4">
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary mt-1">
+                <div className="space-y-4">
+                    <div 
+                        className={cn(
+                            "flex gap-4 p-4 rounded-xl border-2 cursor-pointer transition-all",
+                            activeMap === mapUrls.bacNinh ? "border-primary bg-primary/5" : "border-border hover:border-primary/50 hover:bg-accent/50"
+                        )}
+                        onClick={() => setActiveMap(mapUrls.bacNinh)}
+                    >
+                        <div className={cn(
+                            "flex h-12 w-12 shrink-0 items-center justify-center rounded-lg mt-1",
+                            activeMap === mapUrls.bacNinh ? "bg-primary text-primary-foreground" : "bg-primary/10 text-primary"
+                        )}>
                             <MapPin className="h-6 w-6" />
                         </div>
                         <div>
@@ -142,8 +152,17 @@ export default function ContactPage() {
                             </Button>
                         </div>
                     </div>
-                    <div className="flex gap-4">
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary mt-1">
+                    <div 
+                        className={cn(
+                            "flex gap-4 p-4 rounded-xl border-2 cursor-pointer transition-all",
+                            activeMap === mapUrls.tuSon ? "border-primary bg-primary/5" : "border-border hover:border-primary/50 hover:bg-accent/50"
+                        )}
+                        onClick={() => setActiveMap(mapUrls.tuSon)}
+                    >
+                        <div className={cn(
+                           "flex h-12 w-12 shrink-0 items-center justify-center rounded-lg mt-1",
+                           activeMap === mapUrls.tuSon ? "bg-primary text-primary-foreground" : "bg-primary/10 text-primary"
+                        )}>
                             <MapPin className="h-6 w-6" />
                         </div>
                         <div>
