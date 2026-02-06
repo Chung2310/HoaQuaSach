@@ -64,19 +64,23 @@ export function Footer() {
             <ul className="flex flex-col gap-3">
               <li className="flex items-start gap-3 text-sm text-muted-foreground">
                 <MapPin className="text-primary text-base shrink-0 mt-1" />
-                120 Trần Hưng Đạo, Tiền An, TP. Bắc Ninh
+                <a href="https://www.google.com/maps/search/?api=1&query=120+Trần+Hưng+Đạo,+Tiền+An,+TP.+Bắc+Ninh" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+                  120 Trần Hưng Đạo, Tiền An, TP. Bắc Ninh
+                </a>
               </li>
                <li className="flex items-start gap-3 text-sm text-muted-foreground">
                 <MapPin className="text-primary text-base shrink-0 mt-1" />
-                110 Lê Quang Đạo, Đồng Nguyên, Từ Sơn, Bắc Ninh
+                <a href="https://www.google.com/maps/search/?api=1&query=110+Lê+Quang+Đạo,+Đồng+Nguyên,+Từ+Sơn,+Bắc+Ninh" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+                  110 Lê Quang Đạo, Đồng Nguyên, Từ Sơn, Bắc Ninh
+                </a>
               </li>
               <li className="flex items-center gap-3 text-sm text-muted-foreground">
                 <Phone className="text-primary text-base shrink-0" />
-                0917888468
+                <a href="tel:0917888468" className="hover:text-primary transition-colors">0917888468</a>
               </li>
               <li className="flex items-center gap-3 text-sm text-muted-foreground">
                 <Mail className="text-primary text-base shrink-0" />
-                hoaquasachbacninh@gmail.com
+                <a href="mailto:hoaquasachbacninh@gmail.com" className="hover:text-primary transition-colors">hoaquasachbacninh@gmail.com</a>
               </li>
             </ul>
           </div>
