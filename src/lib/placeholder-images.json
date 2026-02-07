@@ -20,9 +20,9 @@
     },
     {
       "id": "sach_mart_farmer",
-      "description": "Farmer holding a crate of fresh green apples in an orchard",
-      "imageUrl": "https://images.unsplash.com/photo-1502666231573-e36f6cdec2f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmYXJtZXIlMjBhcHBsZXN8ZW58MHx8fHwxNzY4MzU5OTYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "farmer apples"
+      "description": "Close-up of various fresh fruits",
+      "imageUrl": "https://images.unsplash.com/photo-1619566636858-adf3ef46400b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxmcnVpdHxlbnwwfHx8fDE3NzA0MjcxMDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fresh fruit"
     },
     {
       "id": "sach_mart_customer1",
@@ -33,7 +33,7 @@
     {
       "id": "sach_mart_customer2",
       "description": "Avatar of a smiling customer man",
-      "imageUrl": "https://images.unsplash.com/photo-1614023342667-6f060e9d1e04?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzbWlsaW5nJTIwbWFufGVufDB8fHx8MTc2ODI4MzQ2NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1614023342667-6f060e9d1e04?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzbWlsaW5nJTIwbWFufGVufDB8fHx8fDE3NjgyODMzNDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "smiling man"
     },
     {
