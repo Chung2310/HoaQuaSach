@@ -68,17 +68,18 @@ export default function ImportProductsPage() {
         for (let i = 0; i < productsToImport.length; i++) {
           const product = productsToImport[i];
           
-          const productData = {
+          const productData: { [key: string]: any } = {
             name: product['Tên sản phẩm'],
             price: product['Giá'],
             category: product['Danh mục'],
             description: product['Mô tả'],
             imageUrl: product['URL Hình ảnh'],
-            unit: product['Đơn vị'],
-            stock: product['Tồn kho'],
-            sku: product['SKU'],
-            origin: product['Nguồn gốc'],
           };
+
+          if (product['Đơn vị']) productData.unit = product['Đơn vị'];
+          if (product['Tồn kho'] !== undefined && product['Tồn kho'] !== null) productData.stock = product['Tồn kho'];
+          if (product['SKU']) productData.sku = product['SKU'];
+          if (product['Nguồn gốc']) productData.origin = product['Nguồn gốc'];
           
           if (!productData.name || !productData.price || !productData.category || !productData.description || !productData.imageUrl) {
             console.warn(`Bỏ qua sản phẩm ở dòng ${i+2} do thiếu thông tin bắt buộc.`);
@@ -132,9 +133,9 @@ export default function ImportProductsPage() {
           <CardContent className="space-y-4">
             <div>
               <label htmlFor="excel-file" className="text-sm font-medium">Tệp sản phẩm</label>
-              <Input id="excel-file" type="file" accept=".xlsx, .xls" onChange={handleFileChange} disabled={isImporting} />
+              <Input id="excel-file" type="file" accept=".xlsx, .xls" onChange={handleFileChange} disabled={isImporting} suppressHydrationWarning={true} />
             </div>
-            <Button onClick={handleImport} disabled={!file || isImporting} className="w-full">
+            <Button onClick={handleImport} disabled={!file || isImporting} className="w-full" suppressHydrationWarning={true}>
               {isImporting ? 'Đang nhập...' : 'Bắt đầu Nhập'}
             </Button>
             {isImporting && (
@@ -183,7 +184,7 @@ export default function ImportProductsPage() {
         </Card>
       </div>
       <div className="text-center">
-        <Button variant="outline" asChild>
+        <Button variant="outline" asChild suppressHydrationWarning={true}>
           <Link href="/admin/products">Quay lại danh sách sản phẩm</Link>
         </Button>
       </div>
