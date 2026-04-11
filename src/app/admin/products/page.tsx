@@ -6,17 +6,19 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { ProductForm } from '@/components/admin/product-form';
 import { ProductsTable } from '@/components/admin/products-table';
-import { PlusCircle, ListFilter, ArrowUpDown, Search, ChevronLeft, ChevronRight, Upload, X } from 'lucide-react';
+import { PlusCircle, ListFilter, ArrowUpDown, Search, ChevronLeft, ChevronRight, Upload, X, Download } from 'lucide-react';
 import type { Product } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetFooter } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetFooter } from '@/components/ui/sheet';
 import { Checkbox } from '@/components/ui/checkbox';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import * as XLSX from 'xlsx';
 
 
 export default function ManageProductsPage() {
@@ -118,6 +120,25 @@ export default function ManageProductsPage() {
     setCurrentPage(1);
   }
 
+  const handleExportToExcel = () => {
+      const productsToExport = filteredProducts.map(p => ({
+          'Tên sản phẩm': p.name,
+          'Giá': p.price,
+          'Đơn vị': p.unit,
+          'Tồn kho': p.stock,
+          'SKU': p.sku,
+          'Danh mục': p.category,
+          'Mô tả': p.description,
+          'URL Hình ảnh': p.imageUrl,
+          'Nguồn gốc': p.origin,
+      }));
+      const worksheet = XLSX.utils.json_to_sheet(productsToExport);
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, "Sản phẩm");
+      XLSX.writeFile(workbook, "DanhSachSanPham.xlsx");
+      toast({ title: 'Xuất thành công!', description: 'Tệp Excel đã được tải về.' });
+  }
+
 
   // --- PAGINATION LOGIC ---
   const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
@@ -155,12 +176,26 @@ export default function ManageProductsPage() {
           <p className="text-muted-foreground">Danh sách các loại hoa quả hiện có tại cửa hàng</p>
         </div>
         <div className="flex items-center gap-2">
-          <Button asChild variant="outline">
-            <Link href="/admin/products/import">
-              <Upload className="mr-2 h-4 w-4" />
-              Nhập hàng loạt
-            </Link>
-          </Button>
+            <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                    <Button variant="outline">
+                        Thao tác hàng loạt
+                    </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                    <DropdownMenuItem asChild>
+                         <Link href="/admin/products/import" className="flex items-center cursor-pointer">
+                            <Upload className="mr-2 h-4 w-4" />
+                           <span>Nhập từ Excel</span>
+                         </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={handleExportToExcel} className="cursor-pointer">
+                        <Download className="mr-2 h-4 w-4" />
+                        <span>Xuất ra Excel</span>
+                    </DropdownMenuItem>
+                </DropdownMenuContent>
+            </DropdownMenu>
+
           <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
             <DialogTrigger asChild>
               <Button onClick={() => setSelectedProduct(null)}>

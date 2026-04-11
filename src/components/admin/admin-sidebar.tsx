@@ -13,7 +13,6 @@ import {
   Users,
   ShoppingCart,
   Settings,
-  Upload,
 } from 'lucide-react';
 import Image from 'next/image';
 import { placeholderImages } from '@/lib/placeholder-images';
@@ -21,7 +20,6 @@ import { placeholderImages } from '@/lib/placeholder-images';
 const navItems = [
   { href: '/admin/dashboard', label: 'Tổng quan', icon: LayoutGrid },
   { href: '/admin/products', label: 'Sản phẩm', icon: Package },
-  { href: '/admin/products/import', label: 'Nhập sản phẩm', icon: Upload },
   { href: '/admin/news', label: 'Bài viết', icon: FileText },
   { href: '/admin/orders', label: 'Đơn hàng', icon: ShoppingCart },
 ];
