@@ -1,9 +1,8 @@
 'use client';
+import { useUser } from '@/lib/session';
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { signOut } from 'firebase/auth';
-import { useAuth, useUser } from '@/firebase';
 import { cn } from '@/lib/utils';
 import {
   LayoutGrid,
@@ -12,7 +11,6 @@ import {
   LogOut,
   Users,
   ShoppingCart,
-  Settings,
 } from 'lucide-react';
 import Image from 'next/image';
 import { placeholderImages } from '@/lib/placeholder-images';
@@ -22,29 +20,30 @@ const navItems = [
   { href: '/admin/products', label: 'Sản phẩm', icon: Package },
   { href: '/admin/news', label: 'Bài viết', icon: FileText },
   { href: '/admin/orders', label: 'Đơn hàng', icon: ShoppingCart },
+  { href: '/admin/contacts', label: 'Liên hệ', icon: Users },
 ];
 
-const settingsNav = [
-    { href: '#', label: 'Cài đặt', icon: Settings },
-]
-
-export function AdminSidebar() {
+export function AdminSidebar({
+  className,
+  onNavigate,
+}: {
+  className?: string;
+  onNavigate?: () => void;
+}) {
   const pathname = usePathname();
   const router = useRouter();
-  const auth = useAuth();
-  const { user } = useUser();
+  const { user, logout } = useUser();
   const fallbackAvatar = placeholderImages.find(p => p.id === 'admin_fallback_avatar');
 
   const handleLogout = async () => {
-    if (!auth) return;
-    await signOut(auth);
+    await logout();
     router.push('/admin/login');
   };
 
   return (
-    <aside className="w-64 flex-shrink-0 border-r bg-card flex-col hidden lg:flex">
+    <aside className={cn('w-64 flex-shrink-0 border-r bg-card flex-col', className ?? 'hidden lg:flex')}>
       <div className="h-16 flex items-center px-6 border-b">
-         <Link href="/" className="flex items-center gap-2 text-text-main dark:text-white">
+         <Link href="/" onClick={onNavigate} className="flex items-center gap-2 text-text-main dark:text-white">
             <Image src="https://res.cloudinary.com/dxukxjf6w/image/upload/v1769160312/LOGO-SACH.COMPANY-FINAL-1_1_dazst9.png" alt="Sạch Mart Logo" width={80} height={20} />
         </Link>
       </div>
@@ -56,6 +55,7 @@ export function AdminSidebar() {
                     <Link
                     key={item.href}
                     href={item.href}
+                    onClick={onNavigate}
                     className={cn(
                     'flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-sm',
                     pathname.startsWith(item.href) && item.href !== '#'
@@ -70,22 +70,7 @@ export function AdminSidebar() {
             </div>
             <div className="flex flex-col gap-1">
                 <p className="px-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">Hệ thống</p>
-                {settingsNav.map((item) => (
-                    <Link
-                        key={item.href}
-                        href={item.href}
-                        className={cn(
-                        'flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-sm',
-                        pathname === item.href
-                            ? 'bg-primary/10 text-primary font-medium'
-                            : 'text-muted-foreground hover:text-foreground'
-                        )}
-                    >
-                        <item.icon className="h-5 w-5" />
-                        <span>{item.label}</span>
-                    </Link>
-                ))}
-                 <button className="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-sm text-muted-foreground hover:text-foreground" onClick={handleLogout}>
+                 <button className="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-sm text-muted-foreground hover:text-foreground" onClick={async () => { onNavigate?.(); await handleLogout(); }}>
                     <LogOut className="h-5 w-5" />
                     <span>Đăng xuất</span>
                 </button>

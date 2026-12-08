@@ -1,41 +1,17 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useResource } from '@/lib/api';
+
 import Link from 'next/link';
-import Image from 'next/image';
+import { ImageWithFallback } from '@/components/image-with-fallback';
 import type { NewsArticle } from '@/lib/types';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { format } from 'date-fns';
 import { vi } from 'date-fns/locale';
-import { collection, getDocs, orderBy, query } from 'firebase/firestore';
-import { useFirestore } from '@/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export default function NewsPage() {
-  const [newsArticles, setNewsArticles] = useState<NewsArticle[]>([]);
-  const [loading, setLoading] = useState(true);
-  const firestore = useFirestore();
-
-  useEffect(() => {
-    const fetchNews = async () => {
-      if (!firestore) return;
-      setLoading(true);
-      const newsCollection = collection(firestore, 'news');
-      const q = query(newsCollection, orderBy('createdAt', 'desc'));
-      const newsSnapshot = await getDocs(q);
-      const articles = newsSnapshot.docs.map(
-        (doc) =>
-          ({
-            id: doc.id,
-            ...doc.data(),
-            createdAt: doc.data().createdAt?.toDate(),
-          } as NewsArticle)
-      );
-      setNewsArticles(articles);
-      setLoading(false);
-    };
-    fetchNews();
-  }, [firestore]);
+  const {data: newsArticles, loading} = useResource<NewsArticle[]>('news', []);
 
   return (
     <div className="container mx-auto px-4 py-16">
@@ -71,7 +47,7 @@ export default function NewsPage() {
             >
               <CardContent className="p-0 flex flex-col flex-grow">
                 <div className="relative w-full h-52">
-                  <Image
+                  <ImageWithFallback
                     src={article.imageUrl}
                     alt={article.title}
                     fill

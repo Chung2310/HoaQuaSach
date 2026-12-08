@@ -1,4 +1,5 @@
 'use client';
+import { save } from '@/lib/api';
 
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -25,9 +26,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import type { Product } from '@/lib/types';
-import Image from 'next/image';
-import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
-import { useFirestore } from '@/firebase';
+import { ProductImage } from '@/components/products/product-image';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Tên phải có ít nhất 2 ký tự.' }),
@@ -46,7 +45,6 @@ interface OrderModalProps {
 export function OrderModal({ product, quantity, isOpen, onOpenChange }: OrderModalProps) {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const firestore = useFirestore();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -59,7 +57,7 @@ export function OrderModal({ product, quantity, isOpen, onOpenChange }: OrderMod
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    if (!product || !firestore) return;
+    if (!product) return;
     setIsSubmitting(true);
 
     const totalPrice = product.price * quantity;
@@ -75,8 +73,7 @@ export function OrderModal({ product, quantity, isOpen, onOpenChange }: OrderMod
     formData.append('notes', values.notes || '');
     formData.append('productSummary', productSummary);
 
-
-    // --- Firestore Data ---
+    // --- API Data ---
     const orderData = {
         customerName: values.name,
         phone: values.phone,
@@ -85,14 +82,11 @@ export function OrderModal({ product, quantity, isOpen, onOpenChange }: OrderMod
         productSummary,
         totalPrice,
         status: 'Pending' as const,
-        createdAt: serverTimestamp(),
     };
 
     try {
-        const firestorePromise = addDoc(collection(firestore, 'orders'), orderData);
-        const sheetsPromise = fetch(scriptURL, { method: 'POST', body: formData });
-      
-        await Promise.all([firestorePromise, sheetsPromise]);
+        await save('orders', 'POST', orderData);
+        await fetch(scriptURL, { method: 'POST', body: formData }).catch(console.error);
 
         toast({
             title: 'Đã gửi đơn hàng!',
@@ -126,7 +120,7 @@ export function OrderModal({ product, quantity, isOpen, onOpenChange }: OrderMod
         </DialogHeader>
 
         <div className="flex items-center gap-4 py-4 border-y">
-            <Image src={product.imageUrl} alt={product.name} width={64} height={64} className="rounded-lg object-cover" />
+            <ProductImage product={product} width={64} height={64} className="rounded-lg object-cover" />
             <div>
                 <h4 className="font-bold">{product.name} (x${quantity})</h4>
                 <p className="text-primary font-medium">{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(product.price * quantity)}</p>

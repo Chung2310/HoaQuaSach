@@ -1,20 +1,11 @@
 'use client';
+import { useResource } from '@/lib/api';
 
-import { useState, useEffect, use } from 'react';
-import Image from 'next/image';
+import { useState, use } from 'react';
+import { ProductImage } from '@/components/products/product-image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import {
-  collection,
-  doc,
-  getDoc,
-  getDocs,
-  limit,
-  query,
-  where,
-} from 'firebase/firestore';
-import { useFirestore } from '@/firebase';
 import type { Product } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ChevronRight, ShoppingCart, Star, Minus, Plus, Search } from 'lucide-react';
@@ -33,9 +24,8 @@ const ProductCard = ({ product }: { product: Product }) => {
           href={`/products/${product.id}`}
           className="relative aspect-square overflow-hidden bg-gray-100 dark:bg-white/5"
         >
-          <Image
-            src={product.imageUrl}
-            alt={product.name}
+          <ProductImage
+            product={product}
             fill
             className="object-cover group-hover:scale-110 transition-transform duration-500"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
@@ -93,69 +83,16 @@ const ProductCard = ({ product }: { product: Product }) => {
   )
 };
 
-
 export default function ProductDetailPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const [product, setProduct] = useState<Product | null>(null);
-  const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
   const { id } = use(params);
-  const firestore = useFirestore();
+  const {data: product, loading} = useResource<Product | null>('products/' + encodeURIComponent(id), null);
+  const {data: relatedProducts} = useResource<Product[]>(product?.category ? 'products?limit=4&category=' + encodeURIComponent(product.category) + '&exclude=' + encodeURIComponent(id) : '', []);
   const [quantity, setQuantity] = useState(1);
   const { addToCart } = useCart();
-
-
-  useEffect(() => {
-    if (!id || !firestore) return;
-
-    const fetchProduct = async () => {
-      setLoading(true);
-      window.scrollTo(0, 0); // Scroll to top on new product load
-      const productRef = doc(firestore, 'products', id);
-      const productSnap = await getDoc(productRef);
-
-      if (productSnap.exists()) {
-        const productData = {
-          id: productSnap.id,
-          ...productSnap.data(),
-          createdAt: productSnap.data().createdAt?.toDate(),
-        } as Product;
-        setProduct(productData);
-
-        // Fetch related products
-        if (productData.category) {
-            const relatedQuery = query(
-              collection(firestore, 'products'),
-              where('category', '==', productData.category),
-              where('__name__', '!=', productData.id),
-              limit(4)
-            );
-            const relatedSnap = await getDocs(relatedQuery);
-            const related = relatedSnap.docs.map(
-              (doc) =>
-                ({
-                  id: doc.id,
-                  ...doc.data(),
-                  createdAt: doc.data().createdAt?.toDate(),
-                } as Product)
-            );
-            setRelatedProducts(related);
-        } else {
-            setRelatedProducts([]);
-        }
-
-      } else {
-        setProduct(null);
-        console.error('No such document!');
-      }
-      setLoading(false);
-    };
-
-    fetchProduct();
-  }, [id, firestore]);
 
   if (loading) {
     return (
@@ -225,9 +162,8 @@ export default function ProductDetailPage({
           {/* Image gallery */}
           <div>
              <div className="aspect-square w-full overflow-hidden rounded-xl border border-border">
-                <Image
-                    src={product.imageUrl}
-                    alt={product.name}
+                <ProductImage
+                    product={product}
                     width={600}
                     height={600}
                     className="h-full w-full object-cover object-center"

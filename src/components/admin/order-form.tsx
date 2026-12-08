@@ -1,4 +1,5 @@
 'use client';
+import { save } from '@/lib/api';
 
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -16,8 +17,6 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import type { Order } from '@/lib/types';
-import { doc, updateDoc } from 'firebase/firestore';
-import { useFirestore } from '@/firebase';
 import { useState, useEffect } from 'react';
 
 const formSchema = z.object({
@@ -35,7 +34,6 @@ interface OrderFormProps {
 export function OrderForm({ order, onFinished }: OrderFormProps) {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const firestore = useFirestore();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -59,11 +57,11 @@ export function OrderForm({ order, onFinished }: OrderFormProps) {
   }, [order, form]);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    if (!order || !firestore) return;
+    if (!order) return;
     setIsSubmitting(true);
     try {
-      const orderRef = doc(firestore, 'orders', order.id);
-      await updateDoc(orderRef, {
+      const orderRef = 'orders/' + encodeURIComponent(order.id);
+      await save(orderRef, 'PATCH', {
         customerName: values.customerName,
         phone: values.phone,
         address: values.address,

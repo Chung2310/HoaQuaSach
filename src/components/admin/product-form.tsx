@@ -1,4 +1,6 @@
 'use client';
+import { save, uploadImage } from '@/lib/api';
+import { useUser } from '@/lib/session';
 
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -23,18 +25,16 @@ import {
 } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import type { Product } from '@/lib/types';
-import { addDoc, collection, doc, serverTimestamp, updateDoc } from 'firebase/firestore';
-import { useFirestore, useUser } from '@/firebase';
-import { getStorage, getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import { useState } from 'react';
 import { translateToVietnamese } from '@/ai/flows/translate-to-vietnamese';
 import { Languages } from 'lucide-react';
-import Image from 'next/image';
+import { ProductImage } from '@/components/products/product-image';
 
 const formSchema = z.object({
   name: z.string().min(2, 'Tên phải có ít nhất 2 ký tự.'),
   price: z.coerce.number().min(0, 'Giá không được âm.'),
   unit: z.string().optional(),
+  origin: z.string().optional(),
   stock: z.coerce.number().min(0, 'Tồn kho không hợp lệ').optional(),
   sku: z.string().optional(),
   category: z.string().min(1, 'Vui lòng chọn danh mục.'),
@@ -51,8 +51,6 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isTranslating, setIsTranslating] = useState(false);
-  const firestore = useFirestore();
-  const storage = getStorage();
   const { user, isUserLoading } = useUser();
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -61,6 +59,7 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
       name: product?.name || '',
       price: product?.price || 0,
       unit: product?.unit || '',
+      origin: product?.origin || '',
       stock: product?.stock || 0,
       sku: product?.sku || '',
       category: product?.category || '',
@@ -99,9 +98,7 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
       let imageUrl = product?.imageUrl || '';
       if (values.image && values.image.length > 0) {
         const file = values.image[0] as File;
-        const storageRef = ref(storage, `products/${Date.now()}_${file.name}`);
-        await uploadBytes(storageRef, file);
-        imageUrl = await getDownloadURL(storageRef);
+        imageUrl = await uploadImage(file);
       } else if (!product) {
         toast({ title: 'Thiếu hình ảnh', description: 'Vui lòng chọn hình ảnh cho sản phẩm mới.', variant: 'destructive'});
         setIsSubmitting(false);
@@ -112,6 +109,7 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
         name: values.name,
         price: values.price,
         unit: values.unit,
+        origin: values.origin,
         stock: values.stock,
         sku: values.sku,
         category: values.category,
@@ -121,21 +119,18 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
 
       if (product) {
         // Update existing product
-        const productRef = doc(firestore, 'products', product.id);
-        await updateDoc(productRef, productData);
+        const productRef = 'products/' + encodeURIComponent(product.id);
+        await save(productRef, 'PATCH', productData);
         toast({ title: 'Thành công', description: 'Sản phẩm đã được cập nhật.' });
       } else {
         // Add new product
-        await addDoc(collection(firestore, 'products'), {
-          ...productData,
-          createdAt: serverTimestamp(),
-        });
+        await save('products', 'POST', productData);
         toast({ title: 'Thành công', description: 'Sản phẩm mới đã được thêm.' });
       }
       onFinished();
     } catch (error) {
       console.error('Error submitting form: ', error);
-      toast({ title: 'Có lỗi xảy ra', description: 'Không thể lưu sản phẩm.', variant: 'destructive' });
+      toast({ title: 'Có lỗi xảy ra', description: error instanceof Error ? error.message : 'Không thể lưu sản phẩm.', variant: 'destructive' });
     } finally {
       setIsSubmitting(false);
     }
@@ -207,6 +202,18 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
         </div>
 
         <FormField
+          control={form.control}
+          name="origin"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Nguồn gốc</FormLabel>
+              <FormControl><Input placeholder="Ví dụ: Đà Lạt, Việt Nam" {...field} /></FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
             control={form.control}
             name="category"
             render={({ field }) => (
@@ -215,6 +222,9 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl><SelectTrigger><SelectValue placeholder="Chọn danh mục" /></SelectTrigger></FormControl>
                   <SelectContent>
+                    {product?.category && !['Combo quà tặng', 'Trái cây tươi', 'Rau củ quả', 'Mỳ, miến, hat, gia vi', 'Thịt, cá, trứng, hải sản', 'Sữa, nước, thực phẩm chức năng'].includes(product.category) && (
+                      <SelectItem value={product.category}>{product.category}</SelectItem>
+                    )}
                     <SelectItem value="Combo quà tặng">Combo quà tặng</SelectItem>
                     <SelectItem value="Trái cây tươi">Trái cây tươi</SelectItem>
                     <SelectItem value="Rau củ quả">Rau củ quả</SelectItem>
@@ -252,12 +262,12 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
             <FormItem>
               <FormLabel>Hình ảnh</FormLabel>
               <FormControl>
-                <Input type="file" accept="image/*" onChange={e => onChange(e.target.files)} {...rest} />
+                <Input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={e => onChange(e.target.files)} {...rest} />
               </FormControl>
               {product?.imageUrl && !value && (
                 <div className='mt-2 text-sm text-muted-foreground'>
                   <p>Hình ảnh hiện tại:</p>
-                  <Image src={product.imageUrl} alt="current" width={80} height={80} className="h-20 w-20 rounded-md object-cover mt-1" />
+                  <ProductImage product={product} width={80} height={80} className="h-20 w-20 rounded-md object-cover mt-1" />
                 </div>
               )}
               <FormMessage />

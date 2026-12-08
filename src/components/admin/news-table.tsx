@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { ImageWithFallback } from '@/components/image-with-fallback';
 import {
   Table,
   TableBody,
@@ -55,7 +55,7 @@ export function NewsTable({ articles, onEdit, onDelete, loading }: NewsTableProp
             articles.map((article) => (
               <TableRow key={article.id}>
                 <TableCell>
-                  <Image
+                  <ImageWithFallback
                     src={article.imageUrl}
                     alt={article.title}
                     width={48}
@@ -69,7 +69,7 @@ export function NewsTable({ articles, onEdit, onDelete, loading }: NewsTableProp
                   {format(new Date(article.createdAt as any), 'PPP', { locale: vi })}
                 </TableCell>
                 <TableCell className="text-right">
-                  <DropdownMenu>
+                  <DropdownMenu modal={false}>
                     <DropdownMenuTrigger asChild>
                       <Button variant="ghost" className="h-8 w-8 p-0">
                         <span className="sr-only">Mở menu</span>

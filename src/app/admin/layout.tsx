@@ -1,11 +1,10 @@
 'use client';
+import { useUser } from '@/lib/session';
 
-import { useUser } from '@/firebase';
 import { useRouter, usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { AdminSidebar } from '@/components/admin/admin-sidebar';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Button } from '@/components/ui/button';
 import { Menu } from 'lucide-react';
 import { AdminHeader } from '@/components/admin/admin-header';
 import {
@@ -65,12 +64,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <AdminSidebar />
         <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild>
-                <button className="lg:hidden fixed top-4 left-4 z-50">
-                    <Menu/>
+                <button type="button" aria-label="Mở menu quản trị" onClick={() => setIsSheetOpen(true)} className="lg:hidden fixed top-4 left-4 z-50 rounded-md p-2 bg-background shadow-sm">
+                    <Menu className="h-5 w-5" />
                 </button>
             </SheetTrigger>
             <SheetContent side="left" className="w-64 p-0 bg-card">
-                 <AdminSidebar />
+                 <AdminSidebar className="flex h-full border-r-0" onNavigate={() => setIsSheetOpen(false)} />
             </SheetContent>
         </Sheet>
 

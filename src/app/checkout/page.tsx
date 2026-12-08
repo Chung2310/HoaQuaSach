@@ -1,4 +1,5 @@
 'use client';
+import { save } from '@/lib/api';
     
 import { useCart } from '@/lib/cart';
 import { useForm } from 'react-hook-form';
@@ -16,9 +17,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import Image from 'next/image';
-import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
-import { useFirestore } from '@/firebase';
+import { ProductImage } from '@/components/products/product-image';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { ShoppingCart } from 'lucide-react';
@@ -35,7 +34,6 @@ export default function CheckoutPage() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isClient, setIsClient] = useState(false);
-  const firestore = useFirestore();
   const router = useRouter();
 
   useEffect(() => {
@@ -48,7 +46,7 @@ export default function CheckoutPage() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    if (!firestore || cartItems.length === 0) return;
+    if (cartItems.length === 0) return;
     setIsSubmitting(true);
 
     const productSummary = cartItems.map(item => `${item.product.name} (x${item.quantity})`).join(', ');
@@ -63,7 +61,7 @@ export default function CheckoutPage() {
     formData.append('notes', values.notes || '');
     formData.append('productSummary', productSummary);
 
-    // --- Firestore Data ---
+    // --- API Data ---
     const orderData = {
       customerName: values.name,
       phone: values.phone,
@@ -72,15 +70,12 @@ export default function CheckoutPage() {
       productSummary,
       totalPrice,
       status: 'Pending' as const,
-      createdAt: serverTimestamp(),
     };
     
     try {
       // Perform both operations
-      const firestorePromise = addDoc(collection(firestore, 'orders'), orderData);
-      const sheetsPromise = fetch(scriptURL, { method: 'POST', body: formData });
-      
-      await Promise.all([firestorePromise, sheetsPromise]);
+      await save('orders', 'POST', orderData);
+      await fetch(scriptURL, { method: 'POST', body: formData }).catch(console.error);
       
       toast({
         title: 'Đặt hàng thành công!',
@@ -135,7 +130,7 @@ export default function CheckoutPage() {
                     {cartItems.map(item => (
                         <div key={item.product.id} className="flex justify-between items-center">
                             <div className="flex items-center gap-4">
-                                 <Image src={item.product.imageUrl} alt={item.product.name} width={56} height={56} className="rounded-md object-cover" />
+                                 <ProductImage product={item.product} width={56} height={56} className="rounded-md object-cover" />
                                  <div>
                                     <p className="font-medium">{item.product.name}</p>
                                     <p className="text-sm text-muted-foreground">Số lượng: {item.quantity}</p>

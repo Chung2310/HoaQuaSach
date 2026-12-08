@@ -1,12 +1,11 @@
 'use client';
+import { useUser } from '@/lib/session';
 
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useRouter } from 'next/navigation';
-import { signInWithEmailAndPassword } from 'firebase/auth';
-import { useAuth, useUser } from '@/firebase';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -22,10 +21,9 @@ const formSchema = z.object({
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const auth = useAuth();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
-  const { user, isUserLoading } = useUser();
+  const { user, isUserLoading, login } = useUser();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -40,10 +38,9 @@ export default function AdminLoginPage() {
   }, [user, isUserLoading, router]);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    if (!auth) return;
     setIsLoading(true);
     try {
-      await signInWithEmailAndPassword(auth, values.email, values.password);
+      await login(values.email, values.password);
       // useEffect sẽ xử lý việc chuyển hướng khi đăng nhập thành công
     } catch (error) {
       toast({
@@ -82,7 +79,7 @@ export default function AdminLoginPage() {
             <Image src="https://res.cloudinary.com/dxukxjf6w/image/upload/v1769160312/LOGO-SACH.COMPANY-FINAL-1_1_dazst9.png" alt="Sạch Mart Logo" width={100} height={25} />
             <CardTitle className="text-2xl">Admin</CardTitle>
           </div>
-          <CardDescription>Đăng nhập vào bảng điều khiển. <br/>Sử dụng tài khoản đã tạo trên Firebase.</CardDescription>
+          <CardDescription>Đăng nhập vào bảng điều khiển bằng email và mật khẩu quản trị đã cấu hình.</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>

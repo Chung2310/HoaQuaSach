@@ -1,7 +1,6 @@
 'use client';
-import { useState, useEffect } from 'react';
-import { collection, onSnapshot, query, orderBy, doc, updateDoc, deleteDoc } from 'firebase/firestore';
-import { useFirestore, useMemoFirebase } from '@/firebase';
+import { save, useResource } from '@/lib/api';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Table,
@@ -49,7 +48,6 @@ import {
 import { OrderForm } from '@/components/admin/order-form';
 import { MoreHorizontal, Trash2, Edit } from 'lucide-react';
 
-
 const statusColors: { [key in Order['status']]: string } = {
   Pending: 'bg-yellow-100 text-yellow-800 border-yellow-200',
   Processing: 'bg-blue-100 text-blue-800 border-blue-200',
@@ -67,42 +65,16 @@ const statusTexts: { [key in Order['status']]: string } = {
 };
 
 export default function ManageOrdersPage() {
-  const [orders, setOrders] = useState<Order[]>([]);
-  const [loading, setLoading] = useState(true);
+  const {data: orders, loading} = useResource<Order[]>('orders', []);
   const [orderToDelete, setOrderToDelete] = useState<Order | null>(null);
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const firestore = useFirestore();
   const { toast } = useToast();
 
-  const ordersQuery = useMemoFirebase(() => {
-    if (!firestore) return null;
-    return query(collection(firestore, 'orders'), orderBy('createdAt', 'desc'));
-  }, [firestore]);
-
-  useEffect(() => {
-    if (!ordersQuery) return;
-    const unsubscribe = onSnapshot(ordersQuery, (snapshot) => {
-      const orderData = snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data(),
-        createdAt: doc.data().createdAt?.toDate()
-      } as Order));
-      setOrders(orderData);
-      setLoading(false);
-    }, (error) => {
-        console.error("Error fetching orders:", error);
-        setLoading(false);
-        toast({ title: 'Lỗi', description: 'Không thể tải danh sách đơn hàng.', variant: 'destructive' });
-    });
-    return () => unsubscribe();
-  }, [ordersQuery, toast]);
-
   const handleStatusChange = async (orderId: string, newStatus: Order['status']) => {
-    if(!firestore) return;
-    const orderRef = doc(firestore, 'orders', orderId);
+    const orderRef = 'orders/' + encodeURIComponent(orderId);
     try {
-      await updateDoc(orderRef, { status: newStatus });
+      await save(orderRef, 'PATCH', { status: newStatus });
       toast({ title: 'Thành công', description: 'Trạng thái đơn hàng đã được cập nhật.' });
     } catch (error) {
       console.error('Error updating status:', error);
@@ -120,11 +92,10 @@ export default function ManageOrdersPage() {
     setSelectedOrder(null);
   };
 
-
   const handleDelete = async () => {
-    if (!orderToDelete || !firestore) return;
+    if (!orderToDelete) return;
     try {
-        await deleteDoc(doc(firestore, 'orders', orderToDelete.id));
+        await save('orders/' + encodeURIComponent(orderToDelete.id), 'DELETE');
         toast({ title: 'Thành công', description: 'Đơn hàng đã được xóa.' });
     } catch (error) {
         console.error('Error deleting order:', error);
@@ -133,7 +104,6 @@ export default function ManageOrdersPage() {
         setOrderToDelete(null);
     }
   };
-
 
   return (
     <div>
@@ -197,7 +167,7 @@ export default function ManageOrdersPage() {
                     </Select>
                   </TableCell>
                   <TableCell className="text-right">
-                    <DropdownMenu>
+                    <DropdownMenu modal={false}>
                       <DropdownMenuTrigger asChild>
                         <Button variant="ghost" className="h-8 w-8 p-0">
                           <span className="sr-only">Mở menu</span>

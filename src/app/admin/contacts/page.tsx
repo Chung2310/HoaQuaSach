@@ -1,8 +1,7 @@
 'use client';
+import { useResource } from '@/lib/api';
 
-import { useState, useEffect, useMemo } from 'react';
-import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
-import { useFirestore, useMemoFirebase } from '@/firebase';
+
 import type { Contact } from '@/lib/types';
 import {
   Table,
@@ -17,29 +16,7 @@ import { format } from 'date-fns';
 import { vi } from 'date-fns/locale';
 
 export default function ViewContactsPage() {
-  const [contacts, setContacts] = useState<Contact[]>([]);
-  const [loading, setLoading] = useState(true);
-  const firestore = useFirestore();
-
-  const contactsQuery = useMemoFirebase(() => {
-    if (!firestore) return null;
-    return query(collection(firestore, 'contacts'), orderBy('createdAt', 'desc'));
-  }, [firestore]);
-
-
-  useEffect(() => {
-    if (!contactsQuery) return;
-    const unsubscribe = onSnapshot(contactsQuery, (snapshot) => {
-      const contactData = snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data(),
-        createdAt: doc.data().createdAt?.toDate() // Convert Firestore Timestamp to Date
-      } as Contact));
-      setContacts(contactData);
-      setLoading(false);
-    });
-    return () => unsubscribe();
-  }, [contactsQuery]);
+  const {data: contacts, loading} = useResource<Contact[]>('contacts', []);
 
   return (
     <div>
@@ -71,8 +48,8 @@ export default function ViewContactsPage() {
                     {contact.createdAt ? format(new Date(contact.createdAt as any), 'PPP, p', { locale: vi }) : '...'}
                   </TableCell>
                   <TableCell className="font-medium">{contact.name}</TableCell>
-                  <TableCell>{contact.email}</TableCell>
-                  <TableCell className="max-w-md truncate">{contact.message}</TableCell>
+                  <TableCell><a className="text-primary hover:underline" href={`mailto:${contact.email}`}>{contact.email}</a></TableCell>
+                  <TableCell className="max-w-md truncate" title={contact.message}>{contact.message}</TableCell>
                 </TableRow>
               ))
             ) : (

@@ -1,8 +1,8 @@
+import { SessionProvider } from '@/lib/session';
 
 import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
-import { FirebaseClientProvider } from '@/firebase';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Toaster } from '@/components/ui/toaster';
@@ -46,14 +46,14 @@ export default function RootLayout({
         )}
         suppressHydrationWarning={true}
       >
-        <FirebaseClientProvider>
+        <SessionProvider>
           <CartProviderWrapper>
             <LayoutBody>
               {children}
             </LayoutBody>
             <Toaster />
           </CartProviderWrapper>
-        </FirebaseClientProvider>
+        </SessionProvider>
       </body>
     </html>
   );

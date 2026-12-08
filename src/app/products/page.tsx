@@ -1,6 +1,8 @@
 'use client';
+import { useResource } from '@/lib/api';
 
 import { useState, useEffect, useMemo, Suspense } from 'react';
+import { ProductImage } from '@/components/products/product-image';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -27,8 +29,6 @@ import {
 import { Checkbox } from '@/components/ui/checkbox';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
-import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
-import { useFirestore, useMemoFirebase } from '@/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
@@ -131,9 +131,8 @@ const ProductCard = ({ product }: { product: Product }) => {
           href={`/products/${product.id}`}
           className="relative aspect-square overflow-hidden bg-gray-100 dark:bg-white/5"
         >
-          <Image
-            src={product.imageUrl}
-            alt={product.name}
+          <ProductImage
+            product={product}
             fill
             className="object-cover group-hover:scale-110 transition-transform duration-500"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
@@ -210,11 +209,9 @@ const ProductSkeletonCard = () => (
 );
 
 function ProductsPageContent() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
+  const {data: products, loading} = useResource<Product[]>('products', []);
   const [searchQuery, setSearchQuery] = useState('');
   const [sortOrder, setSortOrder] = useState('popular');
-  const firestore = useFirestore();
   const searchParams = useSearchParams();
 
   // Filter state
@@ -243,26 +240,6 @@ function ProductsPageContent() {
       }
     }
   }, [searchParams]);
-
-  const productsQuery = useMemoFirebase(() => {
-    if (!firestore) return null;
-    return query(collection(firestore, 'products'), orderBy('createdAt', 'desc'));
-  }, [firestore]);
-
-  useEffect(() => {
-    if (!productsQuery) return;
-
-    const unsubscribe = onSnapshot(productsQuery, (snapshot) => {
-      const prods = snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data(),
-        createdAt: doc.data().createdAt?.toDate()
-      } as Product));
-      setProducts(prods);
-      setLoading(false);
-    });
-    return () => unsubscribe();
-  }, [productsQuery]);
 
   const filteredProducts = useMemo(() => {
     let tempProducts = [...products];
@@ -322,7 +299,6 @@ function ProductsPageContent() {
         }
       }
 
-
       // If categories are the same, apply the user-selected secondary sort.
       switch (sortOrder) {
         case 'price-asc':
@@ -340,7 +316,6 @@ function ProductsPageContent() {
 
     return tempProducts;
   }, [searchQuery, products, selectedCategories, selectedPriceRange, sortOrder]);
-
 
   const clearFilters = () => {
     setSelectedCategories([]);
@@ -382,7 +357,6 @@ function ProductsPageContent() {
       return [1, '...', currentPage - 1, currentPage, currentPage + 1, '...', totalPages];
   };
   // --- END PAGINATION LOGIC ---
-
 
   return (
     <>

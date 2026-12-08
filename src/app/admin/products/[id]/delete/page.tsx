@@ -1,23 +1,19 @@
 'use client';
+import { save, request } from '@/lib/api';
 
 import { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
-import { doc, getDoc, deleteDoc } from 'firebase/firestore';
-import { getStorage, ref, deleteObject } from 'firebase/storage';
-import { useFirestore } from '@/firebase';
 import type { Product } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
-import Image from 'next/image';
+import { ProductImage } from '@/components/products/product-image';
 
 export default function DeleteProductPage() {
   const router = useRouter();
   const params = useParams();
   const { id } = params;
-  const firestore = useFirestore();
-  const storage = getStorage();
   const { toast } = useToast();
 
   const [product, setProduct] = useState<Product | null>(null);
@@ -25,13 +21,13 @@ export default function DeleteProductPage() {
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    if (!firestore || !id) return;
+    if (!id) return;
     const fetchProduct = async () => {
       try {
-        const docRef = doc(firestore, 'products', id as string);
-        const docSnap = await getDoc(docRef);
-        if (docSnap.exists()) {
-          setProduct({ id: docSnap.id, ...docSnap.data() } as Product);
+        const docRef = 'products/' + encodeURIComponent(id as string);
+        const record = await request<Product>(docRef);
+        if (record) {
+          setProduct(record);
         } else {
           toast({ title: 'Lỗi', description: 'Không tìm thấy sản phẩm.', variant: 'destructive' });
           router.push('/admin/products');
@@ -43,25 +39,14 @@ export default function DeleteProductPage() {
       }
     };
     fetchProduct();
-  }, [firestore, id, router, toast]);
+  }, [id, router, toast]);
 
   const handleDelete = async () => {
-    if (!product || !firestore) return;
+    if (!product) return;
     setIsDeleting(true);
     try {
-      // Delete document from Firestore
-      await deleteDoc(doc(firestore, 'products', product.id));
-
-      // Delete image from Storage only if it's a Firebase Storage URL
-      if (product.imageUrl && product.imageUrl.includes('firebasestorage.googleapis.com')) {
-        const imageRef = ref(storage, product.imageUrl);
-        await deleteObject(imageRef).catch((err) => {
-          // It's okay if the object doesn't exist, but log other errors.
-          if (err.code !== 'storage/object-not-found') {
-            console.warn('Could not delete image from storage:', err);
-          }
-        });
-      }
+      // Delete document from API
+      await save('products/' + encodeURIComponent(product.id), 'DELETE');
 
       toast({ title: 'Thành công', description: `Sản phẩm "${product.name}" đã được xóa.` });
       router.push('/admin/products');
@@ -88,9 +73,8 @@ export default function DeleteProductPage() {
             </div>
           ) : product ? (
             <div className="flex items-center space-x-4">
-              <Image
-                src={product.imageUrl}
-                alt={product.name}
+              <ProductImage
+                product={product}
                 width={80}
                 height={80}
                 className="rounded-lg object-cover"

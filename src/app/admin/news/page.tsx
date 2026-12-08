@@ -1,8 +1,6 @@
 'use client';
-import { useState, useEffect, useMemo } from 'react';
-import { collection, onSnapshot, query, orderBy, deleteDoc, doc } from 'firebase/firestore';
-import { useFirestore, useMemoFirebase } from '@/firebase';
-import { getStorage, deleteObject, ref } from 'firebase/storage';
+import { save, useResource } from '@/lib/api';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { NewsForm } from '@/components/admin/news-form';
@@ -22,34 +20,13 @@ import {
 } from "@/components/ui/alert-dialog"
 
 export default function ManageNewsPage() {
-  const [news, setNews] = useState<NewsArticle[]>([]);
-  const [loading, setLoading] = useState(true);
+  const {data: news, loading} = useResource<NewsArticle[]>('news', []);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [selectedArticle, setSelectedArticle] = useState<NewsArticle | null>(null);
   const [articleToDelete, setArticleToDelete] = useState<NewsArticle | null>(null);
-  const firestore = useFirestore();
-  const storage = getStorage();
 
   const { toast } = useToast();
   
-  const newsQuery = useMemoFirebase(() => {
-    if (!firestore) return null;
-    return query(collection(firestore, 'news'), orderBy('createdAt', 'desc'));
-  }, [firestore]);
-
-  useEffect(() => {
-    if (!newsQuery) return;
-    const unsubscribe = onSnapshot(newsQuery, (snapshot) => {
-      const articles = snapshot.docs.map(doc => ({ 
-        id: doc.id, 
-        ...doc.data(),
-        createdAt: doc.data().createdAt?.toDate() // Convert Firestore Timestamp to Date
-      } as NewsArticle));
-      setNews(articles);
-      setLoading(false);
-    });
-    return () => unsubscribe();
-  }, [newsQuery]);
 
   const handleEdit = (article: NewsArticle) => {
     setSelectedArticle(article);
@@ -57,21 +34,10 @@ export default function ManageNewsPage() {
   };
 
   const handleDelete = async () => {
-    if (!articleToDelete || !firestore) return;
+    if (!articleToDelete) return;
 
     try {
-      await deleteDoc(doc(firestore, 'news', articleToDelete.id));
-
-      // Delete image from Storage only if it's a Firebase Storage URL
-      if (articleToDelete.imageUrl && articleToDelete.imageUrl.includes('firebasestorage.googleapis.com')) {
-        const imageRef = ref(storage, articleToDelete.imageUrl);
-        await deleteObject(imageRef).catch(err => {
-            // It's okay if the object doesn't exist, but log other errors.
-            if(err.code !== 'storage/object-not-found') {
-                console.warn('Could not delete image from storage:', err);
-            }
-        });
-      }
+      await save('news/' + encodeURIComponent(articleToDelete.id), 'DELETE');
 
       toast({ title: 'Thành công', description: 'Bài viết đã được xóa.' });
     } catch (error) {
@@ -98,7 +64,7 @@ export default function ManageNewsPage() {
               Thêm Tin tức
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[725px]">
+          <DialogContent className="sm:max-w-[725px] max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>{selectedArticle ? 'Chỉnh sửa Tin tức' : 'Thêm Tin tức mới'}</DialogTitle>
             </DialogHeader>

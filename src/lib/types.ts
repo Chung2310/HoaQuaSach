@@ -1,4 +1,3 @@
-import type { Timestamp } from 'firebase/firestore';
 
 export interface Product {
   id: string;
@@ -7,7 +6,7 @@ export interface Product {
   description: string;
   category: string;
   imageUrl: string;
-  createdAt?: Timestamp;
+  createdAt?: Date;
   origin?: string;
   isNew?: boolean;
   discount?: number;
@@ -22,7 +21,7 @@ export interface NewsArticle {
   content: string;
   imageUrl: string;
   author: string;
-  createdAt: Timestamp | Date;
+  createdAt: Date;
 }
 
 export interface Contact {
@@ -30,7 +29,7 @@ export interface Contact {
   name: string;
   email: string;
   message: string;
-  createdAt: Timestamp | Date;
+  createdAt: Date;
 }
 
 export interface Order {
@@ -42,5 +41,5 @@ export interface Order {
   productSummary: string;
   totalPrice: number;
   status: 'Pending' | 'Processing' | 'Shipped' | 'Completed' | 'Cancelled';
-  createdAt: Timestamp | Date;
+  createdAt: Date;
 }

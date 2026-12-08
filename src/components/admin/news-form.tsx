@@ -1,4 +1,7 @@
 'use client';
+import { ImageWithFallback } from '@/components/image-with-fallback';
+import { save, uploadImage } from '@/lib/api';
+import { useUser } from '@/lib/session';
 
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -16,9 +19,6 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import type { NewsArticle } from '@/lib/types';
-import { addDoc, collection, doc, serverTimestamp, updateDoc } from 'firebase/firestore';
-import { useFirestore, useUser } from '@/firebase';
-import { getStorage, getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import { useState } from 'react';
 import { translateToVietnamese } from '@/ai/flows/translate-to-vietnamese';
 import { Languages } from 'lucide-react';
@@ -39,8 +39,6 @@ export function NewsForm({ article, onFinished }: NewsFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isTranslating, setIsTranslating] = useState(false);
   const { user, isUserLoading } = useUser();
-  const firestore = useFirestore();
-  const storage = getStorage();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -71,7 +69,6 @@ export function NewsForm({ article, onFinished }: NewsFormProps) {
     }
   }
 
-
   async function onSubmit(values: z.infer<typeof formSchema>) {
     if (!user) {
       toast({ title: 'Chưa xác thực', description: 'Vui lòng đăng nhập để thực hiện thao tác này.', variant: 'destructive' });
@@ -82,9 +79,7 @@ export function NewsForm({ article, onFinished }: NewsFormProps) {
       let imageUrl = article?.imageUrl || '';
       if (values.image && values.image.length > 0) {
         const file = values.image[0] as File;
-        const storageRef = ref(storage, `news/${Date.now()}_${file.name}`);
-        await uploadBytes(storageRef, file);
-        imageUrl = await getDownloadURL(storageRef);
+        imageUrl = await uploadImage(file);
       } else if (!article) {
         toast({ title: 'Thiếu hình ảnh', description: 'Vui lòng chọn hình ảnh cho bài viết mới.', variant: 'destructive'});
         setIsSubmitting(false);
@@ -100,21 +95,18 @@ export function NewsForm({ article, onFinished }: NewsFormProps) {
 
       if (article) {
         // Update existing article
-        const articleRef = doc(firestore, 'news', article.id);
-        await updateDoc(articleRef, articleData);
+        const articleRef = 'news/' + encodeURIComponent(article.id);
+        await save(articleRef, 'PATCH', articleData);
         toast({ title: 'Thành công', description: 'Bài viết đã được cập nhật.' });
       } else {
         // Add new article
-        await addDoc(collection(firestore, 'news'), {
-          ...articleData,
-          createdAt: serverTimestamp(),
-        });
+        await save('news', 'POST', articleData);
         toast({ title: 'Thành công', description: 'Bài viết mới đã được thêm.' });
       }
       onFinished();
     } catch (error) {
       console.error('Error submitting form: ', error);
-      toast({ title: 'Có lỗi xảy ra', description: 'Không thể lưu bài viết.', variant: 'destructive' });
+      toast({ title: 'Có lỗi xảy ra', description: error instanceof Error ? error.message : 'Không thể lưu bài viết.', variant: 'destructive' });
     } finally {
       setIsSubmitting(false);
     }
@@ -158,12 +150,12 @@ export function NewsForm({ article, onFinished }: NewsFormProps) {
             <FormItem>
               <FormLabel>Hình ảnh</FormLabel>
               <FormControl>
-                <Input type="file" accept="image/*" onChange={e => onChange(e.target.files)} {...rest} />
+                <Input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={e => onChange(e.target.files)} {...rest} />
               </FormControl>
                {article?.imageUrl && !value && (
                 <div className='mt-2 text-sm text-muted-foreground'>
                   <p>Hình ảnh hiện tại:</p>
-                  <img src={article.imageUrl} alt="current" className="h-20 w-20 rounded-md object-cover mt-1" />
+                  <ImageWithFallback src={article.imageUrl} alt={article.title} width={80} height={80} className="h-20 w-20 rounded-md object-cover mt-1" />
                 </div>
               )}
               <FormMessage />

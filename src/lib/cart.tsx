@@ -14,7 +14,7 @@ import {
   SheetClose,
 } from '@/components/ui/sheet';
 import { ShoppingCart, Trash2, Plus, Minus } from 'lucide-react';
-import Image from 'next/image';
+import { ProductImage } from '@/components/products/product-image';
 import Link from 'next/link';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
@@ -131,7 +131,7 @@ export function CartSheet() {
               <div className="flex flex-col gap-4 px-6">
                 {cartItems.map(item => (
                   <div key={item.product.id} className="flex items-start gap-4">
-                    <Image src={item.product.imageUrl} alt={item.product.name} width={64} height={64} className="rounded-lg object-cover flex-shrink-0" />
+                    <ProductImage product={item.product} width={64} height={64} className="rounded-lg object-cover flex-shrink-0" />
                     <div className="flex-1">
                       <h4 className="font-medium text-sm">{item.product.name}</h4>
                       <p className="text-sm text-primary font-semibold">{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(item.product.price)}</p>

@@ -1,24 +1,15 @@
 'use client';
+import { useResource } from '@/lib/api';
 
-import { useState, useEffect, use } from 'react';
-import Image from 'next/image';
+import { use } from 'react';
+import { ImageWithFallback } from '@/components/image-with-fallback';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import {
-  collection,
-  doc,
-  getDoc,
-  getDocs,
-  limit,
-  query,
-  where,
-} from 'firebase/firestore';
 import { format } from 'date-fns';
 import { vi } from 'date-fns/locale';
 import { Calendar, User, ArrowLeft } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useFirestore } from '@/firebase';
 import type { NewsArticle } from '@/lib/types';
 
 export default function NewsDetailPage({
@@ -26,51 +17,9 @@ export default function NewsDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const [article, setArticle] = useState<NewsArticle | null>(null);
-  const [relatedNews, setRelatedNews] = useState<NewsArticle[]>([]);
-  const [loading, setLoading] = useState(true);
   const { id } = use(params);
-  const firestore = useFirestore();
-
-  useEffect(() => {
-    if (!id || !firestore) return;
-
-    const fetchArticle = async () => {
-      setLoading(true);
-      const articleRef = doc(firestore, 'news', id);
-      const articleSnap = await getDoc(articleRef);
-
-      if (articleSnap.exists()) {
-        const articleData = {
-          id: articleSnap.id,
-          ...articleSnap.data(),
-          createdAt: articleSnap.data().createdAt?.toDate(),
-        } as NewsArticle;
-        setArticle(articleData);
-
-        const relatedQuery = query(
-          collection(firestore, 'news'),
-          where('__name__', '!=', articleData.id),
-          limit(2)
-        );
-        const relatedSnap = await getDocs(relatedQuery);
-        const related = relatedSnap.docs.map(
-          (doc) =>
-            ({
-              id: doc.id,
-              ...doc.data(),
-              createdAt: doc.data().createdAt?.toDate(),
-            } as NewsArticle)
-        );
-        setRelatedNews(related);
-      } else {
-        console.error('No such document!');
-      }
-      setLoading(false);
-    };
-
-    fetchArticle();
-  }, [id, firestore]);
+  const {data: article, loading} = useResource<NewsArticle | null>('news/' + encodeURIComponent(id), null);
+  const {data: relatedNews} = useResource<NewsArticle[]>('news?limit=2&exclude=' + encodeURIComponent(id), []);
 
   if (loading) {
     return (
@@ -133,7 +82,7 @@ export default function NewsDetailPage({
           </div>
 
           <div className="relative w-full h-96 rounded-lg overflow-hidden shadow-lg mb-8">
-            <Image
+            <ImageWithFallback
               src={article.imageUrl}
               alt={article.title}
               fill
@@ -162,7 +111,7 @@ export default function NewsDetailPage({
                     <Card className="overflow-hidden h-full transition-shadow duration-300 group-hover:shadow-xl">
                       <CardContent className="p-0">
                         <div className="relative w-full h-48">
-                          <Image
+                          <ImageWithFallback
                             src={item.imageUrl}
                             alt={item.title}
                             fill
