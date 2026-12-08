@@ -23,6 +23,9 @@ export default function AboutPage() {
                   alt={heroImage.description}
                   fill
                   className="object-cover"
+                  priority
+                  sizes="(max-width: 768px) 100vw, 1280px"
+                  unoptimized
                   data-ai-hint={heroImage.imageHint}
                 />
               )}
