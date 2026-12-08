@@ -17,7 +17,6 @@ Trên máy mới, sao chép `.env.example` thành `.env` tại thư mục gốc,
 - **Cloudinary** — điền `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` và `CLOUDINARY_API_SECRET` của cửa hàng. API tải ảnh và lệnh nhập ảnh dùng chung cấu hình này.
 - **Quản trị** — đặt `ADMIN_EMAIL` và `ADMIN_PASSWORD` (ít nhất 6 ký tự).
 - **Cổng ứng dụng** — đặt `PORT=9002` cho cả giao diện và API.
-- **Dịch mô tả sản phẩm** — điền `GEMINI_API_KEY` để dùng tính năng dịch bằng Gemini.
 
 Chạy giao diện và API bằng một lệnh:
 
@@ -45,7 +44,7 @@ Trong **Repository → Settings → Secrets and variables → Actions**, thêm c
 - `SSH_HOST_PROD`, `SSH_USER_PROD`, `SSH_KEY_PROD`; `SSH_PORT_PROD` tùy chọn — VPS production.
 - `ENV_FILE_PROD` — toàn bộ nội dung `.env` dùng cho production.
 
-Nên lưu các giá trị này dưới dạng **Secrets**. Mỗi `ENV_FILE` cần có ít nhất `MONGODB_URI`, `ADMIN_EMAIL` và `ADMIN_PASSWORD`; thêm các biến Cloudinary và Gemini cần dùng. Dùng cơ sở dữ liệu riêng cho staging và production. Workflow tạo file `.env` trên VPS với quyền chỉ chủ sở hữu đọc/ghi, rồi mount read-only vào container.
+Nên lưu các giá trị này dưới dạng **Secrets**. Mỗi `ENV_FILE` cần có ít nhất `MONGODB_URI`, `ADMIN_EMAIL` và `ADMIN_PASSWORD`, cùng các biến Cloudinary cần dùng. Dùng cơ sở dữ liệu riêng cho staging và production. Workflow tạo file `.env` trên VPS với quyền chỉ chủ sở hữu đọc/ghi, rồi mount read-only vào container.
 
 VPS cần Docker Engine, Docker Compose v2 và cho phép truy cập cổng ứng dụng. Workflow dùng chung Docker network `default_network` như ERP, tự tạo network nếu VPS chưa có. Mặc định ứng dụng dùng cổng `9002`; nếu staging và production nằm cùng VPS, đặt `PORT` khác nhau trong từng secret `.env` (ví dụ `9002` và `9003`). Workflow đăng nhập GHCR để kéo image, chờ health check API thành công rồi mới báo deploy hoàn tất. Image được gắn tag theo nhánh và commit SHA.
 

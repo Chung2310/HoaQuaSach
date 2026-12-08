@@ -9,7 +9,6 @@ coverage
 .git
 .github
 .cache
-.genkit
 firebase-backup
 uploads
 logs

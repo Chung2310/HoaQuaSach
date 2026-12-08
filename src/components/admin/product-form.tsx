@@ -26,8 +26,6 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import type { Product } from '@/lib/types';
 import { useState } from 'react';
-import { translateToVietnamese } from '@/ai/flows/translate-to-vietnamese';
-import { Languages } from 'lucide-react';
 import { ProductImage } from '@/components/products/product-image';
 
 const formSchema = z.object({
@@ -50,7 +48,6 @@ interface ProductFormProps {
 export function ProductForm({ product, onFinished }: ProductFormProps) {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isTranslating, setIsTranslating] = useState(false);
   const { user, isUserLoading } = useUser();
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -67,26 +64,6 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
       image: null,
     },
   });
-
-  async function handleTranslate() {
-    const description = form.getValues('description');
-    if (!description) {
-      toast({ title: 'Chưa có mô tả', description: 'Vui lòng nhập mô tả trước khi dịch.', variant: 'destructive' });
-      return;
-    }
-    setIsTranslating(true);
-    try {
-      const result = await translateToVietnamese({ text: description });
-      if (result.translatedText) {
-        form.setValue('description', result.translatedText);
-        toast({ title: 'Dịch thành công!', description: 'Mô tả đã được dịch sang tiếng Việt.' });
-      }
-    } catch (error) {
-      toast({ title: 'Lỗi dịch', description: 'Không thể dịch văn bản. Vui lòng thử lại.', variant: 'destructive' });
-    } finally {
-      setIsTranslating(false);
-    }
-  }
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     if (!user) {
@@ -243,13 +220,7 @@ export function ProductForm({ product, onFinished }: ProductFormProps) {
           name="description"
           render={({ field }) => (
             <FormItem>
-              <div className="flex justify-between items-center">
-                <FormLabel>Mô tả</FormLabel>
-                <Button type="button" variant="ghost" size="sm" onClick={handleTranslate} disabled={isTranslating}>
-                  <Languages className="mr-2 h-4 w-4" />
-                  {isTranslating ? 'Đang dịch...' : 'Dịch sang tiếng Việt'}
-                </Button>
-              </div>
+              <FormLabel>Mô tả</FormLabel>
               <FormControl><Textarea placeholder="Mô tả chi tiết về sản phẩm..." {...field} className="min-h-[100px]" /></FormControl>
               <FormMessage />
             </FormItem>

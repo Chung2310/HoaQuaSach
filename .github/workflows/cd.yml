@@ -145,7 +145,7 @@ jobs:
             cd "$TARGET_DIR"
 
             test -n "$ENV_FILE_CONTENT"
-            printf '%s\n' "$ENV_FILE_CONTENT" > .env
+            printf '%s\n' "$ENV_FILE_CONTENT" | sed '/^[[:space:]]*GEMINI_API_KEY[[:space:]]*=/d' > .env
             chmod 600 .env
             for key in MONGODB_URI ADMIN_EMAIL ADMIN_PASSWORD; do
               if ! grep -Eq "^${key}=.+" .env; then
@@ -226,7 +226,7 @@ jobs:
             cd "$TARGET_DIR"
 
             test -n "$ENV_FILE_CONTENT"
-            printf '%s\n' "$ENV_FILE_CONTENT" > .env
+            printf '%s\n' "$ENV_FILE_CONTENT" | sed '/^[[:space:]]*GEMINI_API_KEY[[:space:]]*=/d' > .env
             chmod 600 .env
             for key in MONGODB_URI ADMIN_EMAIL ADMIN_PASSWORD; do
               if ! grep -Eq "^${key}=.+" .env; then

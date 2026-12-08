@@ -20,8 +20,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import type { NewsArticle } from '@/lib/types';
 import { useState } from 'react';
-import { translateToVietnamese } from '@/ai/flows/translate-to-vietnamese';
-import { Languages } from 'lucide-react';
 
 const formSchema = z.object({
   title: z.string().min(5, 'Tiêu đề phải có ít nhất 5 ký tự.'),
@@ -37,7 +35,6 @@ interface NewsFormProps {
 export function NewsForm({ article, onFinished }: NewsFormProps) {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isTranslating, setIsTranslating] = useState(false);
   const { user, isUserLoading } = useUser();
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -49,26 +46,6 @@ export function NewsForm({ article, onFinished }: NewsFormProps) {
     },
   });
   
-  async function handleTranslate() {
-    const content = form.getValues('content');
-    if (!content) {
-      toast({ title: 'Chưa có nội dung', description: 'Vui lòng nhập nội dung trước khi dịch.', variant: 'destructive' });
-      return;
-    }
-    setIsTranslating(true);
-    try {
-      const result = await translateToVietnamese({ text: content });
-      if (result.translatedText) {
-        form.setValue('content', result.translatedText);
-        toast({ title: 'Dịch thành công!', description: 'Nội dung đã được dịch sang tiếng Việt.' });
-      }
-    } catch (error) {
-      toast({ title: 'Lỗi dịch', description: 'Không thể dịch văn bản. Vui lòng thử lại.', variant: 'destructive' });
-    } finally {
-      setIsTranslating(false);
-    }
-  }
-
   async function onSubmit(values: z.infer<typeof formSchema>) {
     if (!user) {
       toast({ title: 'Chưa xác thực', description: 'Vui lòng đăng nhập để thực hiện thao tác này.', variant: 'destructive' });
@@ -131,13 +108,7 @@ export function NewsForm({ article, onFinished }: NewsFormProps) {
           name="content"
           render={({ field }) => (
             <FormItem>
-                <div className="flex justify-between items-center">
-                    <FormLabel>Nội dung</FormLabel>
-                    <Button type="button" variant="ghost" size="sm" onClick={handleTranslate} disabled={isTranslating}>
-                      <Languages className="mr-2 h-4 w-4" />
-                      {isTranslating ? 'Đang dịch...' : 'Dịch sang tiếng Việt'}
-                    </Button>
-                </div>
+                <FormLabel>Nội dung</FormLabel>
               <FormControl><Textarea placeholder="Nội dung chi tiết của bài viết..." {...field} className="min-h-[200px]" /></FormControl>
               <FormMessage />
             </FormItem>
