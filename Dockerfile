@@ -35,8 +35,6 @@ COPY --from=builder --chown=node:node /app/next.config.mjs ./next.config.mjs
 
 USER node
 
-EXPOSE 9002
-
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
   CMD ["node", "-e", "const p=process.env['PORT']||9002;fetch('http://127.0.0.1:'+p+'/api/products').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
 
