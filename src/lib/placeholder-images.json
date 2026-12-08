@@ -3,13 +3,13 @@
     {
       "id": "sach_mart_hero",
       "description": "A field of fresh, ripe strawberries ready for harvest",
-      "imageUrl": "https://res.cloudinary.com/dxukxjf6w/image/upload/v1769160855/pexels-pixabay-68525_om0wym.jpg",
+      "imageUrl": "/landing/hero.webp",
       "imageHint": "strawberry field"
     },
     {
       "id": "sach_mart_cat_gift",
       "description": "Beautifully arranged fruit gift basket with ribbons",
-      "imageUrl": "https://images.unsplash.com/photo-1613061527119-56ad37b8a581?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmcnVpdCUyMGJhc2tldHxlbnwwfHx8fDE3NjgzNTY2MzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/landing/gift.webp",
       "imageHint": "fruit basket"
     },
     {
@@ -21,25 +21,25 @@
     {
       "id": "sach_mart_farmer",
       "description": "Close-up of various fresh fruits",
-      "imageUrl": "https://images.unsplash.com/photo-1619566636858-adf3ef46400b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxmcnVpdHxlbnwwfHx8fDE3NzA0MjcxMDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/landing/farmer.webp",
       "imageHint": "fresh fruit"
     },
     {
       "id": "sach_mart_customer1",
       "description": "Avatar of a smiling customer woman",
-      "imageUrl": "https://images.unsplash.com/photo-1612994451093-c6791c8989cd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzbWlsaW5nJTIwd29tYW58ZW58MHx8fHwxNzY4MzIxNDg1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/landing/customer-1.webp",
       "imageHint": "smiling woman"
     },
     {
       "id": "sach_mart_customer2",
       "description": "Avatar of a smiling customer man",
-      "imageUrl": "https://images.unsplash.com/photo-1614023342667-6f060e9d1e04?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzbWlsaW5nJTIwbWFufGVufDB8fHx8fDE3NjgyODMzNDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/landing/customer-2.webp",
       "imageHint": "smiling man"
     },
     {
       "id": "sach_mart_customer3",
       "description": "Avatar of a smiling young woman",
-      "imageUrl": "https://images.unsplash.com/photo-1621903570450-b6750dce9350?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8eW91bmclMjB3b21hbnxlbnwwfHx8fDE3NjgzNTE0OTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/landing/customer-3.webp",
       "imageHint": "young woman"
     },
     {
@@ -75,18 +75,18 @@
     {
       "id": "sach_mart_cat_fresh_fruit",
       "description": "A variety of fresh fruits like apples, oranges, and grapes.",
-      "imageUrl": "https://res.cloudinary.com/dxukxjf6w/image/upload/v1769158289/pngtree-many-fruits-are-placed-next-to-each-other-in-different-piles-image_2972213_zndswv.jpg"
+      "imageUrl": "/landing/fresh-fruit.webp"
     },
     {
       "id": "sach_mart_cat_vegetables",
       "description": "A collection of fresh vegetables like carrots, broccoli, and tomatoes.",
-      "imageUrl": "https://images.unsplash.com/photo-1590779033100-9f60a05a013d?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "/landing/vegetables.webp",
       "imageHint": "fresh vegetables"
     },
     {
       "id": "sach_mart_cat_protein",
       "description": "Assortment of fresh meat, fish, and eggs.",
-      "imageUrl": "https://images.unsplash.com/photo-1551028150-64b9f398f678?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "/landing/protein.webp",
       "imageHint": "meat fish"
     },
     {

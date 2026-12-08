@@ -37,6 +37,8 @@ export default function Home() {
                   fill
                   className="object-cover"
                   priority
+                  sizes="(max-width: 1280px) 100vw, 1280px"
+                  unoptimized
                   data-ai-hint={heroImage.imageHint}
                 />
               )}
@@ -74,7 +76,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             <Link href="/products?category=Trái%20cây%20tươi" className="group relative aspect-[4/5] overflow-hidden rounded-xl bg-gray-100">
-              {categoryImages.fresh_fruit && <Image src={categoryImages.fresh_fruit.imageUrl} alt={categoryImages.fresh_fruit.description} width={400} height={500} className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.fresh_fruit.imageHint}/>}
+              {categoryImages.fresh_fruit && <Image src={categoryImages.fresh_fruit.imageUrl} alt={categoryImages.fresh_fruit.description} width={400} height={500} sizes="(max-width: 768px) 50vw, 25vw" unoptimized className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.fresh_fruit.imageHint}/>}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               <div className="absolute bottom-0 p-4 w-full">
                 <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors">Trái cây tươi</h3>
@@ -82,7 +84,7 @@ export default function Home() {
               </div>
             </Link>
             <Link href="/products?category=Rau%20củ%20quả" className="group relative aspect-[4/5] overflow-hidden rounded-xl bg-gray-100">
-              {categoryImages.vegetables && <Image src={categoryImages.vegetables.imageUrl} alt={categoryImages.vegetables.description} width={400} height={500} className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.vegetables.imageHint}/>}
+              {categoryImages.vegetables && <Image src={categoryImages.vegetables.imageUrl} alt={categoryImages.vegetables.description} width={400} height={500} sizes="(max-width: 768px) 50vw, 25vw" unoptimized className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.vegetables.imageHint}/>}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               <div className="absolute bottom-0 p-4 w-full">
                 <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors">Rau củ quả</h3>
@@ -90,7 +92,7 @@ export default function Home() {
               </div>
             </Link>
             <Link href="/products?category=Thịt,%20cá,%20trứng,%20hải%20sản" className="group relative aspect-[4/5] overflow-hidden rounded-xl bg-gray-100">
-              {categoryImages.protein && <Image src={categoryImages.protein.imageUrl} alt={categoryImages.protein.description} width={400} height={500} className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.protein.imageHint}/>}
+              {categoryImages.protein && <Image src={categoryImages.protein.imageUrl} alt={categoryImages.protein.description} width={400} height={500} sizes="(max-width: 768px) 50vw, 25vw" unoptimized className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.protein.imageHint}/>}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               <div className="absolute bottom-0 p-4 w-full">
                 <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors">Thịt, cá, trứng, hải sản</h3>
@@ -98,7 +100,7 @@ export default function Home() {
               </div>
             </Link>
             <Link href="/products?category=Combo%20quà%20tặng" className="group relative aspect-[4/5] overflow-hidden rounded-xl bg-gray-100">
-              {categoryImages.gift && <Image src={categoryImages.gift.imageUrl} alt={categoryImages.gift.description} width={400} height={500} className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.gift.imageHint}/>}
+              {categoryImages.gift && <Image src={categoryImages.gift.imageUrl} alt={categoryImages.gift.description} width={400} height={500} sizes="(max-width: 768px) 50vw, 25vw" unoptimized className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110" data-ai-hint={categoryImages.gift.imageHint}/>}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               <div className="absolute bottom-0 p-4 w-full">
                 <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors">Combo quà tặng</h3>
@@ -148,7 +150,7 @@ export default function Home() {
               </div>
             </div>
             <div className="relative h-full min-h-[400px] lg:min-h-[600px] rounded-2xl overflow-hidden shadow-2xl">
-              {farmerImage && <Image src={farmerImage.imageUrl} alt={farmerImage.description} width={600} height={800} className="object-cover w-full h-full" data-ai-hint={farmerImage.imageHint}/>}
+              {farmerImage && <Image src={farmerImage.imageUrl} alt={farmerImage.description} width={600} height={800} sizes="(max-width: 1024px) 100vw, 50vw" unoptimized className="object-cover w-full h-full" data-ai-hint={farmerImage.imageHint}/>}
             </div>
           </div>
         </div>
@@ -167,7 +169,7 @@ export default function Home() {
               </div>
               <p className="text-text-main dark:text-gray-300 mb-6 flex-1">"Trái cây rất tươi, giao hàng siêu nhanh. Mình đặt buổi sáng mà trưa đã có để ăn tráng miệng rồi. Rất ưng ý với Sạch Mart!"</p>
               <div className="flex items-center gap-4">
-                {testimonialImages.customer1 && <Image src={testimonialImages.customer1.imageUrl} alt={testimonialImages.customer1.description} width={40} height={40} className="rounded-full object-cover" data-ai-hint={testimonialImages.customer1.imageHint}/>}
+                {testimonialImages.customer1 && <Image src={testimonialImages.customer1.imageUrl} alt={testimonialImages.customer1.description} width={40} height={40} sizes="40px" unoptimized className="rounded-full object-cover" data-ai-hint={testimonialImages.customer1.imageHint}/>}
                 <div>
                   <h4 className="font-bold text-sm text-text-main dark:text-white">Chị Thu Hằng</h4>
                   <p className="text-xs text-text-sub">Võ Cường, TP. Bắc Ninh</p>
@@ -180,7 +182,7 @@ export default function Home() {
               </div>
               <p className="text-text-main dark:text-gray-300 mb-6 flex-1">"Đã mua ở đây nhiều lần, chất lượng luôn ổn định. Thích nhất là dâu tây và nho, ngọt lịm và không bị dập. Sẽ ủng hộ dài dài."</p>
               <div className="flex items-center gap-4">
-                {testimonialImages.customer2 && <Image src={testimonialImages.customer2.imageUrl} alt={testimonialImages.customer2.description} width={40} height={40} className="rounded-full object-cover" data-ai-hint={testimonialImages.customer2.imageHint} />}
+                {testimonialImages.customer2 && <Image src={testimonialImages.customer2.imageUrl} alt={testimonialImages.customer2.description} width={40} height={40} sizes="40px" unoptimized className="rounded-full object-cover" data-ai-hint={testimonialImages.customer2.imageHint} />}
                 <div>
                   <h4 className="font-bold text-sm text-text-main dark:text-white">Anh Minh Tuấn</h4>
                   <p className="text-xs text-text-sub">Tiền An, TP. Bắc Ninh</p>
@@ -193,7 +195,7 @@ export default function Home() {
               </div>
               <p className="text-text-main dark:text-gray-300 mb-6 flex-1">"Dịch vụ chăm sóc khách hàng tuyệt vời. Mình có phản hồi về một quả xoài bị cấn, shop đổi ngay quả mới trong vòng 1 nốt nhạc."</p>
               <div className="flex items-center gap-4">
-                {testimonialImages.customer3 && <Image src={testimonialImages.customer3.imageUrl} alt={testimonialImages.customer3.description} width={40} height={40} className="rounded-full object-cover" data-ai-hint={testimonialImages.customer3.imageHint}/>}
+                {testimonialImages.customer3 && <Image src={testimonialImages.customer3.imageUrl} alt={testimonialImages.customer3.description} width={40} height={40} sizes="40px" unoptimized className="rounded-full object-cover" data-ai-hint={testimonialImages.customer3.imageHint}/>}
                 <div>
                   <h4 className="font-bold text-sm text-text-main dark:text-white">Chị Mai Lan</h4>
                   <p className="text-xs text-text-sub">Suối Hoa, TP. Bắc Ninh</p>

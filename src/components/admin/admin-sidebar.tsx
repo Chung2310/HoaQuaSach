@@ -42,7 +42,7 @@ export function AdminSidebar({
     <aside className={cn('w-64 flex-shrink-0 border-r bg-card flex-col', className ?? 'hidden lg:flex')}>
       <div className="h-16 flex items-center px-6 border-b">
          <Link href="/" onClick={onNavigate} className="flex items-center gap-2 text-text-main dark:text-white">
-            <Image src="https://res.cloudinary.com/dxukxjf6w/image/upload/v1769160312/LOGO-SACH.COMPANY-FINAL-1_1_dazst9.png" alt="Sạch Mart Logo" width={80} height={20} />
+            <Image src="/landing/logo.webp" alt="Sạch Mart Logo" width={80} height={20} unoptimized />
         </Link>
       </div>
       <div className="flex-1 overflow-y-auto p-4 flex flex-col justify-between">
