@@ -46,7 +46,7 @@ Trong **Repository → Settings → Secrets and variables → Actions**, thêm c
 
 Nên lưu các giá trị này dưới dạng **Secrets**. Mỗi file `.env` cần có ít nhất `MONGODB_URI`, `ADMIN_EMAIL` và `ADMIN_PASSWORD`, cùng các biến Cloudinary cần dùng. Dùng cơ sở dữ liệu riêng cho staging và production. Workflow cập nhật `.env` từ GitHub Secrets nếu có, nếu không sẽ giữ file có sẵn trên VPS; file được đặt quyền chỉ chủ sở hữu đọc/ghi. Docker Compose đọc file để truyền biến vào container, không mount file vào container.
 
-VPS cần Docker Engine, Docker Compose v2 và cho phép truy cập cổng ứng dụng. Workflow dùng chung Docker network `default_network` như ERP, tự tạo network nếu VPS chưa có. Mặc định ứng dụng dùng cổng `9002`; nếu staging và production nằm cùng VPS, đặt `PORT` khác nhau trong từng secret `.env` (ví dụ `9002` và `9003`). Workflow đăng nhập GHCR để kéo image, chờ health check API thành công rồi mới báo deploy hoàn tất. Image được gắn tag theo nhánh và commit SHA.
+VPS cần Docker Engine, Docker Compose v2 và cho phép truy cập cổng ứng dụng. Workflow dùng chung Docker network `default_network` như ERP, tự tạo network nếu VPS chưa có. `PORT` trong `.env` điều khiển cả cổng host và cổng ứng dụng trong container; mặc định là `9002`. Nếu staging và production nằm cùng VPS, đặt `PORT` khác nhau trong từng `.env` (ví dụ `9002` và `9003`). Workflow đăng nhập GHCR để kéo image, chờ health check API thành công rồi mới báo deploy hoàn tất. Image được gắn tag theo nhánh và commit SHA.
 
 Có thể tự build image trên máy đã cài Docker:
 
