@@ -144,8 +144,15 @@ jobs:
             mkdir -p "$TARGET_DIR"
             cd "$TARGET_DIR"
 
-            test -n "$ENV_FILE_CONTENT"
-            printf '%s\n' "$ENV_FILE_CONTENT" | sed '/^[[:space:]]*GEMINI_API_KEY[[:space:]]*=/d' > .env
+            if [ -n "${ENV_FILE_CONTENT:-}" ]; then
+              printf '%s\n' "$ENV_FILE_CONTENT" | sed '/^[[:space:]]*GEMINI_API_KEY[[:space:]]*=/d' > .env
+            elif [ -f .env ]; then
+              sed -i '/^[[:space:]]*GEMINI_API_KEY[[:space:]]*=/d' .env
+              echo "Using existing .env on VPS."
+            else
+              echo "Missing ENV_FILE secret and no existing .env found on VPS."
+              exit 1
+            fi
             chmod 600 .env
             for key in MONGODB_URI ADMIN_EMAIL ADMIN_PASSWORD; do
               if ! grep -Eq "^${key}=.+" .env; then
@@ -225,8 +232,15 @@ jobs:
             mkdir -p "$TARGET_DIR"
             cd "$TARGET_DIR"
 
-            test -n "$ENV_FILE_CONTENT"
-            printf '%s\n' "$ENV_FILE_CONTENT" | sed '/^[[:space:]]*GEMINI_API_KEY[[:space:]]*=/d' > .env
+            if [ -n "${ENV_FILE_CONTENT:-}" ]; then
+              printf '%s\n' "$ENV_FILE_CONTENT" | sed '/^[[:space:]]*GEMINI_API_KEY[[:space:]]*=/d' > .env
+            elif [ -f .env ]; then
+              sed -i '/^[[:space:]]*GEMINI_API_KEY[[:space:]]*=/d' .env
+              echo "Using existing .env on VPS."
+            else
+              echo "Missing ENV_FILE_PROD secret and no existing .env found on VPS."
+              exit 1
+            fi
             chmod 600 .env
             for key in MONGODB_URI ADMIN_EMAIL ADMIN_PASSWORD; do
               if ! grep -Eq "^${key}=.+" .env; then

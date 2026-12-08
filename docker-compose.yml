@@ -12,8 +12,6 @@ services:
       HOSTNAME: 0.0.0.0
     env_file:
       - .env
-    volumes:
-      - ./.env:/app/.env:ro
     networks:
       - default_network
     healthcheck:

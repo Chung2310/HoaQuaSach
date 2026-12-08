@@ -11,7 +11,7 @@ npm ci --legacy-peer-deps
 npm --prefix server ci
 ```
 
-Trên máy mới, sao chép `.env.example` thành `.env` tại thư mục gốc, cạnh `package.json`. Next.js, API và lệnh nhập dữ liệu cùng đọc file này.
+Trên máy mới, sao chép `.env.example` thành `.env` tại thư mục gốc, cạnh `package.json`. Khi chạy trực tiếp, API và lệnh nhập dữ liệu đọc file này; Docker Compose truyền các biến từ file vào container.
 
 - **MongoDB** — đặt `MONGODB_URI` với tên cơ sở dữ liệu, ví dụ `mongodb://127.0.0.1:27017/hoaquasach`. Nếu máy chủ yêu cầu xác thực, điền `MONGODB_USER`, `MONGODB_PASSWORD` và `MONGODB_AUTH_SOURCE` (mặc định `admin`). Tài khoản và `authSource` ghi trong URI được ưu tiên.
 - **Cloudinary** — điền `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` và `CLOUDINARY_API_SECRET` của cửa hàng. API tải ảnh và lệnh nhập ảnh dùng chung cấu hình này.
@@ -40,11 +40,11 @@ Workflow `.github/workflows/cd.yml` theo mô hình của ERP: pull request chạ
 Trong **Repository → Settings → Secrets and variables → Actions**, thêm các giá trị:
 
 - `SSH_HOST`, `SSH_USER`, `SSH_KEY`; `SSH_PORT` tùy chọn, mặc định `22` — VPS staging.
-- `ENV_FILE` — toàn bộ nội dung `.env` dùng cho staging.
+- `ENV_FILE` — toàn bộ nội dung `.env` dùng cho staging; có thể bỏ qua nếu VPS đã có `.env` tại thư mục deploy.
 - `SSH_HOST_PROD`, `SSH_USER_PROD`, `SSH_KEY_PROD`; `SSH_PORT_PROD` tùy chọn — VPS production.
-- `ENV_FILE_PROD` — toàn bộ nội dung `.env` dùng cho production.
+- `ENV_FILE_PROD` — toàn bộ nội dung `.env` dùng cho production; có thể bỏ qua nếu VPS đã có `.env` tại thư mục deploy.
 
-Nên lưu các giá trị này dưới dạng **Secrets**. Mỗi `ENV_FILE` cần có ít nhất `MONGODB_URI`, `ADMIN_EMAIL` và `ADMIN_PASSWORD`, cùng các biến Cloudinary cần dùng. Dùng cơ sở dữ liệu riêng cho staging và production. Workflow tạo file `.env` trên VPS với quyền chỉ chủ sở hữu đọc/ghi, rồi mount read-only vào container.
+Nên lưu các giá trị này dưới dạng **Secrets**. Mỗi file `.env` cần có ít nhất `MONGODB_URI`, `ADMIN_EMAIL` và `ADMIN_PASSWORD`, cùng các biến Cloudinary cần dùng. Dùng cơ sở dữ liệu riêng cho staging và production. Workflow cập nhật `.env` từ GitHub Secrets nếu có, nếu không sẽ giữ file có sẵn trên VPS; file được đặt quyền chỉ chủ sở hữu đọc/ghi. Docker Compose đọc file để truyền biến vào container, không mount file vào container.
 
 VPS cần Docker Engine, Docker Compose v2 và cho phép truy cập cổng ứng dụng. Workflow dùng chung Docker network `default_network` như ERP, tự tạo network nếu VPS chưa có. Mặc định ứng dụng dùng cổng `9002`; nếu staging và production nằm cùng VPS, đặt `PORT` khác nhau trong từng secret `.env` (ví dụ `9002` và `9003`). Workflow đăng nhập GHCR để kéo image, chờ health check API thành công rồi mới báo deploy hoàn tất. Image được gắn tag theo nhánh và commit SHA.
 
