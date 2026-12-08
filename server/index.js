@@ -11,7 +11,10 @@ const adminPassword = process.env.ADMIN_PASSWORD;
 if (!adminEmail || !adminPassword) throw new Error('Configure ADMIN_EMAIL and ADMIN_PASSWORD');
 const digest = value => createHash('sha256').update(value).digest();
 const sessions = db.collection('adminSessions');
-const cookie = { httpOnly: true, sameSite: 'strict', secure: process.env.NODE_ENV === 'production', path: '/api' };
+const cookieSecure = process.env.COOKIE_SECURE === 'true' ? true
+  : process.env.COOKIE_SECURE === 'false' ? false
+  : process.env.NODE_ENV === 'production';
+const cookie = { httpOnly: true, sameSite: 'strict', secure: cookieSecure, path: '/api' };
 app.disable('x-powered-by');
 app.use('/api', (req, res, next) => {
   res.set('Cache-Control', 'no-store');
