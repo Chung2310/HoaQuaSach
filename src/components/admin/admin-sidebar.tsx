@@ -4,6 +4,7 @@ import { useUser } from '@/lib/session';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
+import Image from 'next/image';
 import {
   LayoutGrid,
   Package,
@@ -12,8 +13,6 @@ import {
   Users,
   ShoppingCart,
 } from 'lucide-react';
-import Image from 'next/image';
-import { placeholderImages } from '@/lib/placeholder-images';
 
 const navItems = [
   { href: '/admin/dashboard', label: 'Tổng quan', icon: LayoutGrid },
@@ -32,8 +31,7 @@ export function AdminSidebar({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, logout } = useUser();
-  const fallbackAvatar = placeholderImages.find(p => p.id === 'admin_fallback_avatar');
+  const { logout } = useUser();
 
   const handleLogout = async () => {
     await logout();
@@ -76,22 +74,6 @@ export function AdminSidebar({
                 </button>
             </div>
         </div>
-       
-         {user && (
-          <div className="flex items-center gap-3 p-3 rounded-lg bg-secondary/50">
-             <Image 
-                src={user.photoURL || fallbackAvatar?.imageUrl || ''}
-                alt={user.displayName || 'Admin'}
-                width={40}
-                height={40}
-                className="rounded-full object-cover"
-             />
-            <div className='truncate'>
-              <p className="text-sm font-bold truncate text-foreground">{user.displayName || "Minh Hoàng"}</p>
-              <p className="text-xs text-muted-foreground truncate">Quản trị viên</p>
-            </div>
-          </div>
-        )}
       </div>
     </aside>
   );
