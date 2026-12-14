@@ -15,5 +15,7 @@ if (username && password) {
   }
 }
 
+console.log("connect db");
+
 export const client = new MongoClient(uri, options);
 export const db = client.db(process.env.MONGODB_DB || undefined);
